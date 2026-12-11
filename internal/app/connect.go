@@ -21,6 +21,7 @@ func (s *Server) registerConnectRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /connect/mastodon", s.mastodonConnectPage)
 	mux.HandleFunc("POST /connect/mastodon", s.mastodonConnectStore)
 	mux.HandleFunc("GET /connect/{platform}", s.connectRedirect)
+	mux.HandleFunc("POST /connect/{platform}", s.connectRedirect)
 	mux.HandleFunc("GET /connect/{platform}/finish", s.connectFinish)
 	mux.HandleFunc("POST /connect/{platform}/finish", s.connectFinishStore)
 }

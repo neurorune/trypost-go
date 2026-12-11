@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"net/http"
 	"net/url"
+	"sort"
 	"strings"
 	"time"
 )
@@ -516,6 +517,52 @@ func (s *Server) postGroupShow(w http.ResponseWriter, r *http.Request) {
 		out = append(out, s.postCard(r.Context(), item, byID))
 	}
 	writeJSON(w, map[string]any{"data": out})
+}
+
+func (s *Server) postNoteMentionables(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	// A pending request is only visible to its requester and the approvers, so
+	// only they can be mentioned on its notes.
+	query := `SELECT u.id, u.name, COALESCE(u.timezone,'UTC')
+		 FROM users u JOIN user_workspace uw ON uw.user_id = u.id
+		 WHERE uw.workspace_id = ?`
+	args := []any{p.WorkspaceID}
+	if p.Status == "pending_approval" {
+		query += ` AND (u.id = ? OR uw.is_admin <> 0 OR uw.requires_approval = 0)`
+		args = append(args, p.ApprovalRequestedBy)
+	}
+	rows, err := s.db.Query(r.Context(), query, args...)
+	if err != nil {
+		writeJSON(w, []any{})
+		return
+	}
+	defer rows.Close()
+	out := []map[string]any{}
+	for rows.Next() {
+		var id, name, timezone string
+		if rows.Scan(&id, &name, &timezone) != nil {
+			continue
+		}
+		out = append(out, map[string]any{
+			"id": id, "name": name, "photo_url": nil, "timezone": timezone,
+		})
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		a, b := strings.ToLower(out[i]["name"].(string)), strings.ToLower(out[j]["name"].(string))
+		if a == b {
+			return out[i]["id"].(string) < out[j]["id"].(string)
+		}
+		return a < b
+	})
+	writeJSON(w, out)
 }
 
 func (s *Server) postNoteCreate(w http.ResponseWriter, r *http.Request) {

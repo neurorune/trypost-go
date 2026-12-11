@@ -363,7 +363,7 @@ func (s *Server) routes() http.Handler {
 	mux.HandleFunc("PUT /posts/{post}/recurrence", s.postRecurrenceUpdate)
 	mux.HandleFunc("DELETE /posts/{post}/recurrence", s.postRecurrenceDestroy)
 	mux.HandleFunc("GET /posts/{post}/group", s.postGroupShow)
-	mux.HandleFunc("GET /posts/{post}/notes/mentionables", s.postGroupShow)
+	mux.HandleFunc("GET /posts/{post}/notes/mentionables", s.postNoteMentionables)
 	mux.HandleFunc("POST /posts/{post}/notes", s.postNoteCreate)
 	mux.HandleFunc("GET /posts/{post}/notes/{note}", s.postNoteShow)
 	mux.HandleFunc("PUT /posts/{post}/notes/{note}", s.postNoteUpdate)
