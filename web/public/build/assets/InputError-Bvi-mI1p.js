@@ -1,0 +1,1 @@
+import{A as e,D as t,F as n,Lt as r,Z as i,pt as a,y as o}from"./dist-BxhKkZ7g.js";var s={class:`text-sm text-destructive-text`},c=n({__name:`InputError`,props:{message:{}},setup(n){return(c,l)=>a((i(),e(`div`,null,[t(`p`,s,r(n.message),1)],512)),[[o,n.message]])}});export{c as t};

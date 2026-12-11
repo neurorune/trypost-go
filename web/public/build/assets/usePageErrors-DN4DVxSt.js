@@ -1,0 +1,1 @@
+import{E as e,l as t}from"./dist-BxhKkZ7g.js";var n=()=>{let n=t();return e(()=>n.props.errors??{})};export{n as t};

@@ -1,0 +1,8076 @@
+{
+ "create/Feeds": {
+  "collections": [],
+  "feeds": [],
+  "items": {
+   "data": [],
+   "links": {
+    "first": "http://127.0.0.1:18080/create/feeds?page=1",
+    "last": "http://127.0.0.1:18080/create/feeds?page=1",
+    "next": null,
+    "prev": null
+   },
+   "meta": {
+    "current_page": 1,
+    "from": null,
+    "last_page": 1,
+    "links": [
+     {
+      "active": false,
+      "label": "&laquo; Previous",
+      "page": null,
+      "url": null
+     },
+     {
+      "active": true,
+      "label": "1",
+      "page": 1,
+      "url": "http://127.0.0.1:18080/create/feeds?page=1"
+     },
+     {
+      "active": false,
+      "label": "Next &raquo;",
+      "page": null,
+      "url": null
+     }
+    ],
+    "path": "http://127.0.0.1:18080/create/feeds",
+    "per_page": 25,
+    "to": null,
+    "total": 0
+   }
+  },
+  "last_refreshed_at": null,
+  "limits": {
+   "feeds_count": 0,
+   "max_feeds": 50
+  },
+  "refreshing": false,
+  "scope": {
+   "kind": "all"
+  }
+ },
+ "create/Ideas": {
+  "columns": {
+   "01a262f0-b423-709d-89e6-f24902157ea2": {
+    "data": [],
+    "links": {
+     "first": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b423-709d-89e6-f24902157ea2=1",
+     "last": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b423-709d-89e6-f24902157ea2=1",
+     "next": null,
+     "prev": null
+    },
+    "meta": {
+     "current_page": 1,
+     "from": null,
+     "last_page": 1,
+     "links": [
+      {
+       "active": false,
+       "label": "&laquo; Previous",
+       "page": null,
+       "url": null
+      },
+      {
+       "active": true,
+       "label": "1",
+       "page": 1,
+       "url": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b423-709d-89e6-f24902157ea2=1"
+      },
+      {
+       "active": false,
+       "label": "Next &raquo;",
+       "page": null,
+       "url": null
+      }
+     ],
+     "path": "http://127.0.0.1:18080/create/ideas",
+     "per_page": 10,
+     "to": null,
+     "total": 0
+    }
+   },
+   "01a262f0-b425-7114-ab72-bc23daa11b76": {
+    "data": [],
+    "links": {
+     "first": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b425-7114-ab72-bc23daa11b76=1",
+     "last": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b425-7114-ab72-bc23daa11b76=1",
+     "next": null,
+     "prev": null
+    },
+    "meta": {
+     "current_page": 1,
+     "from": null,
+     "last_page": 1,
+     "links": [
+      {
+       "active": false,
+       "label": "&laquo; Previous",
+       "page": null,
+       "url": null
+      },
+      {
+       "active": true,
+       "label": "1",
+       "page": 1,
+       "url": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b425-7114-ab72-bc23daa11b76=1"
+      },
+      {
+       "active": false,
+       "label": "Next &raquo;",
+       "page": null,
+       "url": null
+      }
+     ],
+     "path": "http://127.0.0.1:18080/create/ideas",
+     "per_page": 10,
+     "to": null,
+     "total": 0
+    }
+   },
+   "01a262f0-b427-72bc-bec1-672cd997174a": {
+    "data": [],
+    "links": {
+     "first": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b427-72bc-bec1-672cd997174a=1",
+     "last": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b427-72bc-bec1-672cd997174a=1",
+     "next": null,
+     "prev": null
+    },
+    "meta": {
+     "current_page": 1,
+     "from": null,
+     "last_page": 1,
+     "links": [
+      {
+       "active": false,
+       "label": "&laquo; Previous",
+       "page": null,
+       "url": null
+      },
+      {
+       "active": true,
+       "label": "1",
+       "page": 1,
+       "url": "http://127.0.0.1:18080/create/ideas?page_01a262f0-b427-72bc-bec1-672cd997174a=1"
+      },
+      {
+       "active": false,
+       "label": "Next &raquo;",
+       "page": null,
+       "url": null
+      }
+     ],
+     "path": "http://127.0.0.1:18080/create/ideas",
+     "per_page": 10,
+     "to": null,
+     "total": 0
+    }
+   },
+   "unassigned": {
+    "data": [],
+    "links": {
+     "first": "http://127.0.0.1:18080/create/ideas?page_unassigned=1",
+     "last": "http://127.0.0.1:18080/create/ideas?page_unassigned=1",
+     "next": null,
+     "prev": null
+    },
+    "meta": {
+     "current_page": 1,
+     "from": null,
+     "last_page": 1,
+     "links": [
+      {
+       "active": false,
+       "label": "&laquo; Previous",
+       "page": null,
+       "url": null
+      },
+      {
+       "active": true,
+       "label": "1",
+       "page": 1,
+       "url": "http://127.0.0.1:18080/create/ideas?page_unassigned=1"
+      },
+      {
+       "active": false,
+       "label": "Next &raquo;",
+       "page": null,
+       "url": null
+      }
+     ],
+     "path": "http://127.0.0.1:18080/create/ideas",
+     "per_page": 10,
+     "to": null,
+     "total": 0
+    }
+   }
+  },
+  "editor": null,
+  "filters": {
+   "labels": [],
+   "stages": [],
+   "unassigned": false,
+   "untagged": false
+  },
+  "hasData": false,
+  "labels": [],
+  "stages": [
+   {
+    "id": "01a262f0-b423-709d-89e6-f24902157ea2",
+    "ideas_count": 0,
+    "name": "To Do"
+   },
+   {
+    "id": "01a262f0-b425-7114-ab72-bc23daa11b76",
+    "ideas_count": 0,
+    "name": "In Progress"
+   },
+   {
+    "id": "01a262f0-b427-72bc-bec1-672cd997174a",
+    "ideas_count": 0,
+    "name": "Done"
+   }
+  ],
+  "unassigned_count": 0,
+  "view": "board"
+ },
+ "create/Templates": {
+  "counts": {
+   "discover": 45,
+   "personal": 0,
+   "team": 0
+  },
+  "facets": {
+   "audiences": [
+    "business",
+    "individual"
+   ],
+   "formats": [
+    "single",
+    "thread"
+   ],
+   "goals": [
+    "engagement",
+    "connection",
+    "reflection",
+    "expertise",
+    "promotion",
+    "education",
+    "celebration"
+   ],
+   "types": [
+    "tip",
+    "case_study",
+    "story",
+    "how_to",
+    "question",
+    "opinion",
+    "list",
+    "behind_the_scenes"
+   ]
+  },
+  "filters": {
+   "audiences": [],
+   "formats": [],
+   "goals": [],
+   "search": null,
+   "types": []
+  },
+  "library": {
+   "featured": [
+    {
+     "audiences": [
+      "business",
+      "individual"
+     ],
+     "body": "\u2022 Name a common frustration your audience runs into\n\u2022 Give one fix that takes five minutes or less\n\u2022 Say what changes once they try it\n\u2022 Invite them to report back",
+     "description": "Share one small change your audience can make today.",
+     "emoji": "\ud83d\udca1",
+     "featured": true,
+     "format": "single",
+     "goal": "education",
+     "key": "quick_win",
+     "title": "The five-minute fix",
+     "type": "tip"
+    },
+    {
+     "audiences": [
+      "business"
+     ],
+     "body": "\u2022 Describe the starting point with one concrete number or detail\n\u2022 Explain the one or two changes that made the difference\n\u2022 Share the result, with numbers if you have them\n\u2022 Credit the customer or teammate involved (with permission)",
+     "description": "Show a result by contrasting where someone started and where they ended up.",
+     "emoji": "\ud83d\udcc8",
+     "featured": true,
+     "format": "single",
+     "goal": "expertise",
+     "key": "before_after",
+     "title": "Before and after",
+     "type": "case_study"
+    },
+    {
+     "audiences": [
+      "business",
+      "individual"
+     ],
+     "body": "\u2022 Set the scene: where you were and what bothered you\n\u2022 Describe the moment you decided to act\n\u2022 Share one early struggle\n\u2022 Connect it to what you do today",
+     "description": "Tell the story behind why you started.",
+     "emoji": "\ud83c\udf31",
+     "featured": true,
+     "format": "single",
+     "goal": "connection",
+     "key": "origin_story",
+     "title": "How it all started",
+     "type": "story"
+    }
+   ],
+   "rows": [
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Name a common frustration your audience runs into\n\u2022 Give one fix that takes five minutes or less\n\u2022 Say what changes once they try it\n\u2022 Invite them to report back",
+       "description": "Share one small change your audience can make today.",
+       "emoji": "\ud83d\udca1",
+       "featured": true,
+       "format": "single",
+       "goal": "education",
+       "key": "quick_win",
+       "title": "The five-minute fix",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Name the tool and what you use it for\n\u2022 Describe a moment it saved you time or trouble\n\u2022 Share one setting or habit most people miss\n\u2022 Mention who it is not a good fit for",
+       "description": "Recommend a tool and explain exactly how you use it.",
+       "emoji": "\ud83e\uddf0",
+       "featured": false,
+       "format": "single",
+       "goal": "expertise",
+       "key": "tool_you_rely_on",
+       "title": "A tool I can't work without",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Describe the mistake without naming anyone\n\u2022 Explain why it is so easy to make\n\u2022 Offer the better alternative\n\u2022 Close with a quick checklist",
+       "description": "Point out a frequent mistake and how to avoid it.",
+       "emoji": "\u26a0\ufe0f",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "mistake_to_avoid",
+       "title": "The mistake I see every week",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Quote the question the way people usually ask it\n\u2022 Answer it in plain words, without jargon\n\u2022 Add one detail most answers leave out\n\u2022 Point to where they can learn more",
+       "description": "Turn a frequent customer question into a helpful post.",
+       "emoji": "\ud83d\udde3\ufe0f",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "faq_answer",
+       "title": "Answer the question you hear most",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Name who this is for\n\u2022 Recommend the very first thing to do\n\u2022 Suggest one thing to skip for now\n\u2022 Share a free resource to go further",
+       "description": "Help beginners take their first step in your field.",
+       "emoji": "\ud83e\udded",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "beginner_guide",
+       "title": "Where to start if you're new",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Start with the problem the feature solves\n\u2022 Show the steps to use it\n\u2022 Share a real example or result\n\u2022 Add a link or call to action to try it",
+       "description": "Show a feature through a practical use case.",
+       "emoji": "\ud83d\udee0\ufe0f",
+       "featured": false,
+       "format": "single",
+       "goal": "promotion",
+       "key": "product_how_to",
+       "title": "Get more out of our product",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Link or quote a post of yours that people liked\n\u2022 Say what still holds up\n\u2022 Add one thing you know now that you did not then\n\u2022 Ask whether anyone tried it since",
+       "description": "Revisit a post that did well and share what you would add now.",
+       "emoji": "\ud83d\udd01",
+       "featured": false,
+       "format": "single",
+       "goal": "expertise",
+       "key": "repurpose_post",
+       "title": "Give an old post a second life",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Name the task it speeds up\n\u2022 Explain the shortcut in one or two steps\n\u2022 Say how much time it saves you\n\u2022 Invite others to share theirs",
+       "description": "Share a small trick that saves you time every week.",
+       "emoji": "\u2328\ufe0f",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "shortcut",
+       "title": "A shortcut worth stealing",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 State the question\n\u2022 Explain when you ask it\n\u2022 Share a time it changed your plan\n\u2022 Suggest how readers can use it",
+       "description": "Share one question that improves your decisions.",
+       "emoji": "\ud83e\uddd0",
+       "featured": false,
+       "format": "single",
+       "goal": "reflection",
+       "key": "question_to_ask",
+       "title": "The question I ask before every project",
+       "type": "tip"
+      },
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Name the setting and where to find it\n\u2022 Explain what it changes\n\u2022 Say who benefits most\n\u2022 Invite questions in the replies",
+       "description": "Point customers to an option that makes their life easier.",
+       "emoji": "\u2699\ufe0f",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "common_setting",
+       "title": "The setting most customers miss",
+       "type": "tip"
+      }
+     ],
+     "total": 12,
+     "type": "tip"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Describe the starting point with one concrete number or detail\n\u2022 Explain the one or two changes that made the difference\n\u2022 Share the result, with numbers if you have them\n\u2022 Credit the customer or teammate involved (with permission)",
+       "description": "Show a result by contrasting where someone started and where they ended up.",
+       "emoji": "\ud83d\udcc8",
+       "featured": true,
+       "format": "single",
+       "goal": "expertise",
+       "key": "before_after",
+       "title": "Before and after",
+       "type": "case_study"
+      },
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Introduce the customer and what they do\n\u2022 Describe the challenge they brought to you\n\u2022 Explain how you worked on it together\n\u2022 Share what they said about the outcome",
+       "description": "Celebrate a customer and the problem you solved together.",
+       "emoji": "\ud83c\udf1f",
+       "featured": false,
+       "format": "single",
+       "goal": "connection",
+       "key": "customer_spotlight",
+       "title": "Customer spotlight",
+       "type": "case_study"
+      }
+     ],
+     "total": 2,
+     "type": "case_study"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 State the question you wanted to answer\n\u2022 Describe the experiment and how long it ran\n\u2022 Share the results, good and bad\n\u2022 Say what you will do differently next time",
+       "description": "Report the results of an experiment, including what didn't work.",
+       "emoji": "\ud83e\uddea",
+       "featured": false,
+       "format": "thread",
+       "goal": "education",
+       "key": "experiment_results",
+       "title": "What happened when we tried it",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Set the scene: where you were and what bothered you\n\u2022 Describe the moment you decided to act\n\u2022 Share one early struggle\n\u2022 Connect it to what you do today",
+       "description": "Tell the story behind why you started.",
+       "emoji": "\ud83c\udf31",
+       "featured": true,
+       "format": "single",
+       "goal": "connection",
+       "key": "origin_story",
+       "title": "How it all started",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Describe the situation in two or three sentences\n\u2022 Explain what went wrong or surprised you\n\u2022 Name the lesson in one line\n\u2022 Say how you work differently now",
+       "description": "Share a turning point and what it taught you.",
+       "emoji": "\ud83d\udcda",
+       "featured": false,
+       "format": "single",
+       "goal": "reflection",
+       "key": "lesson_learned",
+       "title": "The lesson that changed my approach",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Announce the milestone\n\u2022 Look back at where you were a year ago\n\u2022 Name the people who helped\n\u2022 Share what comes next",
+       "description": "Mark a milestone by telling the story of getting there.",
+       "emoji": "\ud83c\udfc1",
+       "featured": false,
+       "format": "single",
+       "goal": "celebration",
+       "key": "milestone_story",
+       "title": "The road to this milestone",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Describe what you tried and why\n\u2022 Explain how and when you realized it wasn't working\n\u2022 Share what it cost you\n\u2022 List what you would tell someone about to try the same",
+       "description": "Be open about a failure and what you learned from it.",
+       "emoji": "\ud83d\udd27",
+       "featured": false,
+       "format": "thread",
+       "goal": "reflection",
+       "key": "failure_story",
+       "title": "Something that didn't work",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Describe how they found you\n\u2022 Share what they needed\n\u2022 Say what you got wrong, and what you got right\n\u2022 Thank them",
+       "description": "Tell the story of the first person who bet on you.",
+       "emoji": "\ud83e\udd1d",
+       "featured": false,
+       "format": "single",
+       "goal": "connection",
+       "key": "first_customer",
+       "title": "Our first customer",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Describe the choice you faced\n\u2022 Share what made it hard\n\u2022 Explain what tipped the balance\n\u2022 Say whether you would decide the same today",
+       "description": "Walk through a tough call and how you made it.",
+       "emoji": "\ud83e\udea8",
+       "featured": false,
+       "format": "single",
+       "goal": "reflection",
+       "key": "hard_decision",
+       "title": "A hard decision I made",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Describe the win\n\u2022 Say what you expected instead\n\u2022 Trace back what made it happen\n\u2022 Credit the people involved",
+       "description": "Share a result that surprised you, and what led to it.",
+       "emoji": "\ud83c\udf40",
+       "featured": false,
+       "format": "single",
+       "goal": "celebration",
+       "key": "unexpected_win",
+       "title": "A win I didn't see coming",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Say who gave you the advice and when\n\u2022 Quote it as closely as you remember\n\u2022 Describe a moment you used it\n\u2022 Pass it on in your own words",
+       "description": "Share advice someone gave you and how it shaped you.",
+       "emoji": "\ud83c\udf93",
+       "featured": false,
+       "format": "single",
+       "goal": "connection",
+       "key": "mentor_moment",
+       "title": "Advice that stuck with me",
+       "type": "story"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Describe the moment you wanted to stop\n\u2022 Explain what made it so hard\n\u2022 Share what helped you keep going\n\u2022 Say what you would tell someone in the same spot",
+       "description": "Share a low point and what kept you going.",
+       "emoji": "\ud83c\udf27\ufe0f",
+       "featured": false,
+       "format": "thread",
+       "goal": "reflection",
+       "key": "almost_quit",
+       "title": "The time I almost gave up",
+       "type": "story"
+      }
+     ],
+     "total": 17,
+     "type": "story"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Say what the reader will be able to do at the end\n\u2022 List what they need before starting\n\u2022 Break the process into three to seven numbered steps\n\u2022 Finish with the most common pitfall",
+       "description": "Walk your audience through a process one step at a time.",
+       "emoji": "\ud83e\ude9c",
+       "featured": false,
+       "format": "thread",
+       "goal": "education",
+       "key": "step_by_step",
+       "title": "Step-by-step guide",
+       "type": "how_to"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Give the framework a simple name\n\u2022 Explain each part in one sentence\n\u2022 Show it applied to a real example\n\u2022 Say when it does not work",
+       "description": "Share the method behind how you make decisions or get work done.",
+       "emoji": "\ud83e\udde9",
+       "featured": false,
+       "format": "thread",
+       "goal": "expertise",
+       "key": "framework",
+       "title": "The framework we use",
+       "type": "how_to"
+      }
+     ],
+     "total": 2,
+     "type": "how_to"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Present two options your audience has opinions about\n\u2022 Share which one you pick and why, in one line\n\u2022 Ask them to vote in the replies",
+       "description": "Ask your audience to pick between two options.",
+       "emoji": "\u2696\ufe0f",
+       "featured": false,
+       "format": "single",
+       "goal": "engagement",
+       "key": "this_or_that",
+       "title": "This or that?",
+       "type": "question"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Explain the decision you are facing\n\u2022 Share the options you are considering\n\u2022 Ask what they would do and why\n\u2022 Promise to share what you decide",
+       "description": "Ask your audience for help with a real decision.",
+       "emoji": "\ud83d\ude4b",
+       "featured": false,
+       "format": "single",
+       "goal": "connection",
+       "key": "ask_for_advice",
+       "title": "I'd love your advice",
+       "type": "question"
+      }
+     ],
+     "total": 2,
+     "type": "question"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 State the opinion in one sentence\n\u2022 Explain why most people believe the opposite\n\u2022 Give your reasons or evidence\n\u2022 Invite respectful disagreement",
+       "description": "Share a view that goes against the grain, and back it up.",
+       "emoji": "\ud83d\udd25",
+       "featured": false,
+       "format": "single",
+       "goal": "engagement",
+       "key": "unpopular_opinion",
+       "title": "An unpopular opinion",
+       "type": "opinion"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 State the prediction and a time frame\n\u2022 Share the signals you are seeing\n\u2022 Explain what it means for your audience\n\u2022 Ask whether they agree",
+       "description": "Make a prediction about your field and explain your reasoning.",
+       "emoji": "\ud83d\udd2e",
+       "featured": false,
+       "format": "thread",
+       "goal": "expertise",
+       "key": "industry_prediction",
+       "title": "Where our industry is heading",
+       "type": "opinion"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 State the myth the way people usually say it\n\u2022 Explain where it comes from\n\u2022 Share what is actually true\n\u2022 Give one practical takeaway",
+       "description": "Correct a common belief in your field.",
+       "emoji": "\ud83d\udeab",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "myth_busting",
+       "title": "A myth worth busting",
+       "type": "opinion"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Name the trend\n\u2022 Say what you like about it\n\u2022 Say what worries you\n\u2022 Share how you are responding to it",
+       "description": "Weigh in on something everyone in your space is talking about.",
+       "emoji": "\ud83c\udf0a",
+       "featured": false,
+       "format": "single",
+       "goal": "reflection",
+       "key": "trend_take",
+       "title": "My take on a current trend",
+       "type": "opinion"
+      }
+     ],
+     "total": 4,
+     "type": "opinion"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Pick three to five resources\n\u2022 Add one line on why each one is worth it\n\u2022 Note who each one is best for\n\u2022 Ask for recommendations in return",
+       "description": "Share a short list of books, tools or links you recommend.",
+       "emoji": "\ud83d\udd17",
+       "featured": false,
+       "format": "single",
+       "goal": "education",
+       "key": "resources_list",
+       "title": "Resources I keep coming back to",
+       "type": "list"
+      },
+      {
+       "audiences": [
+        "individual"
+       ],
+       "body": "\u2022 Choose a time frame or topic\n\u2022 List three to seven lessons, one line each\n\u2022 Expand on the one that matters most\n\u2022 Ask what they would add",
+       "description": "List lessons you learned the hard way.",
+       "emoji": "\ud83d\udcdd",
+       "featured": false,
+       "format": "thread",
+       "goal": "reflection",
+       "key": "lessons_list",
+       "title": "Things I wish I knew earlier",
+       "type": "list"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Name the task the checklist is for\n\u2022 List five to ten items in order\n\u2022 Mark the item people skip most often\n\u2022 Encourage them to save the post",
+       "description": "Give your audience a checklist they can save and reuse.",
+       "emoji": "\u2705",
+       "featured": false,
+       "format": "single",
+       "goal": "expertise",
+       "key": "checklist",
+       "title": "A checklist worth saving",
+       "type": "list"
+      }
+     ],
+     "total": 3,
+     "type": "list"
+    },
+    {
+     "templates": [
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Start with how the day begins\n\u2022 Walk through two or three key moments\n\u2022 Share one thing people would not expect\n\u2022 End with how the day wraps up",
+       "description": "Show what a typical day looks like for you or your team.",
+       "emoji": "\u2615",
+       "featured": false,
+       "format": "single",
+       "goal": "connection",
+       "key": "day_in_the_life",
+       "title": "A day in the life",
+       "type": "behind_the_scenes"
+      },
+      {
+       "audiences": [
+        "business"
+       ],
+       "body": "\u2022 Introduce the person and their role\n\u2022 Share what they work on day to day\n\u2022 Add a fun fact or a favorite tool\n\u2022 Ask your audience to say hello",
+       "description": "Introduce a teammate and what they bring.",
+       "emoji": "\ud83d\udc4b",
+       "featured": false,
+       "format": "single",
+       "goal": "connection",
+       "key": "meet_the_team",
+       "title": "Meet the team",
+       "type": "behind_the_scenes"
+      },
+      {
+       "audiences": [
+        "business",
+        "individual"
+       ],
+       "body": "\u2022 Tease what you are building without giving everything away\n\u2022 Explain why you are making it\n\u2022 Share one detail you are excited about\n\u2022 Tell people how to hear first when it launches",
+       "description": "Share an early look at something you are working on.",
+       "emoji": "\ud83d\udea7",
+       "featured": false,
+       "format": "single",
+       "goal": "promotion",
+       "key": "work_in_progress",
+       "title": "Sneak peek",
+       "type": "behind_the_scenes"
+      }
+     ],
+     "total": 3,
+     "type": "behind_the_scenes"
+    }
+   ]
+  },
+  "view": "discover"
+ },
+ "insights/Index": {
+  "availableMetrics": null,
+  "channelOptions": [],
+  "labels": [],
+  "report": {
+   "bounds": {
+    "max": null,
+    "min": null
+   },
+   "coverage": [],
+   "filters": {
+    "channels": [],
+    "end": "2026-12-11",
+    "labels": [],
+    "range": "30d",
+    "start": "2026-11-12",
+    "untagged": false
+   },
+   "followers": {
+    "accounts": [],
+    "series": [
+     {
+      "accounts": [],
+      "date": "2026-11-12"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-13"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-14"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-15"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-16"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-17"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-18"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-19"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-20"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-21"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-22"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-23"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-24"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-25"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-26"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-27"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-28"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-29"
+     },
+     {
+      "accounts": [],
+      "date": "2026-11-30"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-01"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-02"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-03"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-04"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-05"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-06"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-07"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-08"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-09"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-10"
+     },
+     {
+      "accounts": [],
+      "date": "2026-12-11"
+     }
+    ],
+    "total": null
+   },
+   "performance": [],
+   "posts": {
+    "accounts": [],
+    "buckets": [
+     {
+      "accounts": [],
+      "end": "2026-11-15",
+      "start": "2026-11-12",
+      "total": 0
+     },
+     {
+      "accounts": [],
+      "end": "2026-11-22",
+      "start": "2026-11-16",
+      "total": 0
+     },
+     {
+      "accounts": [],
+      "end": "2026-11-29",
+      "start": "2026-11-23",
+      "total": 0
+     },
+     {
+      "accounts": [],
+      "end": "2026-12-06",
+      "start": "2026-11-30",
+      "total": 0
+     },
+     {
+      "accounts": [],
+      "end": "2026-12-11",
+      "start": "2026-12-07",
+      "total": 0
+     }
+    ],
+    "resolution": "weekly",
+    "total": 0
+   },
+   "previous_range": {
+    "end": "2026-11-11",
+    "start": "2026-10-13"
+   },
+   "range": {
+    "end": "2026-12-11",
+    "start": "2026-11-12"
+   },
+   "summary": {
+    "average_watch_time_seconds": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "clicks": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "comments": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "engagement_rate": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "followers": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "follows_gained": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "impressions": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "net_followers": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "posts": {
+     "change": null,
+     "previous": 0,
+     "value": 0
+    },
+    "quotes": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "reach": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "reactions": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "reposts": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "saves": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "shares": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "views": {
+     "change": null,
+     "previous": null,
+     "value": null
+    },
+    "watch_time_minutes": {
+     "change": null,
+     "previous": null,
+     "value": null
+    }
+   },
+   "top_posts": {
+    "comments": [],
+    "reactions": []
+   }
+  },
+  "sync": {
+   "metrics_days": 30
+  }
+ },
+ "integrations/MediaSourcePopup": {
+  "importId": null,
+  "message": "Could not connect to Google. Please try again.",
+  "nonce": null,
+  "pickerUri": null,
+  "replaces": null,
+  "source": "google_drive",
+  "success": false
+ },
+ "labels/Index": {
+  "filters": {
+   "search": ""
+  },
+  "hasData": false,
+  "labels": {
+   "current_page": 1,
+   "data": [],
+   "first_page_url": "http://127.0.0.1:18080/settings/workspace/labels?page=1",
+   "from": null,
+   "last_page": 1,
+   "last_page_url": "http://127.0.0.1:18080/settings/workspace/labels?page=1",
+   "links": [
+    {
+     "active": false,
+     "label": "&laquo; Previous",
+     "page": null,
+     "url": null
+    },
+    {
+     "active": true,
+     "label": "1",
+     "page": 1,
+     "url": "http://127.0.0.1:18080/settings/workspace/labels?page=1"
+    },
+    {
+     "active": false,
+     "label": "Next &raquo;",
+     "page": null,
+     "url": null
+    }
+   ],
+   "next_page_url": null,
+   "path": "http://127.0.0.1:18080/settings/workspace/labels",
+   "per_page": 25,
+   "prev_page_url": null,
+   "to": null,
+   "total": 0
+  },
+  "workspace": {
+   "account": {
+    "activated_at": null,
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "first_paid_at": null,
+    "id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "lifecycle_stage": null,
+    "lifecycle_stage_changed_at": null,
+    "name": "Admin's Account",
+    "onboarding_completed_at": null,
+    "onboarding_dismissed_at": null,
+    "onboarding_skipped_steps": null,
+    "owner_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "plan_id": null,
+    "pm_last_four": null,
+    "pm_type": null,
+    "stripe_id": null,
+    "trial_ends_at": null,
+    "updated_at": "2026-12-11T02:31:11.000000Z"
+   },
+   "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+   "created_at": "2026-12-11T02:31:11.000000Z",
+   "has_logo": false,
+   "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+   "logo_url": null,
+   "media": [],
+   "name": "Admin's Workspace",
+   "updated_at": "2026-12-11T02:31:11.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "posts/Board": {
+  "boardColumns": [],
+  "channel": null,
+  "columns": [],
+  "displayTimezone": "UTC",
+  "filterAccounts": [],
+  "filters": {
+   "channels": [],
+   "labels": [],
+   "untagged": false
+  },
+  "group": "status",
+  "groups": [
+   "status",
+   "tag",
+   "channel"
+  ],
+  "hasChannels": false,
+  "labels": [],
+  "scope": "all",
+  "timezones": [
+   {
+    "label": "Abidjan",
+    "offset": "GMT",
+    "value": "Africa/Abidjan"
+   },
+   {
+    "label": "Accra",
+    "offset": "GMT",
+    "value": "Africa/Accra"
+   },
+   {
+    "label": "Addis Ababa",
+    "offset": "GMT+3",
+    "value": "Africa/Addis_Ababa"
+   },
+   {
+    "label": "Algiers",
+    "offset": "GMT+1",
+    "value": "Africa/Algiers"
+   },
+   {
+    "label": "Asmara",
+    "offset": "GMT+3",
+    "value": "Africa/Asmara"
+   },
+   {
+    "label": "Bamako",
+    "offset": "GMT",
+    "value": "Africa/Bamako"
+   },
+   {
+    "label": "Bangui",
+    "offset": "GMT+1",
+    "value": "Africa/Bangui"
+   },
+   {
+    "label": "Banjul",
+    "offset": "GMT",
+    "value": "Africa/Banjul"
+   },
+   {
+    "label": "Bissau",
+    "offset": "GMT",
+    "value": "Africa/Bissau"
+   },
+   {
+    "label": "Blantyre",
+    "offset": "GMT+2",
+    "value": "Africa/Blantyre"
+   },
+   {
+    "label": "Brazzaville",
+    "offset": "GMT+1",
+    "value": "Africa/Brazzaville"
+   },
+   {
+    "label": "Bujumbura",
+    "offset": "GMT+2",
+    "value": "Africa/Bujumbura"
+   },
+   {
+    "label": "Cairo",
+    "offset": "GMT+2",
+    "value": "Africa/Cairo"
+   },
+   {
+    "label": "Casablanca",
+    "offset": "GMT",
+    "value": "Africa/Casablanca"
+   },
+   {
+    "label": "Ceuta",
+    "offset": "GMT+1",
+    "value": "Africa/Ceuta"
+   },
+   {
+    "label": "Conakry",
+    "offset": "GMT",
+    "value": "Africa/Conakry"
+   },
+   {
+    "label": "Dakar",
+    "offset": "GMT",
+    "value": "Africa/Dakar"
+   },
+   {
+    "label": "Dar es Salaam",
+    "offset": "GMT+3",
+    "value": "Africa/Dar_es_Salaam"
+   },
+   {
+    "label": "Djibouti",
+    "offset": "GMT+3",
+    "value": "Africa/Djibouti"
+   },
+   {
+    "label": "Douala",
+    "offset": "GMT+1",
+    "value": "Africa/Douala"
+   },
+   {
+    "label": "El Aaiun",
+    "offset": "GMT",
+    "value": "Africa/El_Aaiun"
+   },
+   {
+    "label": "Freetown",
+    "offset": "GMT",
+    "value": "Africa/Freetown"
+   },
+   {
+    "label": "Gaborone",
+    "offset": "GMT+2",
+    "value": "Africa/Gaborone"
+   },
+   {
+    "label": "Harare",
+    "offset": "GMT+2",
+    "value": "Africa/Harare"
+   },
+   {
+    "label": "Johannesburg",
+    "offset": "GMT+2",
+    "value": "Africa/Johannesburg"
+   },
+   {
+    "label": "Juba",
+    "offset": "GMT+2",
+    "value": "Africa/Juba"
+   },
+   {
+    "label": "Kampala",
+    "offset": "GMT+3",
+    "value": "Africa/Kampala"
+   },
+   {
+    "label": "Khartoum",
+    "offset": "GMT+2",
+    "value": "Africa/Khartoum"
+   },
+   {
+    "label": "Kigali",
+    "offset": "GMT+2",
+    "value": "Africa/Kigali"
+   },
+   {
+    "label": "Kinshasa",
+    "offset": "GMT+1",
+    "value": "Africa/Kinshasa"
+   },
+   {
+    "label": "Lagos",
+    "offset": "GMT+1",
+    "value": "Africa/Lagos"
+   },
+   {
+    "label": "Libreville",
+    "offset": "GMT+1",
+    "value": "Africa/Libreville"
+   },
+   {
+    "label": "Lome",
+    "offset": "GMT",
+    "value": "Africa/Lome"
+   },
+   {
+    "label": "Luanda",
+    "offset": "GMT+1",
+    "value": "Africa/Luanda"
+   },
+   {
+    "label": "Lubumbashi",
+    "offset": "GMT+2",
+    "value": "Africa/Lubumbashi"
+   },
+   {
+    "label": "Lusaka",
+    "offset": "GMT+2",
+    "value": "Africa/Lusaka"
+   },
+   {
+    "label": "Malabo",
+    "offset": "GMT+1",
+    "value": "Africa/Malabo"
+   },
+   {
+    "label": "Maputo",
+    "offset": "GMT+2",
+    "value": "Africa/Maputo"
+   },
+   {
+    "label": "Maseru",
+    "offset": "GMT+2",
+    "value": "Africa/Maseru"
+   },
+   {
+    "label": "Mbabane",
+    "offset": "GMT+2",
+    "value": "Africa/Mbabane"
+   },
+   {
+    "label": "Mogadishu",
+    "offset": "GMT+3",
+    "value": "Africa/Mogadishu"
+   },
+   {
+    "label": "Monrovia",
+    "offset": "GMT",
+    "value": "Africa/Monrovia"
+   },
+   {
+    "label": "Nairobi",
+    "offset": "GMT+3",
+    "value": "Africa/Nairobi"
+   },
+   {
+    "label": "Ndjamena",
+    "offset": "GMT+1",
+    "value": "Africa/Ndjamena"
+   },
+   {
+    "label": "Niamey",
+    "offset": "GMT+1",
+    "value": "Africa/Niamey"
+   },
+   {
+    "label": "Nouakchott",
+    "offset": "GMT",
+    "value": "Africa/Nouakchott"
+   },
+   {
+    "label": "Ouagadougou",
+    "offset": "GMT",
+    "value": "Africa/Ouagadougou"
+   },
+   {
+    "label": "Porto-Novo",
+    "offset": "GMT+1",
+    "value": "Africa/Porto-Novo"
+   },
+   {
+    "label": "Sao Tome",
+    "offset": "GMT",
+    "value": "Africa/Sao_Tome"
+   },
+   {
+    "label": "Tripoli",
+    "offset": "GMT+2",
+    "value": "Africa/Tripoli"
+   },
+   {
+    "label": "Tunis",
+    "offset": "GMT+1",
+    "value": "Africa/Tunis"
+   },
+   {
+    "label": "Windhoek",
+    "offset": "GMT+2",
+    "value": "Africa/Windhoek"
+   },
+   {
+    "label": "Adak",
+    "offset": "GMT-10",
+    "value": "America/Adak"
+   },
+   {
+    "label": "Anchorage",
+    "offset": "GMT-9",
+    "value": "America/Anchorage"
+   },
+   {
+    "label": "Anguilla",
+    "offset": "GMT-4",
+    "value": "America/Anguilla"
+   },
+   {
+    "label": "Antigua",
+    "offset": "GMT-4",
+    "value": "America/Antigua"
+   },
+   {
+    "label": "Araguaina",
+    "offset": "GMT-3",
+    "value": "America/Araguaina"
+   },
+   {
+    "label": "Buenos Aires",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Buenos_Aires"
+   },
+   {
+    "label": "Catamarca",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Catamarca"
+   },
+   {
+    "label": "Cordoba",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Cordoba"
+   },
+   {
+    "label": "Jujuy",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Jujuy"
+   },
+   {
+    "label": "La Rioja",
+    "offset": "GMT-3",
+    "value": "America/Argentina/La_Rioja"
+   },
+   {
+    "label": "Mendoza",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Mendoza"
+   },
+   {
+    "label": "Rio Gallegos",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Rio_Gallegos"
+   },
+   {
+    "label": "Salta",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Salta"
+   },
+   {
+    "label": "San Juan",
+    "offset": "GMT-3",
+    "value": "America/Argentina/San_Juan"
+   },
+   {
+    "label": "San Luis",
+    "offset": "GMT-3",
+    "value": "America/Argentina/San_Luis"
+   },
+   {
+    "label": "Tucuman",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Tucuman"
+   },
+   {
+    "label": "Ushuaia",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Ushuaia"
+   },
+   {
+    "label": "Aruba",
+    "offset": "GMT-4",
+    "value": "America/Aruba"
+   },
+   {
+    "label": "Asuncion",
+    "offset": "GMT-3",
+    "value": "America/Asuncion"
+   },
+   {
+    "label": "Atikokan",
+    "offset": "GMT-5",
+    "value": "America/Atikokan"
+   },
+   {
+    "label": "Bahia",
+    "offset": "GMT-3",
+    "value": "America/Bahia"
+   },
+   {
+    "label": "Bahia Banderas",
+    "offset": "GMT-6",
+    "value": "America/Bahia_Banderas"
+   },
+   {
+    "label": "Barbados",
+    "offset": "GMT-4",
+    "value": "America/Barbados"
+   },
+   {
+    "label": "Belem",
+    "offset": "GMT-3",
+    "value": "America/Belem"
+   },
+   {
+    "label": "Belize",
+    "offset": "GMT-6",
+    "value": "America/Belize"
+   },
+   {
+    "label": "Blanc-Sablon",
+    "offset": "GMT-4",
+    "value": "America/Blanc-Sablon"
+   },
+   {
+    "label": "Boa Vista",
+    "offset": "GMT-4",
+    "value": "America/Boa_Vista"
+   },
+   {
+    "label": "Bogota",
+    "offset": "GMT-5",
+    "value": "America/Bogota"
+   },
+   {
+    "label": "Boise",
+    "offset": "GMT-7",
+    "value": "America/Boise"
+   },
+   {
+    "label": "Cambridge Bay",
+    "offset": "GMT-7",
+    "value": "America/Cambridge_Bay"
+   },
+   {
+    "label": "Campo Grande",
+    "offset": "GMT-4",
+    "value": "America/Campo_Grande"
+   },
+   {
+    "label": "Cancun",
+    "offset": "GMT-5",
+    "value": "America/Cancun"
+   },
+   {
+    "label": "Caracas",
+    "offset": "GMT-4",
+    "value": "America/Caracas"
+   },
+   {
+    "label": "Cayenne",
+    "offset": "GMT-3",
+    "value": "America/Cayenne"
+   },
+   {
+    "label": "Cayman",
+    "offset": "GMT-5",
+    "value": "America/Cayman"
+   },
+   {
+    "label": "Chicago",
+    "offset": "GMT-6",
+    "value": "America/Chicago"
+   },
+   {
+    "label": "Chihuahua",
+    "offset": "GMT-6",
+    "value": "America/Chihuahua"
+   },
+   {
+    "label": "Ciudad Juarez",
+    "offset": "GMT-7",
+    "value": "America/Ciudad_Juarez"
+   },
+   {
+    "label": "Costa Rica",
+    "offset": "GMT-6",
+    "value": "America/Costa_Rica"
+   },
+   {
+    "label": "Coyhaique",
+    "offset": "GMT-3",
+    "value": "America/Coyhaique"
+   },
+   {
+    "label": "Creston",
+    "offset": "GMT-7",
+    "value": "America/Creston"
+   },
+   {
+    "label": "Cuiaba",
+    "offset": "GMT-4",
+    "value": "America/Cuiaba"
+   },
+   {
+    "label": "Curacao",
+    "offset": "GMT-4",
+    "value": "America/Curacao"
+   },
+   {
+    "label": "Danmarkshavn",
+    "offset": "GMT",
+    "value": "America/Danmarkshavn"
+   },
+   {
+    "label": "Dawson",
+    "offset": "GMT-7",
+    "value": "America/Dawson"
+   },
+   {
+    "label": "Dawson Creek",
+    "offset": "GMT-7",
+    "value": "America/Dawson_Creek"
+   },
+   {
+    "label": "Denver",
+    "offset": "GMT-7",
+    "value": "America/Denver"
+   },
+   {
+    "label": "Detroit",
+    "offset": "GMT-5",
+    "value": "America/Detroit"
+   },
+   {
+    "label": "Dominica",
+    "offset": "GMT-4",
+    "value": "America/Dominica"
+   },
+   {
+    "label": "Edmonton",
+    "offset": "GMT-6",
+    "value": "America/Edmonton"
+   },
+   {
+    "label": "Eirunepe",
+    "offset": "GMT-5",
+    "value": "America/Eirunepe"
+   },
+   {
+    "label": "El Salvador",
+    "offset": "GMT-6",
+    "value": "America/El_Salvador"
+   },
+   {
+    "label": "Fort Nelson",
+    "offset": "GMT-7",
+    "value": "America/Fort_Nelson"
+   },
+   {
+    "label": "Fortaleza",
+    "offset": "GMT-3",
+    "value": "America/Fortaleza"
+   },
+   {
+    "label": "Glace Bay",
+    "offset": "GMT-4",
+    "value": "America/Glace_Bay"
+   },
+   {
+    "label": "Goose Bay",
+    "offset": "GMT-4",
+    "value": "America/Goose_Bay"
+   },
+   {
+    "label": "Grand Turk",
+    "offset": "GMT-5",
+    "value": "America/Grand_Turk"
+   },
+   {
+    "label": "Grenada",
+    "offset": "GMT-4",
+    "value": "America/Grenada"
+   },
+   {
+    "label": "Guadeloupe",
+    "offset": "GMT-4",
+    "value": "America/Guadeloupe"
+   },
+   {
+    "label": "Guatemala",
+    "offset": "GMT-6",
+    "value": "America/Guatemala"
+   },
+   {
+    "label": "Guayaquil",
+    "offset": "GMT-5",
+    "value": "America/Guayaquil"
+   },
+   {
+    "label": "Guyana",
+    "offset": "GMT-4",
+    "value": "America/Guyana"
+   },
+   {
+    "label": "Halifax",
+    "offset": "GMT-4",
+    "value": "America/Halifax"
+   },
+   {
+    "label": "Havana",
+    "offset": "GMT-5",
+    "value": "America/Havana"
+   },
+   {
+    "label": "Hermosillo",
+    "offset": "GMT-7",
+    "value": "America/Hermosillo"
+   },
+   {
+    "label": "Indianapolis",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Indianapolis"
+   },
+   {
+    "label": "Knox",
+    "offset": "GMT-6",
+    "value": "America/Indiana/Knox"
+   },
+   {
+    "label": "Marengo",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Marengo"
+   },
+   {
+    "label": "Petersburg",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Petersburg"
+   },
+   {
+    "label": "Tell City",
+    "offset": "GMT-6",
+    "value": "America/Indiana/Tell_City"
+   },
+   {
+    "label": "Vevay",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Vevay"
+   },
+   {
+    "label": "Vincennes",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Vincennes"
+   },
+   {
+    "label": "Winamac",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Winamac"
+   },
+   {
+    "label": "Inuvik",
+    "offset": "GMT-6",
+    "value": "America/Inuvik"
+   },
+   {
+    "label": "Iqaluit",
+    "offset": "GMT-5",
+    "value": "America/Iqaluit"
+   },
+   {
+    "label": "Jamaica",
+    "offset": "GMT-5",
+    "value": "America/Jamaica"
+   },
+   {
+    "label": "Juneau",
+    "offset": "GMT-9",
+    "value": "America/Juneau"
+   },
+   {
+    "label": "Louisville",
+    "offset": "GMT-5",
+    "value": "America/Kentucky/Louisville"
+   },
+   {
+    "label": "Monticello",
+    "offset": "GMT-5",
+    "value": "America/Kentucky/Monticello"
+   },
+   {
+    "label": "Kralendijk",
+    "offset": "GMT-4",
+    "value": "America/Kralendijk"
+   },
+   {
+    "label": "La Paz",
+    "offset": "GMT-4",
+    "value": "America/La_Paz"
+   },
+   {
+    "label": "Lima",
+    "offset": "GMT-5",
+    "value": "America/Lima"
+   },
+   {
+    "label": "Los Angeles",
+    "offset": "GMT-8",
+    "value": "America/Los_Angeles"
+   },
+   {
+    "label": "Lower Princes",
+    "offset": "GMT-4",
+    "value": "America/Lower_Princes"
+   },
+   {
+    "label": "Maceio",
+    "offset": "GMT-3",
+    "value": "America/Maceio"
+   },
+   {
+    "label": "Managua",
+    "offset": "GMT-6",
+    "value": "America/Managua"
+   },
+   {
+    "label": "Manaus",
+    "offset": "GMT-4",
+    "value": "America/Manaus"
+   },
+   {
+    "label": "Marigot",
+    "offset": "GMT-4",
+    "value": "America/Marigot"
+   },
+   {
+    "label": "Martinique",
+    "offset": "GMT-4",
+    "value": "America/Martinique"
+   },
+   {
+    "label": "Matamoros",
+    "offset": "GMT-6",
+    "value": "America/Matamoros"
+   },
+   {
+    "label": "Mazatlan",
+    "offset": "GMT-7",
+    "value": "America/Mazatlan"
+   },
+   {
+    "label": "Menominee",
+    "offset": "GMT-6",
+    "value": "America/Menominee"
+   },
+   {
+    "label": "Merida",
+    "offset": "GMT-6",
+    "value": "America/Merida"
+   },
+   {
+    "label": "Metlakatla",
+    "offset": "GMT-9",
+    "value": "America/Metlakatla"
+   },
+   {
+    "label": "Mexico City",
+    "offset": "GMT-6",
+    "value": "America/Mexico_City"
+   },
+   {
+    "label": "Miquelon",
+    "offset": "GMT-3",
+    "value": "America/Miquelon"
+   },
+   {
+    "label": "Moncton",
+    "offset": "GMT-4",
+    "value": "America/Moncton"
+   },
+   {
+    "label": "Monterrey",
+    "offset": "GMT-6",
+    "value": "America/Monterrey"
+   },
+   {
+    "label": "Montevideo",
+    "offset": "GMT-3",
+    "value": "America/Montevideo"
+   },
+   {
+    "label": "Montserrat",
+    "offset": "GMT-4",
+    "value": "America/Montserrat"
+   },
+   {
+    "label": "Nassau",
+    "offset": "GMT-5",
+    "value": "America/Nassau"
+   },
+   {
+    "label": "New York",
+    "offset": "GMT-5",
+    "value": "America/New_York"
+   },
+   {
+    "label": "Nome",
+    "offset": "GMT-9",
+    "value": "America/Nome"
+   },
+   {
+    "label": "Noronha",
+    "offset": "GMT-2",
+    "value": "America/Noronha"
+   },
+   {
+    "label": "Beulah",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/Beulah"
+   },
+   {
+    "label": "Center",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/Center"
+   },
+   {
+    "label": "New Salem",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/New_Salem"
+   },
+   {
+    "label": "Nuuk",
+    "offset": "GMT-2",
+    "value": "America/Nuuk"
+   },
+   {
+    "label": "Ojinaga",
+    "offset": "GMT-6",
+    "value": "America/Ojinaga"
+   },
+   {
+    "label": "Panama",
+    "offset": "GMT-5",
+    "value": "America/Panama"
+   },
+   {
+    "label": "Paramaribo",
+    "offset": "GMT-3",
+    "value": "America/Paramaribo"
+   },
+   {
+    "label": "Phoenix",
+    "offset": "GMT-7",
+    "value": "America/Phoenix"
+   },
+   {
+    "label": "Port-au-Prince",
+    "offset": "GMT-5",
+    "value": "America/Port-au-Prince"
+   },
+   {
+    "label": "Port of Spain",
+    "offset": "GMT-4",
+    "value": "America/Port_of_Spain"
+   },
+   {
+    "label": "Porto Velho",
+    "offset": "GMT-4",
+    "value": "America/Porto_Velho"
+   },
+   {
+    "label": "Puerto Rico",
+    "offset": "GMT-4",
+    "value": "America/Puerto_Rico"
+   },
+   {
+    "label": "Punta Arenas",
+    "offset": "GMT-3",
+    "value": "America/Punta_Arenas"
+   },
+   {
+    "label": "Rankin Inlet",
+    "offset": "GMT-6",
+    "value": "America/Rankin_Inlet"
+   },
+   {
+    "label": "Recife",
+    "offset": "GMT-3",
+    "value": "America/Recife"
+   },
+   {
+    "label": "Regina",
+    "offset": "GMT-6",
+    "value": "America/Regina"
+   },
+   {
+    "label": "Resolute",
+    "offset": "GMT-6",
+    "value": "America/Resolute"
+   },
+   {
+    "label": "Rio Branco",
+    "offset": "GMT-5",
+    "value": "America/Rio_Branco"
+   },
+   {
+    "label": "Santarem",
+    "offset": "GMT-3",
+    "value": "America/Santarem"
+   },
+   {
+    "label": "Santiago",
+    "offset": "GMT-3",
+    "value": "America/Santiago"
+   },
+   {
+    "label": "Santo Domingo",
+    "offset": "GMT-4",
+    "value": "America/Santo_Domingo"
+   },
+   {
+    "label": "Sao Paulo",
+    "offset": "GMT-3",
+    "value": "America/Sao_Paulo"
+   },
+   {
+    "label": "Scoresbysund",
+    "offset": "GMT-2",
+    "value": "America/Scoresbysund"
+   },
+   {
+    "label": "Sitka",
+    "offset": "GMT-9",
+    "value": "America/Sitka"
+   },
+   {
+    "label": "St Barthelemy",
+    "offset": "GMT-4",
+    "value": "America/St_Barthelemy"
+   },
+   {
+    "label": "St Johns",
+    "offset": "GMT-3:30",
+    "value": "America/St_Johns"
+   },
+   {
+    "label": "St Kitts",
+    "offset": "GMT-4",
+    "value": "America/St_Kitts"
+   },
+   {
+    "label": "St Lucia",
+    "offset": "GMT-4",
+    "value": "America/St_Lucia"
+   },
+   {
+    "label": "St Thomas",
+    "offset": "GMT-4",
+    "value": "America/St_Thomas"
+   },
+   {
+    "label": "St Vincent",
+    "offset": "GMT-4",
+    "value": "America/St_Vincent"
+   },
+   {
+    "label": "Swift Current",
+    "offset": "GMT-6",
+    "value": "America/Swift_Current"
+   },
+   {
+    "label": "Tegucigalpa",
+    "offset": "GMT-6",
+    "value": "America/Tegucigalpa"
+   },
+   {
+    "label": "Thule",
+    "offset": "GMT-4",
+    "value": "America/Thule"
+   },
+   {
+    "label": "Tijuana",
+    "offset": "GMT-8",
+    "value": "America/Tijuana"
+   },
+   {
+    "label": "Toronto",
+    "offset": "GMT-5",
+    "value": "America/Toronto"
+   },
+   {
+    "label": "Tortola",
+    "offset": "GMT-4",
+    "value": "America/Tortola"
+   },
+   {
+    "label": "Vancouver",
+    "offset": "GMT-7",
+    "value": "America/Vancouver"
+   },
+   {
+    "label": "Whitehorse",
+    "offset": "GMT-7",
+    "value": "America/Whitehorse"
+   },
+   {
+    "label": "Winnipeg",
+    "offset": "GMT-5",
+    "value": "America/Winnipeg"
+   },
+   {
+    "label": "Yakutat",
+    "offset": "GMT-9",
+    "value": "America/Yakutat"
+   },
+   {
+    "label": "Casey",
+    "offset": "GMT+8",
+    "value": "Antarctica/Casey"
+   },
+   {
+    "label": "Davis",
+    "offset": "GMT+7",
+    "value": "Antarctica/Davis"
+   },
+   {
+    "label": "DumontDUrville",
+    "offset": "GMT+10",
+    "value": "Antarctica/DumontDUrville"
+   },
+   {
+    "label": "Macquarie",
+    "offset": "GMT+11",
+    "value": "Antarctica/Macquarie"
+   },
+   {
+    "label": "Mawson",
+    "offset": "GMT+5",
+    "value": "Antarctica/Mawson"
+   },
+   {
+    "label": "McMurdo",
+    "offset": "GMT+13",
+    "value": "Antarctica/McMurdo"
+   },
+   {
+    "label": "Palmer",
+    "offset": "GMT-3",
+    "value": "Antarctica/Palmer"
+   },
+   {
+    "label": "Rothera",
+    "offset": "GMT-3",
+    "value": "Antarctica/Rothera"
+   },
+   {
+    "label": "Syowa",
+    "offset": "GMT+3",
+    "value": "Antarctica/Syowa"
+   },
+   {
+    "label": "Troll",
+    "offset": "GMT",
+    "value": "Antarctica/Troll"
+   },
+   {
+    "label": "Vostok",
+    "offset": "GMT+5",
+    "value": "Antarctica/Vostok"
+   },
+   {
+    "label": "Longyearbyen",
+    "offset": "GMT+1",
+    "value": "Arctic/Longyearbyen"
+   },
+   {
+    "label": "Aden",
+    "offset": "GMT+3",
+    "value": "Asia/Aden"
+   },
+   {
+    "label": "Almaty",
+    "offset": "GMT+5",
+    "value": "Asia/Almaty"
+   },
+   {
+    "label": "Amman",
+    "offset": "GMT+3",
+    "value": "Asia/Amman"
+   },
+   {
+    "label": "Anadyr",
+    "offset": "GMT+12",
+    "value": "Asia/Anadyr"
+   },
+   {
+    "label": "Aqtau",
+    "offset": "GMT+5",
+    "value": "Asia/Aqtau"
+   },
+   {
+    "label": "Aqtobe",
+    "offset": "GMT+5",
+    "value": "Asia/Aqtobe"
+   },
+   {
+    "label": "Ashgabat",
+    "offset": "GMT+5",
+    "value": "Asia/Ashgabat"
+   },
+   {
+    "label": "Atyrau",
+    "offset": "GMT+5",
+    "value": "Asia/Atyrau"
+   },
+   {
+    "label": "Baghdad",
+    "offset": "GMT+3",
+    "value": "Asia/Baghdad"
+   },
+   {
+    "label": "Bahrain",
+    "offset": "GMT+3",
+    "value": "Asia/Bahrain"
+   },
+   {
+    "label": "Baku",
+    "offset": "GMT+4",
+    "value": "Asia/Baku"
+   },
+   {
+    "label": "Bangkok",
+    "offset": "GMT+7",
+    "value": "Asia/Bangkok"
+   },
+   {
+    "label": "Barnaul",
+    "offset": "GMT+7",
+    "value": "Asia/Barnaul"
+   },
+   {
+    "label": "Beirut",
+    "offset": "GMT+2",
+    "value": "Asia/Beirut"
+   },
+   {
+    "label": "Bishkek",
+    "offset": "GMT+6",
+    "value": "Asia/Bishkek"
+   },
+   {
+    "label": "Brunei",
+    "offset": "GMT+8",
+    "value": "Asia/Brunei"
+   },
+   {
+    "label": "Chita",
+    "offset": "GMT+9",
+    "value": "Asia/Chita"
+   },
+   {
+    "label": "Colombo",
+    "offset": "GMT+5:30",
+    "value": "Asia/Colombo"
+   },
+   {
+    "label": "Damascus",
+    "offset": "GMT+3",
+    "value": "Asia/Damascus"
+   },
+   {
+    "label": "Dhaka",
+    "offset": "GMT+6",
+    "value": "Asia/Dhaka"
+   },
+   {
+    "label": "Dili",
+    "offset": "GMT+9",
+    "value": "Asia/Dili"
+   },
+   {
+    "label": "Dubai",
+    "offset": "GMT+4",
+    "value": "Asia/Dubai"
+   },
+   {
+    "label": "Dushanbe",
+    "offset": "GMT+5",
+    "value": "Asia/Dushanbe"
+   },
+   {
+    "label": "Famagusta",
+    "offset": "GMT+2",
+    "value": "Asia/Famagusta"
+   },
+   {
+    "label": "Gaza",
+    "offset": "GMT+2",
+    "value": "Asia/Gaza"
+   },
+   {
+    "label": "Hebron",
+    "offset": "GMT+2",
+    "value": "Asia/Hebron"
+   },
+   {
+    "label": "Ho Chi Minh",
+    "offset": "GMT+7",
+    "value": "Asia/Ho_Chi_Minh"
+   },
+   {
+    "label": "Hong Kong",
+    "offset": "GMT+8",
+    "value": "Asia/Hong_Kong"
+   },
+   {
+    "label": "Hovd",
+    "offset": "GMT+7",
+    "value": "Asia/Hovd"
+   },
+   {
+    "label": "Irkutsk",
+    "offset": "GMT+8",
+    "value": "Asia/Irkutsk"
+   },
+   {
+    "label": "Jakarta",
+    "offset": "GMT+7",
+    "value": "Asia/Jakarta"
+   },
+   {
+    "label": "Jayapura",
+    "offset": "GMT+9",
+    "value": "Asia/Jayapura"
+   },
+   {
+    "label": "Jerusalem",
+    "offset": "GMT+2",
+    "value": "Asia/Jerusalem"
+   },
+   {
+    "label": "Kabul",
+    "offset": "GMT+4:30",
+    "value": "Asia/Kabul"
+   },
+   {
+    "label": "Kamchatka",
+    "offset": "GMT+12",
+    "value": "Asia/Kamchatka"
+   },
+   {
+    "label": "Karachi",
+    "offset": "GMT+5",
+    "value": "Asia/Karachi"
+   },
+   {
+    "label": "Kathmandu",
+    "offset": "GMT+5:45",
+    "value": "Asia/Kathmandu"
+   },
+   {
+    "label": "Khandyga",
+    "offset": "GMT+9",
+    "value": "Asia/Khandyga"
+   },
+   {
+    "label": "Kolkata",
+    "offset": "GMT+5:30",
+    "value": "Asia/Kolkata"
+   },
+   {
+    "label": "Krasnoyarsk",
+    "offset": "GMT+7",
+    "value": "Asia/Krasnoyarsk"
+   },
+   {
+    "label": "Kuala Lumpur",
+    "offset": "GMT+8",
+    "value": "Asia/Kuala_Lumpur"
+   },
+   {
+    "label": "Kuching",
+    "offset": "GMT+8",
+    "value": "Asia/Kuching"
+   },
+   {
+    "label": "Kuwait",
+    "offset": "GMT+3",
+    "value": "Asia/Kuwait"
+   },
+   {
+    "label": "Macau",
+    "offset": "GMT+8",
+    "value": "Asia/Macau"
+   },
+   {
+    "label": "Magadan",
+    "offset": "GMT+11",
+    "value": "Asia/Magadan"
+   },
+   {
+    "label": "Makassar",
+    "offset": "GMT+8",
+    "value": "Asia/Makassar"
+   },
+   {
+    "label": "Manila",
+    "offset": "GMT+8",
+    "value": "Asia/Manila"
+   },
+   {
+    "label": "Muscat",
+    "offset": "GMT+4",
+    "value": "Asia/Muscat"
+   },
+   {
+    "label": "Nicosia",
+    "offset": "GMT+2",
+    "value": "Asia/Nicosia"
+   },
+   {
+    "label": "Novokuznetsk",
+    "offset": "GMT+7",
+    "value": "Asia/Novokuznetsk"
+   },
+   {
+    "label": "Novosibirsk",
+    "offset": "GMT+7",
+    "value": "Asia/Novosibirsk"
+   },
+   {
+    "label": "Omsk",
+    "offset": "GMT+6",
+    "value": "Asia/Omsk"
+   },
+   {
+    "label": "Oral",
+    "offset": "GMT+5",
+    "value": "Asia/Oral"
+   },
+   {
+    "label": "Phnom Penh",
+    "offset": "GMT+7",
+    "value": "Asia/Phnom_Penh"
+   },
+   {
+    "label": "Pontianak",
+    "offset": "GMT+7",
+    "value": "Asia/Pontianak"
+   },
+   {
+    "label": "Pyongyang",
+    "offset": "GMT+9",
+    "value": "Asia/Pyongyang"
+   },
+   {
+    "label": "Qatar",
+    "offset": "GMT+3",
+    "value": "Asia/Qatar"
+   },
+   {
+    "label": "Qostanay",
+    "offset": "GMT+5",
+    "value": "Asia/Qostanay"
+   },
+   {
+    "label": "Qyzylorda",
+    "offset": "GMT+5",
+    "value": "Asia/Qyzylorda"
+   },
+   {
+    "label": "Riyadh",
+    "offset": "GMT+3",
+    "value": "Asia/Riyadh"
+   },
+   {
+    "label": "Sakhalin",
+    "offset": "GMT+11",
+    "value": "Asia/Sakhalin"
+   },
+   {
+    "label": "Samarkand",
+    "offset": "GMT+5",
+    "value": "Asia/Samarkand"
+   },
+   {
+    "label": "Seoul",
+    "offset": "GMT+9",
+    "value": "Asia/Seoul"
+   },
+   {
+    "label": "Shanghai",
+    "offset": "GMT+8",
+    "value": "Asia/Shanghai"
+   },
+   {
+    "label": "Singapore",
+    "offset": "GMT+8",
+    "value": "Asia/Singapore"
+   },
+   {
+    "label": "Srednekolymsk",
+    "offset": "GMT+11",
+    "value": "Asia/Srednekolymsk"
+   },
+   {
+    "label": "Taipei",
+    "offset": "GMT+8",
+    "value": "Asia/Taipei"
+   },
+   {
+    "label": "Tashkent",
+    "offset": "GMT+5",
+    "value": "Asia/Tashkent"
+   },
+   {
+    "label": "Tbilisi",
+    "offset": "GMT+4",
+    "value": "Asia/Tbilisi"
+   },
+   {
+    "label": "Tehran",
+    "offset": "GMT+3:30",
+    "value": "Asia/Tehran"
+   },
+   {
+    "label": "Thimphu",
+    "offset": "GMT+6",
+    "value": "Asia/Thimphu"
+   },
+   {
+    "label": "Tokyo",
+    "offset": "GMT+9",
+    "value": "Asia/Tokyo"
+   },
+   {
+    "label": "Tomsk",
+    "offset": "GMT+7",
+    "value": "Asia/Tomsk"
+   },
+   {
+    "label": "Ulaanbaatar",
+    "offset": "GMT+8",
+    "value": "Asia/Ulaanbaatar"
+   },
+   {
+    "label": "Urumqi",
+    "offset": "GMT+6",
+    "value": "Asia/Urumqi"
+   },
+   {
+    "label": "Ust-Nera",
+    "offset": "GMT+10",
+    "value": "Asia/Ust-Nera"
+   },
+   {
+    "label": "Vientiane",
+    "offset": "GMT+7",
+    "value": "Asia/Vientiane"
+   },
+   {
+    "label": "Vladivostok",
+    "offset": "GMT+10",
+    "value": "Asia/Vladivostok"
+   },
+   {
+    "label": "Yakutsk",
+    "offset": "GMT+9",
+    "value": "Asia/Yakutsk"
+   },
+   {
+    "label": "Yangon",
+    "offset": "GMT+6:30",
+    "value": "Asia/Yangon"
+   },
+   {
+    "label": "Yekaterinburg",
+    "offset": "GMT+5",
+    "value": "Asia/Yekaterinburg"
+   },
+   {
+    "label": "Yerevan",
+    "offset": "GMT+4",
+    "value": "Asia/Yerevan"
+   },
+   {
+    "label": "Azores",
+    "offset": "GMT-1",
+    "value": "Atlantic/Azores"
+   },
+   {
+    "label": "Bermuda",
+    "offset": "GMT-4",
+    "value": "Atlantic/Bermuda"
+   },
+   {
+    "label": "Canary",
+    "offset": "GMT",
+    "value": "Atlantic/Canary"
+   },
+   {
+    "label": "Cape Verde",
+    "offset": "GMT-1",
+    "value": "Atlantic/Cape_Verde"
+   },
+   {
+    "label": "Faroe",
+    "offset": "GMT",
+    "value": "Atlantic/Faroe"
+   },
+   {
+    "label": "Madeira",
+    "offset": "GMT",
+    "value": "Atlantic/Madeira"
+   },
+   {
+    "label": "Reykjavik",
+    "offset": "GMT",
+    "value": "Atlantic/Reykjavik"
+   },
+   {
+    "label": "South Georgia",
+    "offset": "GMT-2",
+    "value": "Atlantic/South_Georgia"
+   },
+   {
+    "label": "St Helena",
+    "offset": "GMT",
+    "value": "Atlantic/St_Helena"
+   },
+   {
+    "label": "Stanley",
+    "offset": "GMT-3",
+    "value": "Atlantic/Stanley"
+   },
+   {
+    "label": "Adelaide",
+    "offset": "GMT+10:30",
+    "value": "Australia/Adelaide"
+   },
+   {
+    "label": "Brisbane",
+    "offset": "GMT+10",
+    "value": "Australia/Brisbane"
+   },
+   {
+    "label": "Broken Hill",
+    "offset": "GMT+10:30",
+    "value": "Australia/Broken_Hill"
+   },
+   {
+    "label": "Darwin",
+    "offset": "GMT+9:30",
+    "value": "Australia/Darwin"
+   },
+   {
+    "label": "Eucla",
+    "offset": "GMT+8:45",
+    "value": "Australia/Eucla"
+   },
+   {
+    "label": "Hobart",
+    "offset": "GMT+11",
+    "value": "Australia/Hobart"
+   },
+   {
+    "label": "Lindeman",
+    "offset": "GMT+10",
+    "value": "Australia/Lindeman"
+   },
+   {
+    "label": "Lord Howe",
+    "offset": "GMT+11",
+    "value": "Australia/Lord_Howe"
+   },
+   {
+    "label": "Melbourne",
+    "offset": "GMT+11",
+    "value": "Australia/Melbourne"
+   },
+   {
+    "label": "Perth",
+    "offset": "GMT+8",
+    "value": "Australia/Perth"
+   },
+   {
+    "label": "Sydney",
+    "offset": "GMT+11",
+    "value": "Australia/Sydney"
+   },
+   {
+    "label": "Amsterdam",
+    "offset": "GMT+1",
+    "value": "Europe/Amsterdam"
+   },
+   {
+    "label": "Andorra",
+    "offset": "GMT+1",
+    "value": "Europe/Andorra"
+   },
+   {
+    "label": "Astrakhan",
+    "offset": "GMT+4",
+    "value": "Europe/Astrakhan"
+   },
+   {
+    "label": "Athens",
+    "offset": "GMT+2",
+    "value": "Europe/Athens"
+   },
+   {
+    "label": "Belgrade",
+    "offset": "GMT+1",
+    "value": "Europe/Belgrade"
+   },
+   {
+    "label": "Berlin",
+    "offset": "GMT+1",
+    "value": "Europe/Berlin"
+   },
+   {
+    "label": "Bratislava",
+    "offset": "GMT+1",
+    "value": "Europe/Bratislava"
+   },
+   {
+    "label": "Brussels",
+    "offset": "GMT+1",
+    "value": "Europe/Brussels"
+   },
+   {
+    "label": "Bucharest",
+    "offset": "GMT+2",
+    "value": "Europe/Bucharest"
+   },
+   {
+    "label": "Budapest",
+    "offset": "GMT+1",
+    "value": "Europe/Budapest"
+   },
+   {
+    "label": "Busingen",
+    "offset": "GMT+1",
+    "value": "Europe/Busingen"
+   },
+   {
+    "label": "Chisinau",
+    "offset": "GMT+2",
+    "value": "Europe/Chisinau"
+   },
+   {
+    "label": "Copenhagen",
+    "offset": "GMT+1",
+    "value": "Europe/Copenhagen"
+   },
+   {
+    "label": "Dublin",
+    "offset": "GMT",
+    "value": "Europe/Dublin"
+   },
+   {
+    "label": "Gibraltar",
+    "offset": "GMT+1",
+    "value": "Europe/Gibraltar"
+   },
+   {
+    "label": "Guernsey",
+    "offset": "GMT",
+    "value": "Europe/Guernsey"
+   },
+   {
+    "label": "Helsinki",
+    "offset": "GMT+2",
+    "value": "Europe/Helsinki"
+   },
+   {
+    "label": "Isle of Man",
+    "offset": "GMT",
+    "value": "Europe/Isle_of_Man"
+   },
+   {
+    "label": "Istanbul",
+    "offset": "GMT+3",
+    "value": "Europe/Istanbul"
+   },
+   {
+    "label": "Jersey",
+    "offset": "GMT",
+    "value": "Europe/Jersey"
+   },
+   {
+    "label": "Kaliningrad",
+    "offset": "GMT+2",
+    "value": "Europe/Kaliningrad"
+   },
+   {
+    "label": "Kirov",
+    "offset": "GMT+3",
+    "value": "Europe/Kirov"
+   },
+   {
+    "label": "Kyiv",
+    "offset": "GMT+2",
+    "value": "Europe/Kyiv"
+   },
+   {
+    "label": "Lisbon",
+    "offset": "GMT",
+    "value": "Europe/Lisbon"
+   },
+   {
+    "label": "Ljubljana",
+    "offset": "GMT+1",
+    "value": "Europe/Ljubljana"
+   },
+   {
+    "label": "London",
+    "offset": "GMT",
+    "value": "Europe/London"
+   },
+   {
+    "label": "Luxembourg",
+    "offset": "GMT+1",
+    "value": "Europe/Luxembourg"
+   },
+   {
+    "label": "Madrid",
+    "offset": "GMT+1",
+    "value": "Europe/Madrid"
+   },
+   {
+    "label": "Malta",
+    "offset": "GMT+1",
+    "value": "Europe/Malta"
+   },
+   {
+    "label": "Mariehamn",
+    "offset": "GMT+2",
+    "value": "Europe/Mariehamn"
+   },
+   {
+    "label": "Minsk",
+    "offset": "GMT+3",
+    "value": "Europe/Minsk"
+   },
+   {
+    "label": "Monaco",
+    "offset": "GMT+1",
+    "value": "Europe/Monaco"
+   },
+   {
+    "label": "Moscow",
+    "offset": "GMT+3",
+    "value": "Europe/Moscow"
+   },
+   {
+    "label": "Oslo",
+    "offset": "GMT+1",
+    "value": "Europe/Oslo"
+   },
+   {
+    "label": "Paris",
+    "offset": "GMT+1",
+    "value": "Europe/Paris"
+   },
+   {
+    "label": "Podgorica",
+    "offset": "GMT+1",
+    "value": "Europe/Podgorica"
+   },
+   {
+    "label": "Prague",
+    "offset": "GMT+1",
+    "value": "Europe/Prague"
+   },
+   {
+    "label": "Riga",
+    "offset": "GMT+2",
+    "value": "Europe/Riga"
+   },
+   {
+    "label": "Rome",
+    "offset": "GMT+1",
+    "value": "Europe/Rome"
+   },
+   {
+    "label": "Samara",
+    "offset": "GMT+4",
+    "value": "Europe/Samara"
+   },
+   {
+    "label": "San Marino",
+    "offset": "GMT+1",
+    "value": "Europe/San_Marino"
+   },
+   {
+    "label": "Sarajevo",
+    "offset": "GMT+1",
+    "value": "Europe/Sarajevo"
+   },
+   {
+    "label": "Saratov",
+    "offset": "GMT+4",
+    "value": "Europe/Saratov"
+   },
+   {
+    "label": "Simferopol",
+    "offset": "GMT+3",
+    "value": "Europe/Simferopol"
+   },
+   {
+    "label": "Skopje",
+    "offset": "GMT+1",
+    "value": "Europe/Skopje"
+   },
+   {
+    "label": "Sofia",
+    "offset": "GMT+2",
+    "value": "Europe/Sofia"
+   },
+   {
+    "label": "Stockholm",
+    "offset": "GMT+1",
+    "value": "Europe/Stockholm"
+   },
+   {
+    "label": "Tallinn",
+    "offset": "GMT+2",
+    "value": "Europe/Tallinn"
+   },
+   {
+    "label": "Tirane",
+    "offset": "GMT+1",
+    "value": "Europe/Tirane"
+   },
+   {
+    "label": "Ulyanovsk",
+    "offset": "GMT+4",
+    "value": "Europe/Ulyanovsk"
+   },
+   {
+    "label": "Vaduz",
+    "offset": "GMT+1",
+    "value": "Europe/Vaduz"
+   },
+   {
+    "label": "Vatican",
+    "offset": "GMT+1",
+    "value": "Europe/Vatican"
+   },
+   {
+    "label": "Vienna",
+    "offset": "GMT+1",
+    "value": "Europe/Vienna"
+   },
+   {
+    "label": "Vilnius",
+    "offset": "GMT+2",
+    "value": "Europe/Vilnius"
+   },
+   {
+    "label": "Volgograd",
+    "offset": "GMT+3",
+    "value": "Europe/Volgograd"
+   },
+   {
+    "label": "Warsaw",
+    "offset": "GMT+1",
+    "value": "Europe/Warsaw"
+   },
+   {
+    "label": "Zagreb",
+    "offset": "GMT+1",
+    "value": "Europe/Zagreb"
+   },
+   {
+    "label": "Zurich",
+    "offset": "GMT+1",
+    "value": "Europe/Zurich"
+   },
+   {
+    "label": "Antananarivo",
+    "offset": "GMT+3",
+    "value": "Indian/Antananarivo"
+   },
+   {
+    "label": "Chagos",
+    "offset": "GMT+6",
+    "value": "Indian/Chagos"
+   },
+   {
+    "label": "Christmas",
+    "offset": "GMT+7",
+    "value": "Indian/Christmas"
+   },
+   {
+    "label": "Cocos",
+    "offset": "GMT+6:30",
+    "value": "Indian/Cocos"
+   },
+   {
+    "label": "Comoro",
+    "offset": "GMT+3",
+    "value": "Indian/Comoro"
+   },
+   {
+    "label": "Kerguelen",
+    "offset": "GMT+5",
+    "value": "Indian/Kerguelen"
+   },
+   {
+    "label": "Mahe",
+    "offset": "GMT+4",
+    "value": "Indian/Mahe"
+   },
+   {
+    "label": "Maldives",
+    "offset": "GMT+5",
+    "value": "Indian/Maldives"
+   },
+   {
+    "label": "Mauritius",
+    "offset": "GMT+4",
+    "value": "Indian/Mauritius"
+   },
+   {
+    "label": "Mayotte",
+    "offset": "GMT+3",
+    "value": "Indian/Mayotte"
+   },
+   {
+    "label": "Reunion",
+    "offset": "GMT+4",
+    "value": "Indian/Reunion"
+   },
+   {
+    "label": "Apia",
+    "offset": "GMT+13",
+    "value": "Pacific/Apia"
+   },
+   {
+    "label": "Auckland",
+    "offset": "GMT+13",
+    "value": "Pacific/Auckland"
+   },
+   {
+    "label": "Bougainville",
+    "offset": "GMT+11",
+    "value": "Pacific/Bougainville"
+   },
+   {
+    "label": "Chatham",
+    "offset": "GMT+13:45",
+    "value": "Pacific/Chatham"
+   },
+   {
+    "label": "Chuuk",
+    "offset": "GMT+10",
+    "value": "Pacific/Chuuk"
+   },
+   {
+    "label": "Easter",
+    "offset": "GMT-5",
+    "value": "Pacific/Easter"
+   },
+   {
+    "label": "Efate",
+    "offset": "GMT+11",
+    "value": "Pacific/Efate"
+   },
+   {
+    "label": "Fakaofo",
+    "offset": "GMT+13",
+    "value": "Pacific/Fakaofo"
+   },
+   {
+    "label": "Fiji",
+    "offset": "GMT+12",
+    "value": "Pacific/Fiji"
+   },
+   {
+    "label": "Funafuti",
+    "offset": "GMT+12",
+    "value": "Pacific/Funafuti"
+   },
+   {
+    "label": "Galapagos",
+    "offset": "GMT-6",
+    "value": "Pacific/Galapagos"
+   },
+   {
+    "label": "Gambier",
+    "offset": "GMT-9",
+    "value": "Pacific/Gambier"
+   },
+   {
+    "label": "Guadalcanal",
+    "offset": "GMT+11",
+    "value": "Pacific/Guadalcanal"
+   },
+   {
+    "label": "Guam",
+    "offset": "GMT+10",
+    "value": "Pacific/Guam"
+   },
+   {
+    "label": "Honolulu",
+    "offset": "GMT-10",
+    "value": "Pacific/Honolulu"
+   },
+   {
+    "label": "Kanton",
+    "offset": "GMT+13",
+    "value": "Pacific/Kanton"
+   },
+   {
+    "label": "Kiritimati",
+    "offset": "GMT+14",
+    "value": "Pacific/Kiritimati"
+   },
+   {
+    "label": "Kosrae",
+    "offset": "GMT+11",
+    "value": "Pacific/Kosrae"
+   },
+   {
+    "label": "Kwajalein",
+    "offset": "GMT+12",
+    "value": "Pacific/Kwajalein"
+   },
+   {
+    "label": "Majuro",
+    "offset": "GMT+12",
+    "value": "Pacific/Majuro"
+   },
+   {
+    "label": "Marquesas",
+    "offset": "GMT-9:30",
+    "value": "Pacific/Marquesas"
+   },
+   {
+    "label": "Midway",
+    "offset": "GMT-11",
+    "value": "Pacific/Midway"
+   },
+   {
+    "label": "Nauru",
+    "offset": "GMT+12",
+    "value": "Pacific/Nauru"
+   },
+   {
+    "label": "Niue",
+    "offset": "GMT-11",
+    "value": "Pacific/Niue"
+   },
+   {
+    "label": "Norfolk",
+    "offset": "GMT+12",
+    "value": "Pacific/Norfolk"
+   },
+   {
+    "label": "Noumea",
+    "offset": "GMT+11",
+    "value": "Pacific/Noumea"
+   },
+   {
+    "label": "Pago Pago",
+    "offset": "GMT-11",
+    "value": "Pacific/Pago_Pago"
+   },
+   {
+    "label": "Palau",
+    "offset": "GMT+9",
+    "value": "Pacific/Palau"
+   },
+   {
+    "label": "Pitcairn",
+    "offset": "GMT-8",
+    "value": "Pacific/Pitcairn"
+   },
+   {
+    "label": "Pohnpei",
+    "offset": "GMT+11",
+    "value": "Pacific/Pohnpei"
+   },
+   {
+    "label": "Port Moresby",
+    "offset": "GMT+10",
+    "value": "Pacific/Port_Moresby"
+   },
+   {
+    "label": "Rarotonga",
+    "offset": "GMT-10",
+    "value": "Pacific/Rarotonga"
+   },
+   {
+    "label": "Saipan",
+    "offset": "GMT+10",
+    "value": "Pacific/Saipan"
+   },
+   {
+    "label": "Tahiti",
+    "offset": "GMT-10",
+    "value": "Pacific/Tahiti"
+   },
+   {
+    "label": "Tarawa",
+    "offset": "GMT+12",
+    "value": "Pacific/Tarawa"
+   },
+   {
+    "label": "Tongatapu",
+    "offset": "GMT+13",
+    "value": "Pacific/Tongatapu"
+   },
+   {
+    "label": "Wake",
+    "offset": "GMT+12",
+    "value": "Pacific/Wake"
+   },
+   {
+    "label": "Wallis",
+    "offset": "GMT+12",
+    "value": "Pacific/Wallis"
+   },
+   {
+    "label": "UTC",
+    "offset": "GMT",
+    "value": "UTC"
+   }
+  ]
+ },
+ "publish/Index": {
+  "authUserId": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+  "channel": null,
+  "counts": {
+   "approvals": 0,
+   "drafts": 0,
+   "queue": 0,
+   "sent": 0
+  },
+  "displayTimezone": "UTC",
+  "editPost": null,
+  "filterAccounts": [],
+  "filters": {
+   "channels": [],
+   "labels": [],
+   "untagged": false
+  },
+  "hasData": false,
+  "hasQueueSlots": false,
+  "highlightNoteId": null,
+  "labels": [],
+  "openComposer": false,
+  "openComposerAssistant": false,
+  "openPostDetailsId": null,
+  "openPostNotesId": null,
+  "postNotes": null,
+  "posts": {
+   "current_page": 1,
+   "data": [],
+   "first_page_url": "http://127.0.0.1:18080/schedule?page=1",
+   "from": null,
+   "last_page": 1,
+   "last_page_url": "http://127.0.0.1:18080/schedule?page=1",
+   "links": [
+    {
+     "active": false,
+     "label": "&laquo; Previous",
+     "page": null,
+     "url": null
+    },
+    {
+     "active": true,
+     "label": "1",
+     "page": 1,
+     "url": "http://127.0.0.1:18080/schedule?page=1"
+    },
+    {
+     "active": false,
+     "label": "Next &raquo;",
+     "page": null,
+     "url": null
+    }
+   ],
+   "next_page_url": null,
+   "path": "http://127.0.0.1:18080/schedule",
+   "per_page": 25,
+   "prev_page_url": null,
+   "to": null,
+   "total": 0
+  },
+  "queue": {
+   "days": [],
+   "maxQueueDays": 90,
+   "pending": [],
+   "publishing": [],
+   "queueDays": 14
+  },
+  "scope": "all",
+  "tab": "queue",
+  "timezones": [
+   {
+    "label": "Abidjan",
+    "offset": "GMT",
+    "value": "Africa/Abidjan"
+   },
+   {
+    "label": "Accra",
+    "offset": "GMT",
+    "value": "Africa/Accra"
+   },
+   {
+    "label": "Addis Ababa",
+    "offset": "GMT+3",
+    "value": "Africa/Addis_Ababa"
+   },
+   {
+    "label": "Algiers",
+    "offset": "GMT+1",
+    "value": "Africa/Algiers"
+   },
+   {
+    "label": "Asmara",
+    "offset": "GMT+3",
+    "value": "Africa/Asmara"
+   },
+   {
+    "label": "Bamako",
+    "offset": "GMT",
+    "value": "Africa/Bamako"
+   },
+   {
+    "label": "Bangui",
+    "offset": "GMT+1",
+    "value": "Africa/Bangui"
+   },
+   {
+    "label": "Banjul",
+    "offset": "GMT",
+    "value": "Africa/Banjul"
+   },
+   {
+    "label": "Bissau",
+    "offset": "GMT",
+    "value": "Africa/Bissau"
+   },
+   {
+    "label": "Blantyre",
+    "offset": "GMT+2",
+    "value": "Africa/Blantyre"
+   },
+   {
+    "label": "Brazzaville",
+    "offset": "GMT+1",
+    "value": "Africa/Brazzaville"
+   },
+   {
+    "label": "Bujumbura",
+    "offset": "GMT+2",
+    "value": "Africa/Bujumbura"
+   },
+   {
+    "label": "Cairo",
+    "offset": "GMT+2",
+    "value": "Africa/Cairo"
+   },
+   {
+    "label": "Casablanca",
+    "offset": "GMT",
+    "value": "Africa/Casablanca"
+   },
+   {
+    "label": "Ceuta",
+    "offset": "GMT+1",
+    "value": "Africa/Ceuta"
+   },
+   {
+    "label": "Conakry",
+    "offset": "GMT",
+    "value": "Africa/Conakry"
+   },
+   {
+    "label": "Dakar",
+    "offset": "GMT",
+    "value": "Africa/Dakar"
+   },
+   {
+    "label": "Dar es Salaam",
+    "offset": "GMT+3",
+    "value": "Africa/Dar_es_Salaam"
+   },
+   {
+    "label": "Djibouti",
+    "offset": "GMT+3",
+    "value": "Africa/Djibouti"
+   },
+   {
+    "label": "Douala",
+    "offset": "GMT+1",
+    "value": "Africa/Douala"
+   },
+   {
+    "label": "El Aaiun",
+    "offset": "GMT",
+    "value": "Africa/El_Aaiun"
+   },
+   {
+    "label": "Freetown",
+    "offset": "GMT",
+    "value": "Africa/Freetown"
+   },
+   {
+    "label": "Gaborone",
+    "offset": "GMT+2",
+    "value": "Africa/Gaborone"
+   },
+   {
+    "label": "Harare",
+    "offset": "GMT+2",
+    "value": "Africa/Harare"
+   },
+   {
+    "label": "Johannesburg",
+    "offset": "GMT+2",
+    "value": "Africa/Johannesburg"
+   },
+   {
+    "label": "Juba",
+    "offset": "GMT+2",
+    "value": "Africa/Juba"
+   },
+   {
+    "label": "Kampala",
+    "offset": "GMT+3",
+    "value": "Africa/Kampala"
+   },
+   {
+    "label": "Khartoum",
+    "offset": "GMT+2",
+    "value": "Africa/Khartoum"
+   },
+   {
+    "label": "Kigali",
+    "offset": "GMT+2",
+    "value": "Africa/Kigali"
+   },
+   {
+    "label": "Kinshasa",
+    "offset": "GMT+1",
+    "value": "Africa/Kinshasa"
+   },
+   {
+    "label": "Lagos",
+    "offset": "GMT+1",
+    "value": "Africa/Lagos"
+   },
+   {
+    "label": "Libreville",
+    "offset": "GMT+1",
+    "value": "Africa/Libreville"
+   },
+   {
+    "label": "Lome",
+    "offset": "GMT",
+    "value": "Africa/Lome"
+   },
+   {
+    "label": "Luanda",
+    "offset": "GMT+1",
+    "value": "Africa/Luanda"
+   },
+   {
+    "label": "Lubumbashi",
+    "offset": "GMT+2",
+    "value": "Africa/Lubumbashi"
+   },
+   {
+    "label": "Lusaka",
+    "offset": "GMT+2",
+    "value": "Africa/Lusaka"
+   },
+   {
+    "label": "Malabo",
+    "offset": "GMT+1",
+    "value": "Africa/Malabo"
+   },
+   {
+    "label": "Maputo",
+    "offset": "GMT+2",
+    "value": "Africa/Maputo"
+   },
+   {
+    "label": "Maseru",
+    "offset": "GMT+2",
+    "value": "Africa/Maseru"
+   },
+   {
+    "label": "Mbabane",
+    "offset": "GMT+2",
+    "value": "Africa/Mbabane"
+   },
+   {
+    "label": "Mogadishu",
+    "offset": "GMT+3",
+    "value": "Africa/Mogadishu"
+   },
+   {
+    "label": "Monrovia",
+    "offset": "GMT",
+    "value": "Africa/Monrovia"
+   },
+   {
+    "label": "Nairobi",
+    "offset": "GMT+3",
+    "value": "Africa/Nairobi"
+   },
+   {
+    "label": "Ndjamena",
+    "offset": "GMT+1",
+    "value": "Africa/Ndjamena"
+   },
+   {
+    "label": "Niamey",
+    "offset": "GMT+1",
+    "value": "Africa/Niamey"
+   },
+   {
+    "label": "Nouakchott",
+    "offset": "GMT",
+    "value": "Africa/Nouakchott"
+   },
+   {
+    "label": "Ouagadougou",
+    "offset": "GMT",
+    "value": "Africa/Ouagadougou"
+   },
+   {
+    "label": "Porto-Novo",
+    "offset": "GMT+1",
+    "value": "Africa/Porto-Novo"
+   },
+   {
+    "label": "Sao Tome",
+    "offset": "GMT",
+    "value": "Africa/Sao_Tome"
+   },
+   {
+    "label": "Tripoli",
+    "offset": "GMT+2",
+    "value": "Africa/Tripoli"
+   },
+   {
+    "label": "Tunis",
+    "offset": "GMT+1",
+    "value": "Africa/Tunis"
+   },
+   {
+    "label": "Windhoek",
+    "offset": "GMT+2",
+    "value": "Africa/Windhoek"
+   },
+   {
+    "label": "Adak",
+    "offset": "GMT-10",
+    "value": "America/Adak"
+   },
+   {
+    "label": "Anchorage",
+    "offset": "GMT-9",
+    "value": "America/Anchorage"
+   },
+   {
+    "label": "Anguilla",
+    "offset": "GMT-4",
+    "value": "America/Anguilla"
+   },
+   {
+    "label": "Antigua",
+    "offset": "GMT-4",
+    "value": "America/Antigua"
+   },
+   {
+    "label": "Araguaina",
+    "offset": "GMT-3",
+    "value": "America/Araguaina"
+   },
+   {
+    "label": "Buenos Aires",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Buenos_Aires"
+   },
+   {
+    "label": "Catamarca",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Catamarca"
+   },
+   {
+    "label": "Cordoba",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Cordoba"
+   },
+   {
+    "label": "Jujuy",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Jujuy"
+   },
+   {
+    "label": "La Rioja",
+    "offset": "GMT-3",
+    "value": "America/Argentina/La_Rioja"
+   },
+   {
+    "label": "Mendoza",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Mendoza"
+   },
+   {
+    "label": "Rio Gallegos",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Rio_Gallegos"
+   },
+   {
+    "label": "Salta",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Salta"
+   },
+   {
+    "label": "San Juan",
+    "offset": "GMT-3",
+    "value": "America/Argentina/San_Juan"
+   },
+   {
+    "label": "San Luis",
+    "offset": "GMT-3",
+    "value": "America/Argentina/San_Luis"
+   },
+   {
+    "label": "Tucuman",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Tucuman"
+   },
+   {
+    "label": "Ushuaia",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Ushuaia"
+   },
+   {
+    "label": "Aruba",
+    "offset": "GMT-4",
+    "value": "America/Aruba"
+   },
+   {
+    "label": "Asuncion",
+    "offset": "GMT-3",
+    "value": "America/Asuncion"
+   },
+   {
+    "label": "Atikokan",
+    "offset": "GMT-5",
+    "value": "America/Atikokan"
+   },
+   {
+    "label": "Bahia",
+    "offset": "GMT-3",
+    "value": "America/Bahia"
+   },
+   {
+    "label": "Bahia Banderas",
+    "offset": "GMT-6",
+    "value": "America/Bahia_Banderas"
+   },
+   {
+    "label": "Barbados",
+    "offset": "GMT-4",
+    "value": "America/Barbados"
+   },
+   {
+    "label": "Belem",
+    "offset": "GMT-3",
+    "value": "America/Belem"
+   },
+   {
+    "label": "Belize",
+    "offset": "GMT-6",
+    "value": "America/Belize"
+   },
+   {
+    "label": "Blanc-Sablon",
+    "offset": "GMT-4",
+    "value": "America/Blanc-Sablon"
+   },
+   {
+    "label": "Boa Vista",
+    "offset": "GMT-4",
+    "value": "America/Boa_Vista"
+   },
+   {
+    "label": "Bogota",
+    "offset": "GMT-5",
+    "value": "America/Bogota"
+   },
+   {
+    "label": "Boise",
+    "offset": "GMT-7",
+    "value": "America/Boise"
+   },
+   {
+    "label": "Cambridge Bay",
+    "offset": "GMT-7",
+    "value": "America/Cambridge_Bay"
+   },
+   {
+    "label": "Campo Grande",
+    "offset": "GMT-4",
+    "value": "America/Campo_Grande"
+   },
+   {
+    "label": "Cancun",
+    "offset": "GMT-5",
+    "value": "America/Cancun"
+   },
+   {
+    "label": "Caracas",
+    "offset": "GMT-4",
+    "value": "America/Caracas"
+   },
+   {
+    "label": "Cayenne",
+    "offset": "GMT-3",
+    "value": "America/Cayenne"
+   },
+   {
+    "label": "Cayman",
+    "offset": "GMT-5",
+    "value": "America/Cayman"
+   },
+   {
+    "label": "Chicago",
+    "offset": "GMT-6",
+    "value": "America/Chicago"
+   },
+   {
+    "label": "Chihuahua",
+    "offset": "GMT-6",
+    "value": "America/Chihuahua"
+   },
+   {
+    "label": "Ciudad Juarez",
+    "offset": "GMT-7",
+    "value": "America/Ciudad_Juarez"
+   },
+   {
+    "label": "Costa Rica",
+    "offset": "GMT-6",
+    "value": "America/Costa_Rica"
+   },
+   {
+    "label": "Coyhaique",
+    "offset": "GMT-3",
+    "value": "America/Coyhaique"
+   },
+   {
+    "label": "Creston",
+    "offset": "GMT-7",
+    "value": "America/Creston"
+   },
+   {
+    "label": "Cuiaba",
+    "offset": "GMT-4",
+    "value": "America/Cuiaba"
+   },
+   {
+    "label": "Curacao",
+    "offset": "GMT-4",
+    "value": "America/Curacao"
+   },
+   {
+    "label": "Danmarkshavn",
+    "offset": "GMT",
+    "value": "America/Danmarkshavn"
+   },
+   {
+    "label": "Dawson",
+    "offset": "GMT-7",
+    "value": "America/Dawson"
+   },
+   {
+    "label": "Dawson Creek",
+    "offset": "GMT-7",
+    "value": "America/Dawson_Creek"
+   },
+   {
+    "label": "Denver",
+    "offset": "GMT-7",
+    "value": "America/Denver"
+   },
+   {
+    "label": "Detroit",
+    "offset": "GMT-5",
+    "value": "America/Detroit"
+   },
+   {
+    "label": "Dominica",
+    "offset": "GMT-4",
+    "value": "America/Dominica"
+   },
+   {
+    "label": "Edmonton",
+    "offset": "GMT-6",
+    "value": "America/Edmonton"
+   },
+   {
+    "label": "Eirunepe",
+    "offset": "GMT-5",
+    "value": "America/Eirunepe"
+   },
+   {
+    "label": "El Salvador",
+    "offset": "GMT-6",
+    "value": "America/El_Salvador"
+   },
+   {
+    "label": "Fort Nelson",
+    "offset": "GMT-7",
+    "value": "America/Fort_Nelson"
+   },
+   {
+    "label": "Fortaleza",
+    "offset": "GMT-3",
+    "value": "America/Fortaleza"
+   },
+   {
+    "label": "Glace Bay",
+    "offset": "GMT-4",
+    "value": "America/Glace_Bay"
+   },
+   {
+    "label": "Goose Bay",
+    "offset": "GMT-4",
+    "value": "America/Goose_Bay"
+   },
+   {
+    "label": "Grand Turk",
+    "offset": "GMT-5",
+    "value": "America/Grand_Turk"
+   },
+   {
+    "label": "Grenada",
+    "offset": "GMT-4",
+    "value": "America/Grenada"
+   },
+   {
+    "label": "Guadeloupe",
+    "offset": "GMT-4",
+    "value": "America/Guadeloupe"
+   },
+   {
+    "label": "Guatemala",
+    "offset": "GMT-6",
+    "value": "America/Guatemala"
+   },
+   {
+    "label": "Guayaquil",
+    "offset": "GMT-5",
+    "value": "America/Guayaquil"
+   },
+   {
+    "label": "Guyana",
+    "offset": "GMT-4",
+    "value": "America/Guyana"
+   },
+   {
+    "label": "Halifax",
+    "offset": "GMT-4",
+    "value": "America/Halifax"
+   },
+   {
+    "label": "Havana",
+    "offset": "GMT-5",
+    "value": "America/Havana"
+   },
+   {
+    "label": "Hermosillo",
+    "offset": "GMT-7",
+    "value": "America/Hermosillo"
+   },
+   {
+    "label": "Indianapolis",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Indianapolis"
+   },
+   {
+    "label": "Knox",
+    "offset": "GMT-6",
+    "value": "America/Indiana/Knox"
+   },
+   {
+    "label": "Marengo",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Marengo"
+   },
+   {
+    "label": "Petersburg",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Petersburg"
+   },
+   {
+    "label": "Tell City",
+    "offset": "GMT-6",
+    "value": "America/Indiana/Tell_City"
+   },
+   {
+    "label": "Vevay",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Vevay"
+   },
+   {
+    "label": "Vincennes",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Vincennes"
+   },
+   {
+    "label": "Winamac",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Winamac"
+   },
+   {
+    "label": "Inuvik",
+    "offset": "GMT-6",
+    "value": "America/Inuvik"
+   },
+   {
+    "label": "Iqaluit",
+    "offset": "GMT-5",
+    "value": "America/Iqaluit"
+   },
+   {
+    "label": "Jamaica",
+    "offset": "GMT-5",
+    "value": "America/Jamaica"
+   },
+   {
+    "label": "Juneau",
+    "offset": "GMT-9",
+    "value": "America/Juneau"
+   },
+   {
+    "label": "Louisville",
+    "offset": "GMT-5",
+    "value": "America/Kentucky/Louisville"
+   },
+   {
+    "label": "Monticello",
+    "offset": "GMT-5",
+    "value": "America/Kentucky/Monticello"
+   },
+   {
+    "label": "Kralendijk",
+    "offset": "GMT-4",
+    "value": "America/Kralendijk"
+   },
+   {
+    "label": "La Paz",
+    "offset": "GMT-4",
+    "value": "America/La_Paz"
+   },
+   {
+    "label": "Lima",
+    "offset": "GMT-5",
+    "value": "America/Lima"
+   },
+   {
+    "label": "Los Angeles",
+    "offset": "GMT-8",
+    "value": "America/Los_Angeles"
+   },
+   {
+    "label": "Lower Princes",
+    "offset": "GMT-4",
+    "value": "America/Lower_Princes"
+   },
+   {
+    "label": "Maceio",
+    "offset": "GMT-3",
+    "value": "America/Maceio"
+   },
+   {
+    "label": "Managua",
+    "offset": "GMT-6",
+    "value": "America/Managua"
+   },
+   {
+    "label": "Manaus",
+    "offset": "GMT-4",
+    "value": "America/Manaus"
+   },
+   {
+    "label": "Marigot",
+    "offset": "GMT-4",
+    "value": "America/Marigot"
+   },
+   {
+    "label": "Martinique",
+    "offset": "GMT-4",
+    "value": "America/Martinique"
+   },
+   {
+    "label": "Matamoros",
+    "offset": "GMT-6",
+    "value": "America/Matamoros"
+   },
+   {
+    "label": "Mazatlan",
+    "offset": "GMT-7",
+    "value": "America/Mazatlan"
+   },
+   {
+    "label": "Menominee",
+    "offset": "GMT-6",
+    "value": "America/Menominee"
+   },
+   {
+    "label": "Merida",
+    "offset": "GMT-6",
+    "value": "America/Merida"
+   },
+   {
+    "label": "Metlakatla",
+    "offset": "GMT-9",
+    "value": "America/Metlakatla"
+   },
+   {
+    "label": "Mexico City",
+    "offset": "GMT-6",
+    "value": "America/Mexico_City"
+   },
+   {
+    "label": "Miquelon",
+    "offset": "GMT-3",
+    "value": "America/Miquelon"
+   },
+   {
+    "label": "Moncton",
+    "offset": "GMT-4",
+    "value": "America/Moncton"
+   },
+   {
+    "label": "Monterrey",
+    "offset": "GMT-6",
+    "value": "America/Monterrey"
+   },
+   {
+    "label": "Montevideo",
+    "offset": "GMT-3",
+    "value": "America/Montevideo"
+   },
+   {
+    "label": "Montserrat",
+    "offset": "GMT-4",
+    "value": "America/Montserrat"
+   },
+   {
+    "label": "Nassau",
+    "offset": "GMT-5",
+    "value": "America/Nassau"
+   },
+   {
+    "label": "New York",
+    "offset": "GMT-5",
+    "value": "America/New_York"
+   },
+   {
+    "label": "Nome",
+    "offset": "GMT-9",
+    "value": "America/Nome"
+   },
+   {
+    "label": "Noronha",
+    "offset": "GMT-2",
+    "value": "America/Noronha"
+   },
+   {
+    "label": "Beulah",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/Beulah"
+   },
+   {
+    "label": "Center",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/Center"
+   },
+   {
+    "label": "New Salem",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/New_Salem"
+   },
+   {
+    "label": "Nuuk",
+    "offset": "GMT-2",
+    "value": "America/Nuuk"
+   },
+   {
+    "label": "Ojinaga",
+    "offset": "GMT-6",
+    "value": "America/Ojinaga"
+   },
+   {
+    "label": "Panama",
+    "offset": "GMT-5",
+    "value": "America/Panama"
+   },
+   {
+    "label": "Paramaribo",
+    "offset": "GMT-3",
+    "value": "America/Paramaribo"
+   },
+   {
+    "label": "Phoenix",
+    "offset": "GMT-7",
+    "value": "America/Phoenix"
+   },
+   {
+    "label": "Port-au-Prince",
+    "offset": "GMT-5",
+    "value": "America/Port-au-Prince"
+   },
+   {
+    "label": "Port of Spain",
+    "offset": "GMT-4",
+    "value": "America/Port_of_Spain"
+   },
+   {
+    "label": "Porto Velho",
+    "offset": "GMT-4",
+    "value": "America/Porto_Velho"
+   },
+   {
+    "label": "Puerto Rico",
+    "offset": "GMT-4",
+    "value": "America/Puerto_Rico"
+   },
+   {
+    "label": "Punta Arenas",
+    "offset": "GMT-3",
+    "value": "America/Punta_Arenas"
+   },
+   {
+    "label": "Rankin Inlet",
+    "offset": "GMT-6",
+    "value": "America/Rankin_Inlet"
+   },
+   {
+    "label": "Recife",
+    "offset": "GMT-3",
+    "value": "America/Recife"
+   },
+   {
+    "label": "Regina",
+    "offset": "GMT-6",
+    "value": "America/Regina"
+   },
+   {
+    "label": "Resolute",
+    "offset": "GMT-6",
+    "value": "America/Resolute"
+   },
+   {
+    "label": "Rio Branco",
+    "offset": "GMT-5",
+    "value": "America/Rio_Branco"
+   },
+   {
+    "label": "Santarem",
+    "offset": "GMT-3",
+    "value": "America/Santarem"
+   },
+   {
+    "label": "Santiago",
+    "offset": "GMT-3",
+    "value": "America/Santiago"
+   },
+   {
+    "label": "Santo Domingo",
+    "offset": "GMT-4",
+    "value": "America/Santo_Domingo"
+   },
+   {
+    "label": "Sao Paulo",
+    "offset": "GMT-3",
+    "value": "America/Sao_Paulo"
+   },
+   {
+    "label": "Scoresbysund",
+    "offset": "GMT-2",
+    "value": "America/Scoresbysund"
+   },
+   {
+    "label": "Sitka",
+    "offset": "GMT-9",
+    "value": "America/Sitka"
+   },
+   {
+    "label": "St Barthelemy",
+    "offset": "GMT-4",
+    "value": "America/St_Barthelemy"
+   },
+   {
+    "label": "St Johns",
+    "offset": "GMT-3:30",
+    "value": "America/St_Johns"
+   },
+   {
+    "label": "St Kitts",
+    "offset": "GMT-4",
+    "value": "America/St_Kitts"
+   },
+   {
+    "label": "St Lucia",
+    "offset": "GMT-4",
+    "value": "America/St_Lucia"
+   },
+   {
+    "label": "St Thomas",
+    "offset": "GMT-4",
+    "value": "America/St_Thomas"
+   },
+   {
+    "label": "St Vincent",
+    "offset": "GMT-4",
+    "value": "America/St_Vincent"
+   },
+   {
+    "label": "Swift Current",
+    "offset": "GMT-6",
+    "value": "America/Swift_Current"
+   },
+   {
+    "label": "Tegucigalpa",
+    "offset": "GMT-6",
+    "value": "America/Tegucigalpa"
+   },
+   {
+    "label": "Thule",
+    "offset": "GMT-4",
+    "value": "America/Thule"
+   },
+   {
+    "label": "Tijuana",
+    "offset": "GMT-8",
+    "value": "America/Tijuana"
+   },
+   {
+    "label": "Toronto",
+    "offset": "GMT-5",
+    "value": "America/Toronto"
+   },
+   {
+    "label": "Tortola",
+    "offset": "GMT-4",
+    "value": "America/Tortola"
+   },
+   {
+    "label": "Vancouver",
+    "offset": "GMT-7",
+    "value": "America/Vancouver"
+   },
+   {
+    "label": "Whitehorse",
+    "offset": "GMT-7",
+    "value": "America/Whitehorse"
+   },
+   {
+    "label": "Winnipeg",
+    "offset": "GMT-5",
+    "value": "America/Winnipeg"
+   },
+   {
+    "label": "Yakutat",
+    "offset": "GMT-9",
+    "value": "America/Yakutat"
+   },
+   {
+    "label": "Casey",
+    "offset": "GMT+8",
+    "value": "Antarctica/Casey"
+   },
+   {
+    "label": "Davis",
+    "offset": "GMT+7",
+    "value": "Antarctica/Davis"
+   },
+   {
+    "label": "DumontDUrville",
+    "offset": "GMT+10",
+    "value": "Antarctica/DumontDUrville"
+   },
+   {
+    "label": "Macquarie",
+    "offset": "GMT+11",
+    "value": "Antarctica/Macquarie"
+   },
+   {
+    "label": "Mawson",
+    "offset": "GMT+5",
+    "value": "Antarctica/Mawson"
+   },
+   {
+    "label": "McMurdo",
+    "offset": "GMT+13",
+    "value": "Antarctica/McMurdo"
+   },
+   {
+    "label": "Palmer",
+    "offset": "GMT-3",
+    "value": "Antarctica/Palmer"
+   },
+   {
+    "label": "Rothera",
+    "offset": "GMT-3",
+    "value": "Antarctica/Rothera"
+   },
+   {
+    "label": "Syowa",
+    "offset": "GMT+3",
+    "value": "Antarctica/Syowa"
+   },
+   {
+    "label": "Troll",
+    "offset": "GMT",
+    "value": "Antarctica/Troll"
+   },
+   {
+    "label": "Vostok",
+    "offset": "GMT+5",
+    "value": "Antarctica/Vostok"
+   },
+   {
+    "label": "Longyearbyen",
+    "offset": "GMT+1",
+    "value": "Arctic/Longyearbyen"
+   },
+   {
+    "label": "Aden",
+    "offset": "GMT+3",
+    "value": "Asia/Aden"
+   },
+   {
+    "label": "Almaty",
+    "offset": "GMT+5",
+    "value": "Asia/Almaty"
+   },
+   {
+    "label": "Amman",
+    "offset": "GMT+3",
+    "value": "Asia/Amman"
+   },
+   {
+    "label": "Anadyr",
+    "offset": "GMT+12",
+    "value": "Asia/Anadyr"
+   },
+   {
+    "label": "Aqtau",
+    "offset": "GMT+5",
+    "value": "Asia/Aqtau"
+   },
+   {
+    "label": "Aqtobe",
+    "offset": "GMT+5",
+    "value": "Asia/Aqtobe"
+   },
+   {
+    "label": "Ashgabat",
+    "offset": "GMT+5",
+    "value": "Asia/Ashgabat"
+   },
+   {
+    "label": "Atyrau",
+    "offset": "GMT+5",
+    "value": "Asia/Atyrau"
+   },
+   {
+    "label": "Baghdad",
+    "offset": "GMT+3",
+    "value": "Asia/Baghdad"
+   },
+   {
+    "label": "Bahrain",
+    "offset": "GMT+3",
+    "value": "Asia/Bahrain"
+   },
+   {
+    "label": "Baku",
+    "offset": "GMT+4",
+    "value": "Asia/Baku"
+   },
+   {
+    "label": "Bangkok",
+    "offset": "GMT+7",
+    "value": "Asia/Bangkok"
+   },
+   {
+    "label": "Barnaul",
+    "offset": "GMT+7",
+    "value": "Asia/Barnaul"
+   },
+   {
+    "label": "Beirut",
+    "offset": "GMT+2",
+    "value": "Asia/Beirut"
+   },
+   {
+    "label": "Bishkek",
+    "offset": "GMT+6",
+    "value": "Asia/Bishkek"
+   },
+   {
+    "label": "Brunei",
+    "offset": "GMT+8",
+    "value": "Asia/Brunei"
+   },
+   {
+    "label": "Chita",
+    "offset": "GMT+9",
+    "value": "Asia/Chita"
+   },
+   {
+    "label": "Colombo",
+    "offset": "GMT+5:30",
+    "value": "Asia/Colombo"
+   },
+   {
+    "label": "Damascus",
+    "offset": "GMT+3",
+    "value": "Asia/Damascus"
+   },
+   {
+    "label": "Dhaka",
+    "offset": "GMT+6",
+    "value": "Asia/Dhaka"
+   },
+   {
+    "label": "Dili",
+    "offset": "GMT+9",
+    "value": "Asia/Dili"
+   },
+   {
+    "label": "Dubai",
+    "offset": "GMT+4",
+    "value": "Asia/Dubai"
+   },
+   {
+    "label": "Dushanbe",
+    "offset": "GMT+5",
+    "value": "Asia/Dushanbe"
+   },
+   {
+    "label": "Famagusta",
+    "offset": "GMT+2",
+    "value": "Asia/Famagusta"
+   },
+   {
+    "label": "Gaza",
+    "offset": "GMT+2",
+    "value": "Asia/Gaza"
+   },
+   {
+    "label": "Hebron",
+    "offset": "GMT+2",
+    "value": "Asia/Hebron"
+   },
+   {
+    "label": "Ho Chi Minh",
+    "offset": "GMT+7",
+    "value": "Asia/Ho_Chi_Minh"
+   },
+   {
+    "label": "Hong Kong",
+    "offset": "GMT+8",
+    "value": "Asia/Hong_Kong"
+   },
+   {
+    "label": "Hovd",
+    "offset": "GMT+7",
+    "value": "Asia/Hovd"
+   },
+   {
+    "label": "Irkutsk",
+    "offset": "GMT+8",
+    "value": "Asia/Irkutsk"
+   },
+   {
+    "label": "Jakarta",
+    "offset": "GMT+7",
+    "value": "Asia/Jakarta"
+   },
+   {
+    "label": "Jayapura",
+    "offset": "GMT+9",
+    "value": "Asia/Jayapura"
+   },
+   {
+    "label": "Jerusalem",
+    "offset": "GMT+2",
+    "value": "Asia/Jerusalem"
+   },
+   {
+    "label": "Kabul",
+    "offset": "GMT+4:30",
+    "value": "Asia/Kabul"
+   },
+   {
+    "label": "Kamchatka",
+    "offset": "GMT+12",
+    "value": "Asia/Kamchatka"
+   },
+   {
+    "label": "Karachi",
+    "offset": "GMT+5",
+    "value": "Asia/Karachi"
+   },
+   {
+    "label": "Kathmandu",
+    "offset": "GMT+5:45",
+    "value": "Asia/Kathmandu"
+   },
+   {
+    "label": "Khandyga",
+    "offset": "GMT+9",
+    "value": "Asia/Khandyga"
+   },
+   {
+    "label": "Kolkata",
+    "offset": "GMT+5:30",
+    "value": "Asia/Kolkata"
+   },
+   {
+    "label": "Krasnoyarsk",
+    "offset": "GMT+7",
+    "value": "Asia/Krasnoyarsk"
+   },
+   {
+    "label": "Kuala Lumpur",
+    "offset": "GMT+8",
+    "value": "Asia/Kuala_Lumpur"
+   },
+   {
+    "label": "Kuching",
+    "offset": "GMT+8",
+    "value": "Asia/Kuching"
+   },
+   {
+    "label": "Kuwait",
+    "offset": "GMT+3",
+    "value": "Asia/Kuwait"
+   },
+   {
+    "label": "Macau",
+    "offset": "GMT+8",
+    "value": "Asia/Macau"
+   },
+   {
+    "label": "Magadan",
+    "offset": "GMT+11",
+    "value": "Asia/Magadan"
+   },
+   {
+    "label": "Makassar",
+    "offset": "GMT+8",
+    "value": "Asia/Makassar"
+   },
+   {
+    "label": "Manila",
+    "offset": "GMT+8",
+    "value": "Asia/Manila"
+   },
+   {
+    "label": "Muscat",
+    "offset": "GMT+4",
+    "value": "Asia/Muscat"
+   },
+   {
+    "label": "Nicosia",
+    "offset": "GMT+2",
+    "value": "Asia/Nicosia"
+   },
+   {
+    "label": "Novokuznetsk",
+    "offset": "GMT+7",
+    "value": "Asia/Novokuznetsk"
+   },
+   {
+    "label": "Novosibirsk",
+    "offset": "GMT+7",
+    "value": "Asia/Novosibirsk"
+   },
+   {
+    "label": "Omsk",
+    "offset": "GMT+6",
+    "value": "Asia/Omsk"
+   },
+   {
+    "label": "Oral",
+    "offset": "GMT+5",
+    "value": "Asia/Oral"
+   },
+   {
+    "label": "Phnom Penh",
+    "offset": "GMT+7",
+    "value": "Asia/Phnom_Penh"
+   },
+   {
+    "label": "Pontianak",
+    "offset": "GMT+7",
+    "value": "Asia/Pontianak"
+   },
+   {
+    "label": "Pyongyang",
+    "offset": "GMT+9",
+    "value": "Asia/Pyongyang"
+   },
+   {
+    "label": "Qatar",
+    "offset": "GMT+3",
+    "value": "Asia/Qatar"
+   },
+   {
+    "label": "Qostanay",
+    "offset": "GMT+5",
+    "value": "Asia/Qostanay"
+   },
+   {
+    "label": "Qyzylorda",
+    "offset": "GMT+5",
+    "value": "Asia/Qyzylorda"
+   },
+   {
+    "label": "Riyadh",
+    "offset": "GMT+3",
+    "value": "Asia/Riyadh"
+   },
+   {
+    "label": "Sakhalin",
+    "offset": "GMT+11",
+    "value": "Asia/Sakhalin"
+   },
+   {
+    "label": "Samarkand",
+    "offset": "GMT+5",
+    "value": "Asia/Samarkand"
+   },
+   {
+    "label": "Seoul",
+    "offset": "GMT+9",
+    "value": "Asia/Seoul"
+   },
+   {
+    "label": "Shanghai",
+    "offset": "GMT+8",
+    "value": "Asia/Shanghai"
+   },
+   {
+    "label": "Singapore",
+    "offset": "GMT+8",
+    "value": "Asia/Singapore"
+   },
+   {
+    "label": "Srednekolymsk",
+    "offset": "GMT+11",
+    "value": "Asia/Srednekolymsk"
+   },
+   {
+    "label": "Taipei",
+    "offset": "GMT+8",
+    "value": "Asia/Taipei"
+   },
+   {
+    "label": "Tashkent",
+    "offset": "GMT+5",
+    "value": "Asia/Tashkent"
+   },
+   {
+    "label": "Tbilisi",
+    "offset": "GMT+4",
+    "value": "Asia/Tbilisi"
+   },
+   {
+    "label": "Tehran",
+    "offset": "GMT+3:30",
+    "value": "Asia/Tehran"
+   },
+   {
+    "label": "Thimphu",
+    "offset": "GMT+6",
+    "value": "Asia/Thimphu"
+   },
+   {
+    "label": "Tokyo",
+    "offset": "GMT+9",
+    "value": "Asia/Tokyo"
+   },
+   {
+    "label": "Tomsk",
+    "offset": "GMT+7",
+    "value": "Asia/Tomsk"
+   },
+   {
+    "label": "Ulaanbaatar",
+    "offset": "GMT+8",
+    "value": "Asia/Ulaanbaatar"
+   },
+   {
+    "label": "Urumqi",
+    "offset": "GMT+6",
+    "value": "Asia/Urumqi"
+   },
+   {
+    "label": "Ust-Nera",
+    "offset": "GMT+10",
+    "value": "Asia/Ust-Nera"
+   },
+   {
+    "label": "Vientiane",
+    "offset": "GMT+7",
+    "value": "Asia/Vientiane"
+   },
+   {
+    "label": "Vladivostok",
+    "offset": "GMT+10",
+    "value": "Asia/Vladivostok"
+   },
+   {
+    "label": "Yakutsk",
+    "offset": "GMT+9",
+    "value": "Asia/Yakutsk"
+   },
+   {
+    "label": "Yangon",
+    "offset": "GMT+6:30",
+    "value": "Asia/Yangon"
+   },
+   {
+    "label": "Yekaterinburg",
+    "offset": "GMT+5",
+    "value": "Asia/Yekaterinburg"
+   },
+   {
+    "label": "Yerevan",
+    "offset": "GMT+4",
+    "value": "Asia/Yerevan"
+   },
+   {
+    "label": "Azores",
+    "offset": "GMT-1",
+    "value": "Atlantic/Azores"
+   },
+   {
+    "label": "Bermuda",
+    "offset": "GMT-4",
+    "value": "Atlantic/Bermuda"
+   },
+   {
+    "label": "Canary",
+    "offset": "GMT",
+    "value": "Atlantic/Canary"
+   },
+   {
+    "label": "Cape Verde",
+    "offset": "GMT-1",
+    "value": "Atlantic/Cape_Verde"
+   },
+   {
+    "label": "Faroe",
+    "offset": "GMT",
+    "value": "Atlantic/Faroe"
+   },
+   {
+    "label": "Madeira",
+    "offset": "GMT",
+    "value": "Atlantic/Madeira"
+   },
+   {
+    "label": "Reykjavik",
+    "offset": "GMT",
+    "value": "Atlantic/Reykjavik"
+   },
+   {
+    "label": "South Georgia",
+    "offset": "GMT-2",
+    "value": "Atlantic/South_Georgia"
+   },
+   {
+    "label": "St Helena",
+    "offset": "GMT",
+    "value": "Atlantic/St_Helena"
+   },
+   {
+    "label": "Stanley",
+    "offset": "GMT-3",
+    "value": "Atlantic/Stanley"
+   },
+   {
+    "label": "Adelaide",
+    "offset": "GMT+10:30",
+    "value": "Australia/Adelaide"
+   },
+   {
+    "label": "Brisbane",
+    "offset": "GMT+10",
+    "value": "Australia/Brisbane"
+   },
+   {
+    "label": "Broken Hill",
+    "offset": "GMT+10:30",
+    "value": "Australia/Broken_Hill"
+   },
+   {
+    "label": "Darwin",
+    "offset": "GMT+9:30",
+    "value": "Australia/Darwin"
+   },
+   {
+    "label": "Eucla",
+    "offset": "GMT+8:45",
+    "value": "Australia/Eucla"
+   },
+   {
+    "label": "Hobart",
+    "offset": "GMT+11",
+    "value": "Australia/Hobart"
+   },
+   {
+    "label": "Lindeman",
+    "offset": "GMT+10",
+    "value": "Australia/Lindeman"
+   },
+   {
+    "label": "Lord Howe",
+    "offset": "GMT+11",
+    "value": "Australia/Lord_Howe"
+   },
+   {
+    "label": "Melbourne",
+    "offset": "GMT+11",
+    "value": "Australia/Melbourne"
+   },
+   {
+    "label": "Perth",
+    "offset": "GMT+8",
+    "value": "Australia/Perth"
+   },
+   {
+    "label": "Sydney",
+    "offset": "GMT+11",
+    "value": "Australia/Sydney"
+   },
+   {
+    "label": "Amsterdam",
+    "offset": "GMT+1",
+    "value": "Europe/Amsterdam"
+   },
+   {
+    "label": "Andorra",
+    "offset": "GMT+1",
+    "value": "Europe/Andorra"
+   },
+   {
+    "label": "Astrakhan",
+    "offset": "GMT+4",
+    "value": "Europe/Astrakhan"
+   },
+   {
+    "label": "Athens",
+    "offset": "GMT+2",
+    "value": "Europe/Athens"
+   },
+   {
+    "label": "Belgrade",
+    "offset": "GMT+1",
+    "value": "Europe/Belgrade"
+   },
+   {
+    "label": "Berlin",
+    "offset": "GMT+1",
+    "value": "Europe/Berlin"
+   },
+   {
+    "label": "Bratislava",
+    "offset": "GMT+1",
+    "value": "Europe/Bratislava"
+   },
+   {
+    "label": "Brussels",
+    "offset": "GMT+1",
+    "value": "Europe/Brussels"
+   },
+   {
+    "label": "Bucharest",
+    "offset": "GMT+2",
+    "value": "Europe/Bucharest"
+   },
+   {
+    "label": "Budapest",
+    "offset": "GMT+1",
+    "value": "Europe/Budapest"
+   },
+   {
+    "label": "Busingen",
+    "offset": "GMT+1",
+    "value": "Europe/Busingen"
+   },
+   {
+    "label": "Chisinau",
+    "offset": "GMT+2",
+    "value": "Europe/Chisinau"
+   },
+   {
+    "label": "Copenhagen",
+    "offset": "GMT+1",
+    "value": "Europe/Copenhagen"
+   },
+   {
+    "label": "Dublin",
+    "offset": "GMT",
+    "value": "Europe/Dublin"
+   },
+   {
+    "label": "Gibraltar",
+    "offset": "GMT+1",
+    "value": "Europe/Gibraltar"
+   },
+   {
+    "label": "Guernsey",
+    "offset": "GMT",
+    "value": "Europe/Guernsey"
+   },
+   {
+    "label": "Helsinki",
+    "offset": "GMT+2",
+    "value": "Europe/Helsinki"
+   },
+   {
+    "label": "Isle of Man",
+    "offset": "GMT",
+    "value": "Europe/Isle_of_Man"
+   },
+   {
+    "label": "Istanbul",
+    "offset": "GMT+3",
+    "value": "Europe/Istanbul"
+   },
+   {
+    "label": "Jersey",
+    "offset": "GMT",
+    "value": "Europe/Jersey"
+   },
+   {
+    "label": "Kaliningrad",
+    "offset": "GMT+2",
+    "value": "Europe/Kaliningrad"
+   },
+   {
+    "label": "Kirov",
+    "offset": "GMT+3",
+    "value": "Europe/Kirov"
+   },
+   {
+    "label": "Kyiv",
+    "offset": "GMT+2",
+    "value": "Europe/Kyiv"
+   },
+   {
+    "label": "Lisbon",
+    "offset": "GMT",
+    "value": "Europe/Lisbon"
+   },
+   {
+    "label": "Ljubljana",
+    "offset": "GMT+1",
+    "value": "Europe/Ljubljana"
+   },
+   {
+    "label": "London",
+    "offset": "GMT",
+    "value": "Europe/London"
+   },
+   {
+    "label": "Luxembourg",
+    "offset": "GMT+1",
+    "value": "Europe/Luxembourg"
+   },
+   {
+    "label": "Madrid",
+    "offset": "GMT+1",
+    "value": "Europe/Madrid"
+   },
+   {
+    "label": "Malta",
+    "offset": "GMT+1",
+    "value": "Europe/Malta"
+   },
+   {
+    "label": "Mariehamn",
+    "offset": "GMT+2",
+    "value": "Europe/Mariehamn"
+   },
+   {
+    "label": "Minsk",
+    "offset": "GMT+3",
+    "value": "Europe/Minsk"
+   },
+   {
+    "label": "Monaco",
+    "offset": "GMT+1",
+    "value": "Europe/Monaco"
+   },
+   {
+    "label": "Moscow",
+    "offset": "GMT+3",
+    "value": "Europe/Moscow"
+   },
+   {
+    "label": "Oslo",
+    "offset": "GMT+1",
+    "value": "Europe/Oslo"
+   },
+   {
+    "label": "Paris",
+    "offset": "GMT+1",
+    "value": "Europe/Paris"
+   },
+   {
+    "label": "Podgorica",
+    "offset": "GMT+1",
+    "value": "Europe/Podgorica"
+   },
+   {
+    "label": "Prague",
+    "offset": "GMT+1",
+    "value": "Europe/Prague"
+   },
+   {
+    "label": "Riga",
+    "offset": "GMT+2",
+    "value": "Europe/Riga"
+   },
+   {
+    "label": "Rome",
+    "offset": "GMT+1",
+    "value": "Europe/Rome"
+   },
+   {
+    "label": "Samara",
+    "offset": "GMT+4",
+    "value": "Europe/Samara"
+   },
+   {
+    "label": "San Marino",
+    "offset": "GMT+1",
+    "value": "Europe/San_Marino"
+   },
+   {
+    "label": "Sarajevo",
+    "offset": "GMT+1",
+    "value": "Europe/Sarajevo"
+   },
+   {
+    "label": "Saratov",
+    "offset": "GMT+4",
+    "value": "Europe/Saratov"
+   },
+   {
+    "label": "Simferopol",
+    "offset": "GMT+3",
+    "value": "Europe/Simferopol"
+   },
+   {
+    "label": "Skopje",
+    "offset": "GMT+1",
+    "value": "Europe/Skopje"
+   },
+   {
+    "label": "Sofia",
+    "offset": "GMT+2",
+    "value": "Europe/Sofia"
+   },
+   {
+    "label": "Stockholm",
+    "offset": "GMT+1",
+    "value": "Europe/Stockholm"
+   },
+   {
+    "label": "Tallinn",
+    "offset": "GMT+2",
+    "value": "Europe/Tallinn"
+   },
+   {
+    "label": "Tirane",
+    "offset": "GMT+1",
+    "value": "Europe/Tirane"
+   },
+   {
+    "label": "Ulyanovsk",
+    "offset": "GMT+4",
+    "value": "Europe/Ulyanovsk"
+   },
+   {
+    "label": "Vaduz",
+    "offset": "GMT+1",
+    "value": "Europe/Vaduz"
+   },
+   {
+    "label": "Vatican",
+    "offset": "GMT+1",
+    "value": "Europe/Vatican"
+   },
+   {
+    "label": "Vienna",
+    "offset": "GMT+1",
+    "value": "Europe/Vienna"
+   },
+   {
+    "label": "Vilnius",
+    "offset": "GMT+2",
+    "value": "Europe/Vilnius"
+   },
+   {
+    "label": "Volgograd",
+    "offset": "GMT+3",
+    "value": "Europe/Volgograd"
+   },
+   {
+    "label": "Warsaw",
+    "offset": "GMT+1",
+    "value": "Europe/Warsaw"
+   },
+   {
+    "label": "Zagreb",
+    "offset": "GMT+1",
+    "value": "Europe/Zagreb"
+   },
+   {
+    "label": "Zurich",
+    "offset": "GMT+1",
+    "value": "Europe/Zurich"
+   },
+   {
+    "label": "Antananarivo",
+    "offset": "GMT+3",
+    "value": "Indian/Antananarivo"
+   },
+   {
+    "label": "Chagos",
+    "offset": "GMT+6",
+    "value": "Indian/Chagos"
+   },
+   {
+    "label": "Christmas",
+    "offset": "GMT+7",
+    "value": "Indian/Christmas"
+   },
+   {
+    "label": "Cocos",
+    "offset": "GMT+6:30",
+    "value": "Indian/Cocos"
+   },
+   {
+    "label": "Comoro",
+    "offset": "GMT+3",
+    "value": "Indian/Comoro"
+   },
+   {
+    "label": "Kerguelen",
+    "offset": "GMT+5",
+    "value": "Indian/Kerguelen"
+   },
+   {
+    "label": "Mahe",
+    "offset": "GMT+4",
+    "value": "Indian/Mahe"
+   },
+   {
+    "label": "Maldives",
+    "offset": "GMT+5",
+    "value": "Indian/Maldives"
+   },
+   {
+    "label": "Mauritius",
+    "offset": "GMT+4",
+    "value": "Indian/Mauritius"
+   },
+   {
+    "label": "Mayotte",
+    "offset": "GMT+3",
+    "value": "Indian/Mayotte"
+   },
+   {
+    "label": "Reunion",
+    "offset": "GMT+4",
+    "value": "Indian/Reunion"
+   },
+   {
+    "label": "Apia",
+    "offset": "GMT+13",
+    "value": "Pacific/Apia"
+   },
+   {
+    "label": "Auckland",
+    "offset": "GMT+13",
+    "value": "Pacific/Auckland"
+   },
+   {
+    "label": "Bougainville",
+    "offset": "GMT+11",
+    "value": "Pacific/Bougainville"
+   },
+   {
+    "label": "Chatham",
+    "offset": "GMT+13:45",
+    "value": "Pacific/Chatham"
+   },
+   {
+    "label": "Chuuk",
+    "offset": "GMT+10",
+    "value": "Pacific/Chuuk"
+   },
+   {
+    "label": "Easter",
+    "offset": "GMT-5",
+    "value": "Pacific/Easter"
+   },
+   {
+    "label": "Efate",
+    "offset": "GMT+11",
+    "value": "Pacific/Efate"
+   },
+   {
+    "label": "Fakaofo",
+    "offset": "GMT+13",
+    "value": "Pacific/Fakaofo"
+   },
+   {
+    "label": "Fiji",
+    "offset": "GMT+12",
+    "value": "Pacific/Fiji"
+   },
+   {
+    "label": "Funafuti",
+    "offset": "GMT+12",
+    "value": "Pacific/Funafuti"
+   },
+   {
+    "label": "Galapagos",
+    "offset": "GMT-6",
+    "value": "Pacific/Galapagos"
+   },
+   {
+    "label": "Gambier",
+    "offset": "GMT-9",
+    "value": "Pacific/Gambier"
+   },
+   {
+    "label": "Guadalcanal",
+    "offset": "GMT+11",
+    "value": "Pacific/Guadalcanal"
+   },
+   {
+    "label": "Guam",
+    "offset": "GMT+10",
+    "value": "Pacific/Guam"
+   },
+   {
+    "label": "Honolulu",
+    "offset": "GMT-10",
+    "value": "Pacific/Honolulu"
+   },
+   {
+    "label": "Kanton",
+    "offset": "GMT+13",
+    "value": "Pacific/Kanton"
+   },
+   {
+    "label": "Kiritimati",
+    "offset": "GMT+14",
+    "value": "Pacific/Kiritimati"
+   },
+   {
+    "label": "Kosrae",
+    "offset": "GMT+11",
+    "value": "Pacific/Kosrae"
+   },
+   {
+    "label": "Kwajalein",
+    "offset": "GMT+12",
+    "value": "Pacific/Kwajalein"
+   },
+   {
+    "label": "Majuro",
+    "offset": "GMT+12",
+    "value": "Pacific/Majuro"
+   },
+   {
+    "label": "Marquesas",
+    "offset": "GMT-9:30",
+    "value": "Pacific/Marquesas"
+   },
+   {
+    "label": "Midway",
+    "offset": "GMT-11",
+    "value": "Pacific/Midway"
+   },
+   {
+    "label": "Nauru",
+    "offset": "GMT+12",
+    "value": "Pacific/Nauru"
+   },
+   {
+    "label": "Niue",
+    "offset": "GMT-11",
+    "value": "Pacific/Niue"
+   },
+   {
+    "label": "Norfolk",
+    "offset": "GMT+12",
+    "value": "Pacific/Norfolk"
+   },
+   {
+    "label": "Noumea",
+    "offset": "GMT+11",
+    "value": "Pacific/Noumea"
+   },
+   {
+    "label": "Pago Pago",
+    "offset": "GMT-11",
+    "value": "Pacific/Pago_Pago"
+   },
+   {
+    "label": "Palau",
+    "offset": "GMT+9",
+    "value": "Pacific/Palau"
+   },
+   {
+    "label": "Pitcairn",
+    "offset": "GMT-8",
+    "value": "Pacific/Pitcairn"
+   },
+   {
+    "label": "Pohnpei",
+    "offset": "GMT+11",
+    "value": "Pacific/Pohnpei"
+   },
+   {
+    "label": "Port Moresby",
+    "offset": "GMT+10",
+    "value": "Pacific/Port_Moresby"
+   },
+   {
+    "label": "Rarotonga",
+    "offset": "GMT-10",
+    "value": "Pacific/Rarotonga"
+   },
+   {
+    "label": "Saipan",
+    "offset": "GMT+10",
+    "value": "Pacific/Saipan"
+   },
+   {
+    "label": "Tahiti",
+    "offset": "GMT-10",
+    "value": "Pacific/Tahiti"
+   },
+   {
+    "label": "Tarawa",
+    "offset": "GMT+12",
+    "value": "Pacific/Tarawa"
+   },
+   {
+    "label": "Tongatapu",
+    "offset": "GMT+13",
+    "value": "Pacific/Tongatapu"
+   },
+   {
+    "label": "Wake",
+    "offset": "GMT+12",
+    "value": "Pacific/Wake"
+   },
+   {
+    "label": "Wallis",
+    "offset": "GMT+12",
+    "value": "Pacific/Wallis"
+   },
+   {
+    "label": "UTC",
+    "offset": "GMT",
+    "value": "UTC"
+   }
+  ],
+  "workspace": {
+   "account": {
+    "activated_at": null,
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "first_paid_at": null,
+    "id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "lifecycle_stage": null,
+    "lifecycle_stage_changed_at": null,
+    "name": "Admin's Account",
+    "onboarding_completed_at": null,
+    "onboarding_dismissed_at": null,
+    "onboarding_skipped_steps": null,
+    "owner_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "plan_id": null,
+    "pm_last_four": null,
+    "pm_type": null,
+    "stripe_id": null,
+    "trial_ends_at": null,
+    "updated_at": "2026-12-11T02:31:11.000000Z"
+   },
+   "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+   "created_at": "2026-12-11T02:31:11.000000Z",
+   "has_logo": false,
+   "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+   "logo_url": null,
+   "media": [],
+   "name": "Admin's Workspace",
+   "updated_at": "2026-12-11T02:31:11.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "repurposes/Index": {
+  "destinationAccounts": [],
+  "repurposes": {
+   "data": [],
+   "links": {
+    "first": "http://127.0.0.1:18080/repurposes?page=1",
+    "last": "http://127.0.0.1:18080/repurposes?page=1",
+    "next": null,
+    "prev": null
+   },
+   "meta": {
+    "current_page": 1,
+    "from": null,
+    "last_page": 1,
+    "links": [
+     {
+      "active": false,
+      "label": "&laquo; Previous",
+      "page": null,
+      "url": null
+     },
+     {
+      "active": true,
+      "label": "1",
+      "page": 1,
+      "url": "http://127.0.0.1:18080/repurposes?page=1"
+     },
+     {
+      "active": false,
+      "label": "Next &raquo;",
+      "page": null,
+      "url": null
+     }
+    ],
+    "path": "http://127.0.0.1:18080/repurposes",
+    "per_page": 25,
+    "to": null,
+    "total": 0
+   }
+  },
+  "sourceAccounts": []
+ },
+ "settings/profile/Notifications": {
+  "preferences": {
+   "account_disconnected": true,
+   "collaboration": true,
+   "created_at": "2026-12-11T02:31:45.000000Z",
+   "id": "01a262f1-391e-70f7-9fb7-ded0d7e757ff",
+   "post_failed": true,
+   "post_note_added": true,
+   "post_published": true,
+   "updated_at": "2026-12-11T02:31:45.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "settings/profile/Preferences": {
+  "timezones": [
+   {
+    "label": "Abidjan",
+    "offset": "GMT",
+    "value": "Africa/Abidjan"
+   },
+   {
+    "label": "Accra",
+    "offset": "GMT",
+    "value": "Africa/Accra"
+   },
+   {
+    "label": "Addis Ababa",
+    "offset": "GMT+3",
+    "value": "Africa/Addis_Ababa"
+   },
+   {
+    "label": "Algiers",
+    "offset": "GMT+1",
+    "value": "Africa/Algiers"
+   },
+   {
+    "label": "Asmara",
+    "offset": "GMT+3",
+    "value": "Africa/Asmara"
+   },
+   {
+    "label": "Bamako",
+    "offset": "GMT",
+    "value": "Africa/Bamako"
+   },
+   {
+    "label": "Bangui",
+    "offset": "GMT+1",
+    "value": "Africa/Bangui"
+   },
+   {
+    "label": "Banjul",
+    "offset": "GMT",
+    "value": "Africa/Banjul"
+   },
+   {
+    "label": "Bissau",
+    "offset": "GMT",
+    "value": "Africa/Bissau"
+   },
+   {
+    "label": "Blantyre",
+    "offset": "GMT+2",
+    "value": "Africa/Blantyre"
+   },
+   {
+    "label": "Brazzaville",
+    "offset": "GMT+1",
+    "value": "Africa/Brazzaville"
+   },
+   {
+    "label": "Bujumbura",
+    "offset": "GMT+2",
+    "value": "Africa/Bujumbura"
+   },
+   {
+    "label": "Cairo",
+    "offset": "GMT+2",
+    "value": "Africa/Cairo"
+   },
+   {
+    "label": "Casablanca",
+    "offset": "GMT",
+    "value": "Africa/Casablanca"
+   },
+   {
+    "label": "Ceuta",
+    "offset": "GMT+1",
+    "value": "Africa/Ceuta"
+   },
+   {
+    "label": "Conakry",
+    "offset": "GMT",
+    "value": "Africa/Conakry"
+   },
+   {
+    "label": "Dakar",
+    "offset": "GMT",
+    "value": "Africa/Dakar"
+   },
+   {
+    "label": "Dar es Salaam",
+    "offset": "GMT+3",
+    "value": "Africa/Dar_es_Salaam"
+   },
+   {
+    "label": "Djibouti",
+    "offset": "GMT+3",
+    "value": "Africa/Djibouti"
+   },
+   {
+    "label": "Douala",
+    "offset": "GMT+1",
+    "value": "Africa/Douala"
+   },
+   {
+    "label": "El Aaiun",
+    "offset": "GMT",
+    "value": "Africa/El_Aaiun"
+   },
+   {
+    "label": "Freetown",
+    "offset": "GMT",
+    "value": "Africa/Freetown"
+   },
+   {
+    "label": "Gaborone",
+    "offset": "GMT+2",
+    "value": "Africa/Gaborone"
+   },
+   {
+    "label": "Harare",
+    "offset": "GMT+2",
+    "value": "Africa/Harare"
+   },
+   {
+    "label": "Johannesburg",
+    "offset": "GMT+2",
+    "value": "Africa/Johannesburg"
+   },
+   {
+    "label": "Juba",
+    "offset": "GMT+2",
+    "value": "Africa/Juba"
+   },
+   {
+    "label": "Kampala",
+    "offset": "GMT+3",
+    "value": "Africa/Kampala"
+   },
+   {
+    "label": "Khartoum",
+    "offset": "GMT+2",
+    "value": "Africa/Khartoum"
+   },
+   {
+    "label": "Kigali",
+    "offset": "GMT+2",
+    "value": "Africa/Kigali"
+   },
+   {
+    "label": "Kinshasa",
+    "offset": "GMT+1",
+    "value": "Africa/Kinshasa"
+   },
+   {
+    "label": "Lagos",
+    "offset": "GMT+1",
+    "value": "Africa/Lagos"
+   },
+   {
+    "label": "Libreville",
+    "offset": "GMT+1",
+    "value": "Africa/Libreville"
+   },
+   {
+    "label": "Lome",
+    "offset": "GMT",
+    "value": "Africa/Lome"
+   },
+   {
+    "label": "Luanda",
+    "offset": "GMT+1",
+    "value": "Africa/Luanda"
+   },
+   {
+    "label": "Lubumbashi",
+    "offset": "GMT+2",
+    "value": "Africa/Lubumbashi"
+   },
+   {
+    "label": "Lusaka",
+    "offset": "GMT+2",
+    "value": "Africa/Lusaka"
+   },
+   {
+    "label": "Malabo",
+    "offset": "GMT+1",
+    "value": "Africa/Malabo"
+   },
+   {
+    "label": "Maputo",
+    "offset": "GMT+2",
+    "value": "Africa/Maputo"
+   },
+   {
+    "label": "Maseru",
+    "offset": "GMT+2",
+    "value": "Africa/Maseru"
+   },
+   {
+    "label": "Mbabane",
+    "offset": "GMT+2",
+    "value": "Africa/Mbabane"
+   },
+   {
+    "label": "Mogadishu",
+    "offset": "GMT+3",
+    "value": "Africa/Mogadishu"
+   },
+   {
+    "label": "Monrovia",
+    "offset": "GMT",
+    "value": "Africa/Monrovia"
+   },
+   {
+    "label": "Nairobi",
+    "offset": "GMT+3",
+    "value": "Africa/Nairobi"
+   },
+   {
+    "label": "Ndjamena",
+    "offset": "GMT+1",
+    "value": "Africa/Ndjamena"
+   },
+   {
+    "label": "Niamey",
+    "offset": "GMT+1",
+    "value": "Africa/Niamey"
+   },
+   {
+    "label": "Nouakchott",
+    "offset": "GMT",
+    "value": "Africa/Nouakchott"
+   },
+   {
+    "label": "Ouagadougou",
+    "offset": "GMT",
+    "value": "Africa/Ouagadougou"
+   },
+   {
+    "label": "Porto-Novo",
+    "offset": "GMT+1",
+    "value": "Africa/Porto-Novo"
+   },
+   {
+    "label": "Sao Tome",
+    "offset": "GMT",
+    "value": "Africa/Sao_Tome"
+   },
+   {
+    "label": "Tripoli",
+    "offset": "GMT+2",
+    "value": "Africa/Tripoli"
+   },
+   {
+    "label": "Tunis",
+    "offset": "GMT+1",
+    "value": "Africa/Tunis"
+   },
+   {
+    "label": "Windhoek",
+    "offset": "GMT+2",
+    "value": "Africa/Windhoek"
+   },
+   {
+    "label": "Adak",
+    "offset": "GMT-10",
+    "value": "America/Adak"
+   },
+   {
+    "label": "Anchorage",
+    "offset": "GMT-9",
+    "value": "America/Anchorage"
+   },
+   {
+    "label": "Anguilla",
+    "offset": "GMT-4",
+    "value": "America/Anguilla"
+   },
+   {
+    "label": "Antigua",
+    "offset": "GMT-4",
+    "value": "America/Antigua"
+   },
+   {
+    "label": "Araguaina",
+    "offset": "GMT-3",
+    "value": "America/Araguaina"
+   },
+   {
+    "label": "Buenos Aires",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Buenos_Aires"
+   },
+   {
+    "label": "Catamarca",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Catamarca"
+   },
+   {
+    "label": "Cordoba",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Cordoba"
+   },
+   {
+    "label": "Jujuy",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Jujuy"
+   },
+   {
+    "label": "La Rioja",
+    "offset": "GMT-3",
+    "value": "America/Argentina/La_Rioja"
+   },
+   {
+    "label": "Mendoza",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Mendoza"
+   },
+   {
+    "label": "Rio Gallegos",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Rio_Gallegos"
+   },
+   {
+    "label": "Salta",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Salta"
+   },
+   {
+    "label": "San Juan",
+    "offset": "GMT-3",
+    "value": "America/Argentina/San_Juan"
+   },
+   {
+    "label": "San Luis",
+    "offset": "GMT-3",
+    "value": "America/Argentina/San_Luis"
+   },
+   {
+    "label": "Tucuman",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Tucuman"
+   },
+   {
+    "label": "Ushuaia",
+    "offset": "GMT-3",
+    "value": "America/Argentina/Ushuaia"
+   },
+   {
+    "label": "Aruba",
+    "offset": "GMT-4",
+    "value": "America/Aruba"
+   },
+   {
+    "label": "Asuncion",
+    "offset": "GMT-3",
+    "value": "America/Asuncion"
+   },
+   {
+    "label": "Atikokan",
+    "offset": "GMT-5",
+    "value": "America/Atikokan"
+   },
+   {
+    "label": "Bahia",
+    "offset": "GMT-3",
+    "value": "America/Bahia"
+   },
+   {
+    "label": "Bahia Banderas",
+    "offset": "GMT-6",
+    "value": "America/Bahia_Banderas"
+   },
+   {
+    "label": "Barbados",
+    "offset": "GMT-4",
+    "value": "America/Barbados"
+   },
+   {
+    "label": "Belem",
+    "offset": "GMT-3",
+    "value": "America/Belem"
+   },
+   {
+    "label": "Belize",
+    "offset": "GMT-6",
+    "value": "America/Belize"
+   },
+   {
+    "label": "Blanc-Sablon",
+    "offset": "GMT-4",
+    "value": "America/Blanc-Sablon"
+   },
+   {
+    "label": "Boa Vista",
+    "offset": "GMT-4",
+    "value": "America/Boa_Vista"
+   },
+   {
+    "label": "Bogota",
+    "offset": "GMT-5",
+    "value": "America/Bogota"
+   },
+   {
+    "label": "Boise",
+    "offset": "GMT-7",
+    "value": "America/Boise"
+   },
+   {
+    "label": "Cambridge Bay",
+    "offset": "GMT-7",
+    "value": "America/Cambridge_Bay"
+   },
+   {
+    "label": "Campo Grande",
+    "offset": "GMT-4",
+    "value": "America/Campo_Grande"
+   },
+   {
+    "label": "Cancun",
+    "offset": "GMT-5",
+    "value": "America/Cancun"
+   },
+   {
+    "label": "Caracas",
+    "offset": "GMT-4",
+    "value": "America/Caracas"
+   },
+   {
+    "label": "Cayenne",
+    "offset": "GMT-3",
+    "value": "America/Cayenne"
+   },
+   {
+    "label": "Cayman",
+    "offset": "GMT-5",
+    "value": "America/Cayman"
+   },
+   {
+    "label": "Chicago",
+    "offset": "GMT-6",
+    "value": "America/Chicago"
+   },
+   {
+    "label": "Chihuahua",
+    "offset": "GMT-6",
+    "value": "America/Chihuahua"
+   },
+   {
+    "label": "Ciudad Juarez",
+    "offset": "GMT-7",
+    "value": "America/Ciudad_Juarez"
+   },
+   {
+    "label": "Costa Rica",
+    "offset": "GMT-6",
+    "value": "America/Costa_Rica"
+   },
+   {
+    "label": "Coyhaique",
+    "offset": "GMT-3",
+    "value": "America/Coyhaique"
+   },
+   {
+    "label": "Creston",
+    "offset": "GMT-7",
+    "value": "America/Creston"
+   },
+   {
+    "label": "Cuiaba",
+    "offset": "GMT-4",
+    "value": "America/Cuiaba"
+   },
+   {
+    "label": "Curacao",
+    "offset": "GMT-4",
+    "value": "America/Curacao"
+   },
+   {
+    "label": "Danmarkshavn",
+    "offset": "GMT",
+    "value": "America/Danmarkshavn"
+   },
+   {
+    "label": "Dawson",
+    "offset": "GMT-7",
+    "value": "America/Dawson"
+   },
+   {
+    "label": "Dawson Creek",
+    "offset": "GMT-7",
+    "value": "America/Dawson_Creek"
+   },
+   {
+    "label": "Denver",
+    "offset": "GMT-7",
+    "value": "America/Denver"
+   },
+   {
+    "label": "Detroit",
+    "offset": "GMT-5",
+    "value": "America/Detroit"
+   },
+   {
+    "label": "Dominica",
+    "offset": "GMT-4",
+    "value": "America/Dominica"
+   },
+   {
+    "label": "Edmonton",
+    "offset": "GMT-6",
+    "value": "America/Edmonton"
+   },
+   {
+    "label": "Eirunepe",
+    "offset": "GMT-5",
+    "value": "America/Eirunepe"
+   },
+   {
+    "label": "El Salvador",
+    "offset": "GMT-6",
+    "value": "America/El_Salvador"
+   },
+   {
+    "label": "Fort Nelson",
+    "offset": "GMT-7",
+    "value": "America/Fort_Nelson"
+   },
+   {
+    "label": "Fortaleza",
+    "offset": "GMT-3",
+    "value": "America/Fortaleza"
+   },
+   {
+    "label": "Glace Bay",
+    "offset": "GMT-4",
+    "value": "America/Glace_Bay"
+   },
+   {
+    "label": "Goose Bay",
+    "offset": "GMT-4",
+    "value": "America/Goose_Bay"
+   },
+   {
+    "label": "Grand Turk",
+    "offset": "GMT-5",
+    "value": "America/Grand_Turk"
+   },
+   {
+    "label": "Grenada",
+    "offset": "GMT-4",
+    "value": "America/Grenada"
+   },
+   {
+    "label": "Guadeloupe",
+    "offset": "GMT-4",
+    "value": "America/Guadeloupe"
+   },
+   {
+    "label": "Guatemala",
+    "offset": "GMT-6",
+    "value": "America/Guatemala"
+   },
+   {
+    "label": "Guayaquil",
+    "offset": "GMT-5",
+    "value": "America/Guayaquil"
+   },
+   {
+    "label": "Guyana",
+    "offset": "GMT-4",
+    "value": "America/Guyana"
+   },
+   {
+    "label": "Halifax",
+    "offset": "GMT-4",
+    "value": "America/Halifax"
+   },
+   {
+    "label": "Havana",
+    "offset": "GMT-5",
+    "value": "America/Havana"
+   },
+   {
+    "label": "Hermosillo",
+    "offset": "GMT-7",
+    "value": "America/Hermosillo"
+   },
+   {
+    "label": "Indianapolis",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Indianapolis"
+   },
+   {
+    "label": "Knox",
+    "offset": "GMT-6",
+    "value": "America/Indiana/Knox"
+   },
+   {
+    "label": "Marengo",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Marengo"
+   },
+   {
+    "label": "Petersburg",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Petersburg"
+   },
+   {
+    "label": "Tell City",
+    "offset": "GMT-6",
+    "value": "America/Indiana/Tell_City"
+   },
+   {
+    "label": "Vevay",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Vevay"
+   },
+   {
+    "label": "Vincennes",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Vincennes"
+   },
+   {
+    "label": "Winamac",
+    "offset": "GMT-5",
+    "value": "America/Indiana/Winamac"
+   },
+   {
+    "label": "Inuvik",
+    "offset": "GMT-6",
+    "value": "America/Inuvik"
+   },
+   {
+    "label": "Iqaluit",
+    "offset": "GMT-5",
+    "value": "America/Iqaluit"
+   },
+   {
+    "label": "Jamaica",
+    "offset": "GMT-5",
+    "value": "America/Jamaica"
+   },
+   {
+    "label": "Juneau",
+    "offset": "GMT-9",
+    "value": "America/Juneau"
+   },
+   {
+    "label": "Louisville",
+    "offset": "GMT-5",
+    "value": "America/Kentucky/Louisville"
+   },
+   {
+    "label": "Monticello",
+    "offset": "GMT-5",
+    "value": "America/Kentucky/Monticello"
+   },
+   {
+    "label": "Kralendijk",
+    "offset": "GMT-4",
+    "value": "America/Kralendijk"
+   },
+   {
+    "label": "La Paz",
+    "offset": "GMT-4",
+    "value": "America/La_Paz"
+   },
+   {
+    "label": "Lima",
+    "offset": "GMT-5",
+    "value": "America/Lima"
+   },
+   {
+    "label": "Los Angeles",
+    "offset": "GMT-8",
+    "value": "America/Los_Angeles"
+   },
+   {
+    "label": "Lower Princes",
+    "offset": "GMT-4",
+    "value": "America/Lower_Princes"
+   },
+   {
+    "label": "Maceio",
+    "offset": "GMT-3",
+    "value": "America/Maceio"
+   },
+   {
+    "label": "Managua",
+    "offset": "GMT-6",
+    "value": "America/Managua"
+   },
+   {
+    "label": "Manaus",
+    "offset": "GMT-4",
+    "value": "America/Manaus"
+   },
+   {
+    "label": "Marigot",
+    "offset": "GMT-4",
+    "value": "America/Marigot"
+   },
+   {
+    "label": "Martinique",
+    "offset": "GMT-4",
+    "value": "America/Martinique"
+   },
+   {
+    "label": "Matamoros",
+    "offset": "GMT-6",
+    "value": "America/Matamoros"
+   },
+   {
+    "label": "Mazatlan",
+    "offset": "GMT-7",
+    "value": "America/Mazatlan"
+   },
+   {
+    "label": "Menominee",
+    "offset": "GMT-6",
+    "value": "America/Menominee"
+   },
+   {
+    "label": "Merida",
+    "offset": "GMT-6",
+    "value": "America/Merida"
+   },
+   {
+    "label": "Metlakatla",
+    "offset": "GMT-9",
+    "value": "America/Metlakatla"
+   },
+   {
+    "label": "Mexico City",
+    "offset": "GMT-6",
+    "value": "America/Mexico_City"
+   },
+   {
+    "label": "Miquelon",
+    "offset": "GMT-3",
+    "value": "America/Miquelon"
+   },
+   {
+    "label": "Moncton",
+    "offset": "GMT-4",
+    "value": "America/Moncton"
+   },
+   {
+    "label": "Monterrey",
+    "offset": "GMT-6",
+    "value": "America/Monterrey"
+   },
+   {
+    "label": "Montevideo",
+    "offset": "GMT-3",
+    "value": "America/Montevideo"
+   },
+   {
+    "label": "Montserrat",
+    "offset": "GMT-4",
+    "value": "America/Montserrat"
+   },
+   {
+    "label": "Nassau",
+    "offset": "GMT-5",
+    "value": "America/Nassau"
+   },
+   {
+    "label": "New York",
+    "offset": "GMT-5",
+    "value": "America/New_York"
+   },
+   {
+    "label": "Nome",
+    "offset": "GMT-9",
+    "value": "America/Nome"
+   },
+   {
+    "label": "Noronha",
+    "offset": "GMT-2",
+    "value": "America/Noronha"
+   },
+   {
+    "label": "Beulah",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/Beulah"
+   },
+   {
+    "label": "Center",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/Center"
+   },
+   {
+    "label": "New Salem",
+    "offset": "GMT-6",
+    "value": "America/North_Dakota/New_Salem"
+   },
+   {
+    "label": "Nuuk",
+    "offset": "GMT-2",
+    "value": "America/Nuuk"
+   },
+   {
+    "label": "Ojinaga",
+    "offset": "GMT-6",
+    "value": "America/Ojinaga"
+   },
+   {
+    "label": "Panama",
+    "offset": "GMT-5",
+    "value": "America/Panama"
+   },
+   {
+    "label": "Paramaribo",
+    "offset": "GMT-3",
+    "value": "America/Paramaribo"
+   },
+   {
+    "label": "Phoenix",
+    "offset": "GMT-7",
+    "value": "America/Phoenix"
+   },
+   {
+    "label": "Port-au-Prince",
+    "offset": "GMT-5",
+    "value": "America/Port-au-Prince"
+   },
+   {
+    "label": "Port of Spain",
+    "offset": "GMT-4",
+    "value": "America/Port_of_Spain"
+   },
+   {
+    "label": "Porto Velho",
+    "offset": "GMT-4",
+    "value": "America/Porto_Velho"
+   },
+   {
+    "label": "Puerto Rico",
+    "offset": "GMT-4",
+    "value": "America/Puerto_Rico"
+   },
+   {
+    "label": "Punta Arenas",
+    "offset": "GMT-3",
+    "value": "America/Punta_Arenas"
+   },
+   {
+    "label": "Rankin Inlet",
+    "offset": "GMT-6",
+    "value": "America/Rankin_Inlet"
+   },
+   {
+    "label": "Recife",
+    "offset": "GMT-3",
+    "value": "America/Recife"
+   },
+   {
+    "label": "Regina",
+    "offset": "GMT-6",
+    "value": "America/Regina"
+   },
+   {
+    "label": "Resolute",
+    "offset": "GMT-6",
+    "value": "America/Resolute"
+   },
+   {
+    "label": "Rio Branco",
+    "offset": "GMT-5",
+    "value": "America/Rio_Branco"
+   },
+   {
+    "label": "Santarem",
+    "offset": "GMT-3",
+    "value": "America/Santarem"
+   },
+   {
+    "label": "Santiago",
+    "offset": "GMT-3",
+    "value": "America/Santiago"
+   },
+   {
+    "label": "Santo Domingo",
+    "offset": "GMT-4",
+    "value": "America/Santo_Domingo"
+   },
+   {
+    "label": "Sao Paulo",
+    "offset": "GMT-3",
+    "value": "America/Sao_Paulo"
+   },
+   {
+    "label": "Scoresbysund",
+    "offset": "GMT-2",
+    "value": "America/Scoresbysund"
+   },
+   {
+    "label": "Sitka",
+    "offset": "GMT-9",
+    "value": "America/Sitka"
+   },
+   {
+    "label": "St Barthelemy",
+    "offset": "GMT-4",
+    "value": "America/St_Barthelemy"
+   },
+   {
+    "label": "St Johns",
+    "offset": "GMT-3:30",
+    "value": "America/St_Johns"
+   },
+   {
+    "label": "St Kitts",
+    "offset": "GMT-4",
+    "value": "America/St_Kitts"
+   },
+   {
+    "label": "St Lucia",
+    "offset": "GMT-4",
+    "value": "America/St_Lucia"
+   },
+   {
+    "label": "St Thomas",
+    "offset": "GMT-4",
+    "value": "America/St_Thomas"
+   },
+   {
+    "label": "St Vincent",
+    "offset": "GMT-4",
+    "value": "America/St_Vincent"
+   },
+   {
+    "label": "Swift Current",
+    "offset": "GMT-6",
+    "value": "America/Swift_Current"
+   },
+   {
+    "label": "Tegucigalpa",
+    "offset": "GMT-6",
+    "value": "America/Tegucigalpa"
+   },
+   {
+    "label": "Thule",
+    "offset": "GMT-4",
+    "value": "America/Thule"
+   },
+   {
+    "label": "Tijuana",
+    "offset": "GMT-8",
+    "value": "America/Tijuana"
+   },
+   {
+    "label": "Toronto",
+    "offset": "GMT-5",
+    "value": "America/Toronto"
+   },
+   {
+    "label": "Tortola",
+    "offset": "GMT-4",
+    "value": "America/Tortola"
+   },
+   {
+    "label": "Vancouver",
+    "offset": "GMT-7",
+    "value": "America/Vancouver"
+   },
+   {
+    "label": "Whitehorse",
+    "offset": "GMT-7",
+    "value": "America/Whitehorse"
+   },
+   {
+    "label": "Winnipeg",
+    "offset": "GMT-5",
+    "value": "America/Winnipeg"
+   },
+   {
+    "label": "Yakutat",
+    "offset": "GMT-9",
+    "value": "America/Yakutat"
+   },
+   {
+    "label": "Casey",
+    "offset": "GMT+8",
+    "value": "Antarctica/Casey"
+   },
+   {
+    "label": "Davis",
+    "offset": "GMT+7",
+    "value": "Antarctica/Davis"
+   },
+   {
+    "label": "DumontDUrville",
+    "offset": "GMT+10",
+    "value": "Antarctica/DumontDUrville"
+   },
+   {
+    "label": "Macquarie",
+    "offset": "GMT+11",
+    "value": "Antarctica/Macquarie"
+   },
+   {
+    "label": "Mawson",
+    "offset": "GMT+5",
+    "value": "Antarctica/Mawson"
+   },
+   {
+    "label": "McMurdo",
+    "offset": "GMT+13",
+    "value": "Antarctica/McMurdo"
+   },
+   {
+    "label": "Palmer",
+    "offset": "GMT-3",
+    "value": "Antarctica/Palmer"
+   },
+   {
+    "label": "Rothera",
+    "offset": "GMT-3",
+    "value": "Antarctica/Rothera"
+   },
+   {
+    "label": "Syowa",
+    "offset": "GMT+3",
+    "value": "Antarctica/Syowa"
+   },
+   {
+    "label": "Troll",
+    "offset": "GMT",
+    "value": "Antarctica/Troll"
+   },
+   {
+    "label": "Vostok",
+    "offset": "GMT+5",
+    "value": "Antarctica/Vostok"
+   },
+   {
+    "label": "Longyearbyen",
+    "offset": "GMT+1",
+    "value": "Arctic/Longyearbyen"
+   },
+   {
+    "label": "Aden",
+    "offset": "GMT+3",
+    "value": "Asia/Aden"
+   },
+   {
+    "label": "Almaty",
+    "offset": "GMT+5",
+    "value": "Asia/Almaty"
+   },
+   {
+    "label": "Amman",
+    "offset": "GMT+3",
+    "value": "Asia/Amman"
+   },
+   {
+    "label": "Anadyr",
+    "offset": "GMT+12",
+    "value": "Asia/Anadyr"
+   },
+   {
+    "label": "Aqtau",
+    "offset": "GMT+5",
+    "value": "Asia/Aqtau"
+   },
+   {
+    "label": "Aqtobe",
+    "offset": "GMT+5",
+    "value": "Asia/Aqtobe"
+   },
+   {
+    "label": "Ashgabat",
+    "offset": "GMT+5",
+    "value": "Asia/Ashgabat"
+   },
+   {
+    "label": "Atyrau",
+    "offset": "GMT+5",
+    "value": "Asia/Atyrau"
+   },
+   {
+    "label": "Baghdad",
+    "offset": "GMT+3",
+    "value": "Asia/Baghdad"
+   },
+   {
+    "label": "Bahrain",
+    "offset": "GMT+3",
+    "value": "Asia/Bahrain"
+   },
+   {
+    "label": "Baku",
+    "offset": "GMT+4",
+    "value": "Asia/Baku"
+   },
+   {
+    "label": "Bangkok",
+    "offset": "GMT+7",
+    "value": "Asia/Bangkok"
+   },
+   {
+    "label": "Barnaul",
+    "offset": "GMT+7",
+    "value": "Asia/Barnaul"
+   },
+   {
+    "label": "Beirut",
+    "offset": "GMT+2",
+    "value": "Asia/Beirut"
+   },
+   {
+    "label": "Bishkek",
+    "offset": "GMT+6",
+    "value": "Asia/Bishkek"
+   },
+   {
+    "label": "Brunei",
+    "offset": "GMT+8",
+    "value": "Asia/Brunei"
+   },
+   {
+    "label": "Chita",
+    "offset": "GMT+9",
+    "value": "Asia/Chita"
+   },
+   {
+    "label": "Colombo",
+    "offset": "GMT+5:30",
+    "value": "Asia/Colombo"
+   },
+   {
+    "label": "Damascus",
+    "offset": "GMT+3",
+    "value": "Asia/Damascus"
+   },
+   {
+    "label": "Dhaka",
+    "offset": "GMT+6",
+    "value": "Asia/Dhaka"
+   },
+   {
+    "label": "Dili",
+    "offset": "GMT+9",
+    "value": "Asia/Dili"
+   },
+   {
+    "label": "Dubai",
+    "offset": "GMT+4",
+    "value": "Asia/Dubai"
+   },
+   {
+    "label": "Dushanbe",
+    "offset": "GMT+5",
+    "value": "Asia/Dushanbe"
+   },
+   {
+    "label": "Famagusta",
+    "offset": "GMT+2",
+    "value": "Asia/Famagusta"
+   },
+   {
+    "label": "Gaza",
+    "offset": "GMT+2",
+    "value": "Asia/Gaza"
+   },
+   {
+    "label": "Hebron",
+    "offset": "GMT+2",
+    "value": "Asia/Hebron"
+   },
+   {
+    "label": "Ho Chi Minh",
+    "offset": "GMT+7",
+    "value": "Asia/Ho_Chi_Minh"
+   },
+   {
+    "label": "Hong Kong",
+    "offset": "GMT+8",
+    "value": "Asia/Hong_Kong"
+   },
+   {
+    "label": "Hovd",
+    "offset": "GMT+7",
+    "value": "Asia/Hovd"
+   },
+   {
+    "label": "Irkutsk",
+    "offset": "GMT+8",
+    "value": "Asia/Irkutsk"
+   },
+   {
+    "label": "Jakarta",
+    "offset": "GMT+7",
+    "value": "Asia/Jakarta"
+   },
+   {
+    "label": "Jayapura",
+    "offset": "GMT+9",
+    "value": "Asia/Jayapura"
+   },
+   {
+    "label": "Jerusalem",
+    "offset": "GMT+2",
+    "value": "Asia/Jerusalem"
+   },
+   {
+    "label": "Kabul",
+    "offset": "GMT+4:30",
+    "value": "Asia/Kabul"
+   },
+   {
+    "label": "Kamchatka",
+    "offset": "GMT+12",
+    "value": "Asia/Kamchatka"
+   },
+   {
+    "label": "Karachi",
+    "offset": "GMT+5",
+    "value": "Asia/Karachi"
+   },
+   {
+    "label": "Kathmandu",
+    "offset": "GMT+5:45",
+    "value": "Asia/Kathmandu"
+   },
+   {
+    "label": "Khandyga",
+    "offset": "GMT+9",
+    "value": "Asia/Khandyga"
+   },
+   {
+    "label": "Kolkata",
+    "offset": "GMT+5:30",
+    "value": "Asia/Kolkata"
+   },
+   {
+    "label": "Krasnoyarsk",
+    "offset": "GMT+7",
+    "value": "Asia/Krasnoyarsk"
+   },
+   {
+    "label": "Kuala Lumpur",
+    "offset": "GMT+8",
+    "value": "Asia/Kuala_Lumpur"
+   },
+   {
+    "label": "Kuching",
+    "offset": "GMT+8",
+    "value": "Asia/Kuching"
+   },
+   {
+    "label": "Kuwait",
+    "offset": "GMT+3",
+    "value": "Asia/Kuwait"
+   },
+   {
+    "label": "Macau",
+    "offset": "GMT+8",
+    "value": "Asia/Macau"
+   },
+   {
+    "label": "Magadan",
+    "offset": "GMT+11",
+    "value": "Asia/Magadan"
+   },
+   {
+    "label": "Makassar",
+    "offset": "GMT+8",
+    "value": "Asia/Makassar"
+   },
+   {
+    "label": "Manila",
+    "offset": "GMT+8",
+    "value": "Asia/Manila"
+   },
+   {
+    "label": "Muscat",
+    "offset": "GMT+4",
+    "value": "Asia/Muscat"
+   },
+   {
+    "label": "Nicosia",
+    "offset": "GMT+2",
+    "value": "Asia/Nicosia"
+   },
+   {
+    "label": "Novokuznetsk",
+    "offset": "GMT+7",
+    "value": "Asia/Novokuznetsk"
+   },
+   {
+    "label": "Novosibirsk",
+    "offset": "GMT+7",
+    "value": "Asia/Novosibirsk"
+   },
+   {
+    "label": "Omsk",
+    "offset": "GMT+6",
+    "value": "Asia/Omsk"
+   },
+   {
+    "label": "Oral",
+    "offset": "GMT+5",
+    "value": "Asia/Oral"
+   },
+   {
+    "label": "Phnom Penh",
+    "offset": "GMT+7",
+    "value": "Asia/Phnom_Penh"
+   },
+   {
+    "label": "Pontianak",
+    "offset": "GMT+7",
+    "value": "Asia/Pontianak"
+   },
+   {
+    "label": "Pyongyang",
+    "offset": "GMT+9",
+    "value": "Asia/Pyongyang"
+   },
+   {
+    "label": "Qatar",
+    "offset": "GMT+3",
+    "value": "Asia/Qatar"
+   },
+   {
+    "label": "Qostanay",
+    "offset": "GMT+5",
+    "value": "Asia/Qostanay"
+   },
+   {
+    "label": "Qyzylorda",
+    "offset": "GMT+5",
+    "value": "Asia/Qyzylorda"
+   },
+   {
+    "label": "Riyadh",
+    "offset": "GMT+3",
+    "value": "Asia/Riyadh"
+   },
+   {
+    "label": "Sakhalin",
+    "offset": "GMT+11",
+    "value": "Asia/Sakhalin"
+   },
+   {
+    "label": "Samarkand",
+    "offset": "GMT+5",
+    "value": "Asia/Samarkand"
+   },
+   {
+    "label": "Seoul",
+    "offset": "GMT+9",
+    "value": "Asia/Seoul"
+   },
+   {
+    "label": "Shanghai",
+    "offset": "GMT+8",
+    "value": "Asia/Shanghai"
+   },
+   {
+    "label": "Singapore",
+    "offset": "GMT+8",
+    "value": "Asia/Singapore"
+   },
+   {
+    "label": "Srednekolymsk",
+    "offset": "GMT+11",
+    "value": "Asia/Srednekolymsk"
+   },
+   {
+    "label": "Taipei",
+    "offset": "GMT+8",
+    "value": "Asia/Taipei"
+   },
+   {
+    "label": "Tashkent",
+    "offset": "GMT+5",
+    "value": "Asia/Tashkent"
+   },
+   {
+    "label": "Tbilisi",
+    "offset": "GMT+4",
+    "value": "Asia/Tbilisi"
+   },
+   {
+    "label": "Tehran",
+    "offset": "GMT+3:30",
+    "value": "Asia/Tehran"
+   },
+   {
+    "label": "Thimphu",
+    "offset": "GMT+6",
+    "value": "Asia/Thimphu"
+   },
+   {
+    "label": "Tokyo",
+    "offset": "GMT+9",
+    "value": "Asia/Tokyo"
+   },
+   {
+    "label": "Tomsk",
+    "offset": "GMT+7",
+    "value": "Asia/Tomsk"
+   },
+   {
+    "label": "Ulaanbaatar",
+    "offset": "GMT+8",
+    "value": "Asia/Ulaanbaatar"
+   },
+   {
+    "label": "Urumqi",
+    "offset": "GMT+6",
+    "value": "Asia/Urumqi"
+   },
+   {
+    "label": "Ust-Nera",
+    "offset": "GMT+10",
+    "value": "Asia/Ust-Nera"
+   },
+   {
+    "label": "Vientiane",
+    "offset": "GMT+7",
+    "value": "Asia/Vientiane"
+   },
+   {
+    "label": "Vladivostok",
+    "offset": "GMT+10",
+    "value": "Asia/Vladivostok"
+   },
+   {
+    "label": "Yakutsk",
+    "offset": "GMT+9",
+    "value": "Asia/Yakutsk"
+   },
+   {
+    "label": "Yangon",
+    "offset": "GMT+6:30",
+    "value": "Asia/Yangon"
+   },
+   {
+    "label": "Yekaterinburg",
+    "offset": "GMT+5",
+    "value": "Asia/Yekaterinburg"
+   },
+   {
+    "label": "Yerevan",
+    "offset": "GMT+4",
+    "value": "Asia/Yerevan"
+   },
+   {
+    "label": "Azores",
+    "offset": "GMT-1",
+    "value": "Atlantic/Azores"
+   },
+   {
+    "label": "Bermuda",
+    "offset": "GMT-4",
+    "value": "Atlantic/Bermuda"
+   },
+   {
+    "label": "Canary",
+    "offset": "GMT",
+    "value": "Atlantic/Canary"
+   },
+   {
+    "label": "Cape Verde",
+    "offset": "GMT-1",
+    "value": "Atlantic/Cape_Verde"
+   },
+   {
+    "label": "Faroe",
+    "offset": "GMT",
+    "value": "Atlantic/Faroe"
+   },
+   {
+    "label": "Madeira",
+    "offset": "GMT",
+    "value": "Atlantic/Madeira"
+   },
+   {
+    "label": "Reykjavik",
+    "offset": "GMT",
+    "value": "Atlantic/Reykjavik"
+   },
+   {
+    "label": "South Georgia",
+    "offset": "GMT-2",
+    "value": "Atlantic/South_Georgia"
+   },
+   {
+    "label": "St Helena",
+    "offset": "GMT",
+    "value": "Atlantic/St_Helena"
+   },
+   {
+    "label": "Stanley",
+    "offset": "GMT-3",
+    "value": "Atlantic/Stanley"
+   },
+   {
+    "label": "Adelaide",
+    "offset": "GMT+10:30",
+    "value": "Australia/Adelaide"
+   },
+   {
+    "label": "Brisbane",
+    "offset": "GMT+10",
+    "value": "Australia/Brisbane"
+   },
+   {
+    "label": "Broken Hill",
+    "offset": "GMT+10:30",
+    "value": "Australia/Broken_Hill"
+   },
+   {
+    "label": "Darwin",
+    "offset": "GMT+9:30",
+    "value": "Australia/Darwin"
+   },
+   {
+    "label": "Eucla",
+    "offset": "GMT+8:45",
+    "value": "Australia/Eucla"
+   },
+   {
+    "label": "Hobart",
+    "offset": "GMT+11",
+    "value": "Australia/Hobart"
+   },
+   {
+    "label": "Lindeman",
+    "offset": "GMT+10",
+    "value": "Australia/Lindeman"
+   },
+   {
+    "label": "Lord Howe",
+    "offset": "GMT+11",
+    "value": "Australia/Lord_Howe"
+   },
+   {
+    "label": "Melbourne",
+    "offset": "GMT+11",
+    "value": "Australia/Melbourne"
+   },
+   {
+    "label": "Perth",
+    "offset": "GMT+8",
+    "value": "Australia/Perth"
+   },
+   {
+    "label": "Sydney",
+    "offset": "GMT+11",
+    "value": "Australia/Sydney"
+   },
+   {
+    "label": "Amsterdam",
+    "offset": "GMT+1",
+    "value": "Europe/Amsterdam"
+   },
+   {
+    "label": "Andorra",
+    "offset": "GMT+1",
+    "value": "Europe/Andorra"
+   },
+   {
+    "label": "Astrakhan",
+    "offset": "GMT+4",
+    "value": "Europe/Astrakhan"
+   },
+   {
+    "label": "Athens",
+    "offset": "GMT+2",
+    "value": "Europe/Athens"
+   },
+   {
+    "label": "Belgrade",
+    "offset": "GMT+1",
+    "value": "Europe/Belgrade"
+   },
+   {
+    "label": "Berlin",
+    "offset": "GMT+1",
+    "value": "Europe/Berlin"
+   },
+   {
+    "label": "Bratislava",
+    "offset": "GMT+1",
+    "value": "Europe/Bratislava"
+   },
+   {
+    "label": "Brussels",
+    "offset": "GMT+1",
+    "value": "Europe/Brussels"
+   },
+   {
+    "label": "Bucharest",
+    "offset": "GMT+2",
+    "value": "Europe/Bucharest"
+   },
+   {
+    "label": "Budapest",
+    "offset": "GMT+1",
+    "value": "Europe/Budapest"
+   },
+   {
+    "label": "Busingen",
+    "offset": "GMT+1",
+    "value": "Europe/Busingen"
+   },
+   {
+    "label": "Chisinau",
+    "offset": "GMT+2",
+    "value": "Europe/Chisinau"
+   },
+   {
+    "label": "Copenhagen",
+    "offset": "GMT+1",
+    "value": "Europe/Copenhagen"
+   },
+   {
+    "label": "Dublin",
+    "offset": "GMT",
+    "value": "Europe/Dublin"
+   },
+   {
+    "label": "Gibraltar",
+    "offset": "GMT+1",
+    "value": "Europe/Gibraltar"
+   },
+   {
+    "label": "Guernsey",
+    "offset": "GMT",
+    "value": "Europe/Guernsey"
+   },
+   {
+    "label": "Helsinki",
+    "offset": "GMT+2",
+    "value": "Europe/Helsinki"
+   },
+   {
+    "label": "Isle of Man",
+    "offset": "GMT",
+    "value": "Europe/Isle_of_Man"
+   },
+   {
+    "label": "Istanbul",
+    "offset": "GMT+3",
+    "value": "Europe/Istanbul"
+   },
+   {
+    "label": "Jersey",
+    "offset": "GMT",
+    "value": "Europe/Jersey"
+   },
+   {
+    "label": "Kaliningrad",
+    "offset": "GMT+2",
+    "value": "Europe/Kaliningrad"
+   },
+   {
+    "label": "Kirov",
+    "offset": "GMT+3",
+    "value": "Europe/Kirov"
+   },
+   {
+    "label": "Kyiv",
+    "offset": "GMT+2",
+    "value": "Europe/Kyiv"
+   },
+   {
+    "label": "Lisbon",
+    "offset": "GMT",
+    "value": "Europe/Lisbon"
+   },
+   {
+    "label": "Ljubljana",
+    "offset": "GMT+1",
+    "value": "Europe/Ljubljana"
+   },
+   {
+    "label": "London",
+    "offset": "GMT",
+    "value": "Europe/London"
+   },
+   {
+    "label": "Luxembourg",
+    "offset": "GMT+1",
+    "value": "Europe/Luxembourg"
+   },
+   {
+    "label": "Madrid",
+    "offset": "GMT+1",
+    "value": "Europe/Madrid"
+   },
+   {
+    "label": "Malta",
+    "offset": "GMT+1",
+    "value": "Europe/Malta"
+   },
+   {
+    "label": "Mariehamn",
+    "offset": "GMT+2",
+    "value": "Europe/Mariehamn"
+   },
+   {
+    "label": "Minsk",
+    "offset": "GMT+3",
+    "value": "Europe/Minsk"
+   },
+   {
+    "label": "Monaco",
+    "offset": "GMT+1",
+    "value": "Europe/Monaco"
+   },
+   {
+    "label": "Moscow",
+    "offset": "GMT+3",
+    "value": "Europe/Moscow"
+   },
+   {
+    "label": "Oslo",
+    "offset": "GMT+1",
+    "value": "Europe/Oslo"
+   },
+   {
+    "label": "Paris",
+    "offset": "GMT+1",
+    "value": "Europe/Paris"
+   },
+   {
+    "label": "Podgorica",
+    "offset": "GMT+1",
+    "value": "Europe/Podgorica"
+   },
+   {
+    "label": "Prague",
+    "offset": "GMT+1",
+    "value": "Europe/Prague"
+   },
+   {
+    "label": "Riga",
+    "offset": "GMT+2",
+    "value": "Europe/Riga"
+   },
+   {
+    "label": "Rome",
+    "offset": "GMT+1",
+    "value": "Europe/Rome"
+   },
+   {
+    "label": "Samara",
+    "offset": "GMT+4",
+    "value": "Europe/Samara"
+   },
+   {
+    "label": "San Marino",
+    "offset": "GMT+1",
+    "value": "Europe/San_Marino"
+   },
+   {
+    "label": "Sarajevo",
+    "offset": "GMT+1",
+    "value": "Europe/Sarajevo"
+   },
+   {
+    "label": "Saratov",
+    "offset": "GMT+4",
+    "value": "Europe/Saratov"
+   },
+   {
+    "label": "Simferopol",
+    "offset": "GMT+3",
+    "value": "Europe/Simferopol"
+   },
+   {
+    "label": "Skopje",
+    "offset": "GMT+1",
+    "value": "Europe/Skopje"
+   },
+   {
+    "label": "Sofia",
+    "offset": "GMT+2",
+    "value": "Europe/Sofia"
+   },
+   {
+    "label": "Stockholm",
+    "offset": "GMT+1",
+    "value": "Europe/Stockholm"
+   },
+   {
+    "label": "Tallinn",
+    "offset": "GMT+2",
+    "value": "Europe/Tallinn"
+   },
+   {
+    "label": "Tirane",
+    "offset": "GMT+1",
+    "value": "Europe/Tirane"
+   },
+   {
+    "label": "Ulyanovsk",
+    "offset": "GMT+4",
+    "value": "Europe/Ulyanovsk"
+   },
+   {
+    "label": "Vaduz",
+    "offset": "GMT+1",
+    "value": "Europe/Vaduz"
+   },
+   {
+    "label": "Vatican",
+    "offset": "GMT+1",
+    "value": "Europe/Vatican"
+   },
+   {
+    "label": "Vienna",
+    "offset": "GMT+1",
+    "value": "Europe/Vienna"
+   },
+   {
+    "label": "Vilnius",
+    "offset": "GMT+2",
+    "value": "Europe/Vilnius"
+   },
+   {
+    "label": "Volgograd",
+    "offset": "GMT+3",
+    "value": "Europe/Volgograd"
+   },
+   {
+    "label": "Warsaw",
+    "offset": "GMT+1",
+    "value": "Europe/Warsaw"
+   },
+   {
+    "label": "Zagreb",
+    "offset": "GMT+1",
+    "value": "Europe/Zagreb"
+   },
+   {
+    "label": "Zurich",
+    "offset": "GMT+1",
+    "value": "Europe/Zurich"
+   },
+   {
+    "label": "Antananarivo",
+    "offset": "GMT+3",
+    "value": "Indian/Antananarivo"
+   },
+   {
+    "label": "Chagos",
+    "offset": "GMT+6",
+    "value": "Indian/Chagos"
+   },
+   {
+    "label": "Christmas",
+    "offset": "GMT+7",
+    "value": "Indian/Christmas"
+   },
+   {
+    "label": "Cocos",
+    "offset": "GMT+6:30",
+    "value": "Indian/Cocos"
+   },
+   {
+    "label": "Comoro",
+    "offset": "GMT+3",
+    "value": "Indian/Comoro"
+   },
+   {
+    "label": "Kerguelen",
+    "offset": "GMT+5",
+    "value": "Indian/Kerguelen"
+   },
+   {
+    "label": "Mahe",
+    "offset": "GMT+4",
+    "value": "Indian/Mahe"
+   },
+   {
+    "label": "Maldives",
+    "offset": "GMT+5",
+    "value": "Indian/Maldives"
+   },
+   {
+    "label": "Mauritius",
+    "offset": "GMT+4",
+    "value": "Indian/Mauritius"
+   },
+   {
+    "label": "Mayotte",
+    "offset": "GMT+3",
+    "value": "Indian/Mayotte"
+   },
+   {
+    "label": "Reunion",
+    "offset": "GMT+4",
+    "value": "Indian/Reunion"
+   },
+   {
+    "label": "Apia",
+    "offset": "GMT+13",
+    "value": "Pacific/Apia"
+   },
+   {
+    "label": "Auckland",
+    "offset": "GMT+13",
+    "value": "Pacific/Auckland"
+   },
+   {
+    "label": "Bougainville",
+    "offset": "GMT+11",
+    "value": "Pacific/Bougainville"
+   },
+   {
+    "label": "Chatham",
+    "offset": "GMT+13:45",
+    "value": "Pacific/Chatham"
+   },
+   {
+    "label": "Chuuk",
+    "offset": "GMT+10",
+    "value": "Pacific/Chuuk"
+   },
+   {
+    "label": "Easter",
+    "offset": "GMT-5",
+    "value": "Pacific/Easter"
+   },
+   {
+    "label": "Efate",
+    "offset": "GMT+11",
+    "value": "Pacific/Efate"
+   },
+   {
+    "label": "Fakaofo",
+    "offset": "GMT+13",
+    "value": "Pacific/Fakaofo"
+   },
+   {
+    "label": "Fiji",
+    "offset": "GMT+12",
+    "value": "Pacific/Fiji"
+   },
+   {
+    "label": "Funafuti",
+    "offset": "GMT+12",
+    "value": "Pacific/Funafuti"
+   },
+   {
+    "label": "Galapagos",
+    "offset": "GMT-6",
+    "value": "Pacific/Galapagos"
+   },
+   {
+    "label": "Gambier",
+    "offset": "GMT-9",
+    "value": "Pacific/Gambier"
+   },
+   {
+    "label": "Guadalcanal",
+    "offset": "GMT+11",
+    "value": "Pacific/Guadalcanal"
+   },
+   {
+    "label": "Guam",
+    "offset": "GMT+10",
+    "value": "Pacific/Guam"
+   },
+   {
+    "label": "Honolulu",
+    "offset": "GMT-10",
+    "value": "Pacific/Honolulu"
+   },
+   {
+    "label": "Kanton",
+    "offset": "GMT+13",
+    "value": "Pacific/Kanton"
+   },
+   {
+    "label": "Kiritimati",
+    "offset": "GMT+14",
+    "value": "Pacific/Kiritimati"
+   },
+   {
+    "label": "Kosrae",
+    "offset": "GMT+11",
+    "value": "Pacific/Kosrae"
+   },
+   {
+    "label": "Kwajalein",
+    "offset": "GMT+12",
+    "value": "Pacific/Kwajalein"
+   },
+   {
+    "label": "Majuro",
+    "offset": "GMT+12",
+    "value": "Pacific/Majuro"
+   },
+   {
+    "label": "Marquesas",
+    "offset": "GMT-9:30",
+    "value": "Pacific/Marquesas"
+   },
+   {
+    "label": "Midway",
+    "offset": "GMT-11",
+    "value": "Pacific/Midway"
+   },
+   {
+    "label": "Nauru",
+    "offset": "GMT+12",
+    "value": "Pacific/Nauru"
+   },
+   {
+    "label": "Niue",
+    "offset": "GMT-11",
+    "value": "Pacific/Niue"
+   },
+   {
+    "label": "Norfolk",
+    "offset": "GMT+12",
+    "value": "Pacific/Norfolk"
+   },
+   {
+    "label": "Noumea",
+    "offset": "GMT+11",
+    "value": "Pacific/Noumea"
+   },
+   {
+    "label": "Pago Pago",
+    "offset": "GMT-11",
+    "value": "Pacific/Pago_Pago"
+   },
+   {
+    "label": "Palau",
+    "offset": "GMT+9",
+    "value": "Pacific/Palau"
+   },
+   {
+    "label": "Pitcairn",
+    "offset": "GMT-8",
+    "value": "Pacific/Pitcairn"
+   },
+   {
+    "label": "Pohnpei",
+    "offset": "GMT+11",
+    "value": "Pacific/Pohnpei"
+   },
+   {
+    "label": "Port Moresby",
+    "offset": "GMT+10",
+    "value": "Pacific/Port_Moresby"
+   },
+   {
+    "label": "Rarotonga",
+    "offset": "GMT-10",
+    "value": "Pacific/Rarotonga"
+   },
+   {
+    "label": "Saipan",
+    "offset": "GMT+10",
+    "value": "Pacific/Saipan"
+   },
+   {
+    "label": "Tahiti",
+    "offset": "GMT-10",
+    "value": "Pacific/Tahiti"
+   },
+   {
+    "label": "Tarawa",
+    "offset": "GMT+12",
+    "value": "Pacific/Tarawa"
+   },
+   {
+    "label": "Tongatapu",
+    "offset": "GMT+13",
+    "value": "Pacific/Tongatapu"
+   },
+   {
+    "label": "Wake",
+    "offset": "GMT+12",
+    "value": "Pacific/Wake"
+   },
+   {
+    "label": "Wallis",
+    "offset": "GMT+12",
+    "value": "Pacific/Wallis"
+   },
+   {
+    "label": "UTC",
+    "offset": "GMT",
+    "value": "UTC"
+   }
+  ]
+ },
+ "settings/profile/Profile": {
+  "connectedAccounts": [
+   {
+    "can_disconnect": false,
+    "connected": false,
+    "label": "Google",
+    "provider": "google"
+   },
+   {
+    "can_disconnect": false,
+    "connected": false,
+    "label": "GitHub",
+    "provider": "github"
+   }
+  ],
+  "hasPassword": true,
+  "mustVerifyEmail": true,
+  "passwordRequirements": [
+   {
+    "key": "min",
+    "value": 12
+   },
+   {
+    "key": "mixed_case"
+   },
+   {
+    "key": "number"
+   },
+   {
+    "key": "symbol"
+   }
+  ],
+  "sessions": [
+   {
+    "id": "2RwvF2BQ5fFmjUAXNHDSmWPWEITKdjzidvCCb81h",
+    "is_current": true,
+    "last_active": "0 seconds ago",
+    "user_agent": "curl/8.18.0"
+   }
+  ]
+ },
+ "settings/workspace/ApiKeys": {
+  "apiTokens": [],
+  "workspace": {
+   "account": {
+    "activated_at": null,
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "first_paid_at": null,
+    "id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "lifecycle_stage": null,
+    "lifecycle_stage_changed_at": null,
+    "name": "Admin's Account",
+    "onboarding_completed_at": null,
+    "onboarding_dismissed_at": null,
+    "onboarding_skipped_steps": null,
+    "owner_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "plan_id": null,
+    "pm_last_four": null,
+    "pm_type": null,
+    "stripe_id": null,
+    "trial_ends_at": null,
+    "updated_at": "2026-12-11T02:31:11.000000Z"
+   },
+   "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+   "created_at": "2026-12-11T02:31:11.000000Z",
+   "has_logo": false,
+   "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+   "logo_url": null,
+   "media": [],
+   "name": "Admin's Workspace",
+   "updated_at": "2026-12-11T02:31:11.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "settings/workspace/Channels": {
+  "connectedChannels": {
+   "data": [],
+   "links": {
+    "first": "http://127.0.0.1:18080/settings/workspace/channels?page=1",
+    "last": "http://127.0.0.1:18080/settings/workspace/channels?page=1",
+    "next": null,
+    "prev": null
+   },
+   "meta": {
+    "current_page": 1,
+    "from": null,
+    "last_page": 1,
+    "links": [
+     {
+      "active": false,
+      "label": "&laquo; Previous",
+      "page": null,
+      "url": null
+     },
+     {
+      "active": true,
+      "label": "1",
+      "page": 1,
+      "url": "http://127.0.0.1:18080/settings/workspace/channels?page=1"
+     },
+     {
+      "active": false,
+      "label": "Next &raquo;",
+      "page": null,
+      "url": null
+     }
+    ],
+    "path": "http://127.0.0.1:18080/settings/workspace/channels",
+    "per_page": 25,
+    "to": null,
+    "total": 0
+   }
+  },
+  "filters": {
+   "networks": [],
+   "search": ""
+  },
+  "networks": [],
+  "total": 0
+ },
+ "settings/workspace/Mcp": {
+  "connectedClients": [],
+  "mcpUrl": "http://127.0.0.1:18080/mcp/trypost"
+ },
+ "settings/workspace/Members": {
+  "invites": [],
+  "members": [
+   {
+    "email": "admin@example.com",
+    "id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "is_admin": true,
+    "name": "Admin",
+    "photo_url": null,
+    "requires_approval": false
+   }
+  ],
+  "owner": {
+   "email": "admin@example.com",
+   "id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+   "name": "Admin"
+  },
+  "workspace": {
+   "account": {
+    "activated_at": null,
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "first_paid_at": null,
+    "id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "lifecycle_stage": null,
+    "lifecycle_stage_changed_at": null,
+    "name": "Admin's Account",
+    "onboarding_completed_at": null,
+    "onboarding_dismissed_at": null,
+    "onboarding_skipped_steps": null,
+    "owner": {
+     "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+     "created_at": "2026-12-11T02:31:11.000000Z",
+     "current_workspace_id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+     "default_post_action": "next",
+     "email": "admin@example.com",
+     "email_verified_at": null,
+     "epik": null,
+     "fbclid": null,
+     "gclid": null,
+     "github_id": null,
+     "goals": null,
+     "google_id": null,
+     "has_photo": false,
+     "id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+     "li_fat_id": null,
+     "locale": "en",
+     "name": "Admin",
+     "persona": null,
+     "photo_url": null,
+     "previous_software": null,
+     "rdt_cid": null,
+     "referral_source": null,
+     "registration_ip": null,
+     "theme": "system",
+     "time_format": "12h",
+     "timezone": "UTC",
+     "ttclid": null,
+     "two_factor_confirmed_at": null,
+     "updated_at": "2026-12-11T02:31:11.000000Z",
+     "utm_campaign": null,
+     "utm_content": null,
+     "utm_medium": null,
+     "utm_source": null,
+     "utm_term": null,
+     "week_starts_on": "monday"
+    },
+    "owner_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "plan_id": null,
+    "pm_last_four": null,
+    "pm_type": null,
+    "stripe_id": null,
+    "trial_ends_at": null,
+    "updated_at": "2026-12-11T02:31:11.000000Z"
+   },
+   "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+   "created_at": "2026-12-11T02:31:11.000000Z",
+   "has_logo": false,
+   "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+   "logo_url": null,
+   "media": [],
+   "name": "Admin's Workspace",
+   "updated_at": "2026-12-11T02:31:11.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "settings/workspace/Workspace": {
+  "isOnlyWorkspace": false,
+  "otherMemberCount": 0,
+  "workspace": {
+   "account": {
+    "activated_at": null,
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "first_paid_at": null,
+    "id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "lifecycle_stage": null,
+    "lifecycle_stage_changed_at": null,
+    "name": "Admin's Account",
+    "onboarding_completed_at": null,
+    "onboarding_dismissed_at": null,
+    "onboarding_skipped_steps": null,
+    "owner_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "plan_id": null,
+    "pm_last_four": null,
+    "pm_type": null,
+    "stripe_id": null,
+    "trial_ends_at": null,
+    "updated_at": "2026-12-11T02:31:11.000000Z"
+   },
+   "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+   "created_at": "2026-12-11T02:31:11.000000Z",
+   "has_logo": false,
+   "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+   "logo_url": null,
+   "media": [],
+   "name": "Admin's Workspace",
+   "updated_at": "2026-12-11T02:31:11.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "signatures/Index": {
+  "filters": {
+   "search": ""
+  },
+  "hasData": false,
+  "signatures": {
+   "current_page": 1,
+   "data": [],
+   "first_page_url": "http://127.0.0.1:18080/settings/workspace/signatures?page=1",
+   "from": null,
+   "last_page": 1,
+   "last_page_url": "http://127.0.0.1:18080/settings/workspace/signatures?page=1",
+   "links": [
+    {
+     "active": false,
+     "label": "&laquo; Previous",
+     "page": null,
+     "url": null
+    },
+    {
+     "active": true,
+     "label": "1",
+     "page": 1,
+     "url": "http://127.0.0.1:18080/settings/workspace/signatures?page=1"
+    },
+    {
+     "active": false,
+     "label": "Next &raquo;",
+     "page": null,
+     "url": null
+    }
+   ],
+   "next_page_url": null,
+   "path": "http://127.0.0.1:18080/settings/workspace/signatures",
+   "per_page": 25,
+   "prev_page_url": null,
+   "to": null,
+   "total": 0
+  },
+  "workspace": {
+   "account": {
+    "activated_at": null,
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "first_paid_at": null,
+    "id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "lifecycle_stage": null,
+    "lifecycle_stage_changed_at": null,
+    "name": "Admin's Account",
+    "onboarding_completed_at": null,
+    "onboarding_dismissed_at": null,
+    "onboarding_skipped_steps": null,
+    "owner_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+    "plan_id": null,
+    "pm_last_four": null,
+    "pm_type": null,
+    "stripe_id": null,
+    "trial_ends_at": null,
+    "updated_at": "2026-12-11T02:31:11.000000Z"
+   },
+   "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+   "created_at": "2026-12-11T02:31:11.000000Z",
+   "has_logo": false,
+   "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+   "logo_url": null,
+   "media": [],
+   "name": "Admin's Workspace",
+   "updated_at": "2026-12-11T02:31:11.000000Z",
+   "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+  }
+ },
+ "webhooks/Index": {
+  "webhooks": []
+ },
+ "workspaces/Create": {},
+ "workspaces/Index": {
+  "currentWorkspaceId": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+  "workspaces": [
+   {
+    "account_id": "01a262f0-b28a-715c-b4b1-b9272d18e636",
+    "created_at": "2026-12-11T02:31:11.000000Z",
+    "has_logo": false,
+    "id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c",
+    "logo_url": null,
+    "media": [],
+    "name": "Admin's Workspace",
+    "pivot": {
+     "created_at": "2026-12-11T02:31:11.000000Z",
+     "updated_at": "2026-12-11T02:31:11.000000Z",
+     "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7",
+     "workspace_id": "01a262f0-b3f7-7191-bb6c-f4190e87c41c"
+    },
+    "posts_count": 0,
+    "social_accounts_count": 0,
+    "updated_at": "2026-12-11T02:31:11.000000Z",
+    "user_id": "01a262f0-b3ec-7114-8690-98dd4871e6b7"
+   }
+  ]
+ }
+}

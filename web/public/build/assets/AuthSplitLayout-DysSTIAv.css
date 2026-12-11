@@ -1,0 +1,1 @@
+@keyframes marquee-down-7651d743{0%{transform:translateY(calc(-50% - .5rem))}to{transform:translateY(0)}}.marquee[data-v-7651d743]{animation:45s linear infinite marquee-down-7651d743}.marquee[data-v-7651d743]:hover{animation-play-state:paused}@media (prefers-reduced-motion:reduce){.marquee[data-v-7651d743]{animation:none}}

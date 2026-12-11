@@ -12,7 +12,7 @@ services:
     ports:
       - "${TRYPOST_PORT:-8080}:8080"
     volumes:
-      - trypost-data:/data
+      - trypost-data-v2:/data
     # Uploaded media lives in the same volume. Set TRYPOST_PUBLIC_URL in .env
     # to the externally reachable origin, otherwise social networks cannot
     # fetch images and OAuth callbacks point at localhost.
@@ -23,4 +23,4 @@ services:
       - no-new-privileges:true
 
 volumes:
-  trypost-data:
+  trypost-data-v2:

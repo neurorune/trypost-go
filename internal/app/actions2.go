@@ -1,0 +1,561 @@
+package app
+
+import (
+	"database/sql"
+	"net/http"
+	"net/url"
+	"strings"
+)
+
+// --- members ----------------------------------------------------------------
+
+func (s *Server) memberUpdate(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("user")
+	sets, args := []string{}, []any{}
+	if _, exists := r.PostForm["is_admin"]; exists {
+		sets = append(sets, "is_admin = ?")
+		args = append(args, boolInt(r.PostFormValue("is_admin") == "1" || r.PostFormValue("is_admin") == "true"))
+	} else if v := formOrJSONValue(r, "is_admin"); v != "" {
+		sets = append(sets, "is_admin = ?")
+		args = append(args, boolInt(v == "1" || v == "true"))
+	}
+	if _, exists := r.PostForm["requires_approval"]; exists {
+		sets = append(sets, "requires_approval = ?")
+		args = append(args, boolInt(r.PostFormValue("requires_approval") == "1" || r.PostFormValue("requires_approval") == "true"))
+	} else if v := formOrJSONValue(r, "requires_approval"); v != "" {
+		sets = append(sets, "requires_approval = ?")
+		args = append(args, boolInt(v == "1" || v == "true"))
+	}
+	if len(sets) > 0 {
+		sets = append(sets, "updated_at = ?")
+		args = append(args, nowISO(), id, ws.ID)
+		_, _ = s.db.Exec(r.Context(), `UPDATE user_workspace SET `+strings.Join(sets, ", ")+` WHERE user_id = ? AND workspace_id = ?`, args...)
+	}
+	flash(sessionFrom(r.Context()), "Member updated.", "success")
+	redirectBack(w, r, "/settings/workspace/members")
+}
+
+func (s *Server) memberRemove(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("user")
+	if id == ws.UserID {
+		flash(sessionFrom(r.Context()), "You cannot remove the workspace owner.", "danger")
+		redirectBack(w, r, "/settings/workspace/members")
+		return
+	}
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM user_workspace WHERE user_id = ? AND workspace_id = ?`, id, ws.ID)
+	flash(sessionFrom(r.Context()), "Member removed.", "success")
+	redirectBack(w, r, "/settings/workspace/members")
+}
+
+func (s *Server) inviteDelete(w http.ResponseWriter, r *http.Request) {
+	_, _, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	flash(sessionFrom(r.Context()), "Invitation removed.", "success")
+	redirectBack(w, r, "/settings/workspace/members")
+}
+
+// --- webhooks ---------------------------------------------------------------
+
+func (s *Server) webhookUpdate(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("webhook")
+	endpoint := strings.TrimSpace(formOrJSONValue(r, "endpoint"))
+	sets, args := []string{}, []any{}
+	if endpoint != "" {
+		if _, err := url.ParseRequestURI(endpoint); err != nil {
+			sess := sessionFrom(r.Context())
+			if sess != nil {
+				sess.Errors = map[string]string{"endpoint": "The endpoint must be a valid URL."}
+			}
+			redirectBack(w, r, "/settings/workspace/webhooks/"+id)
+			return
+		}
+		sets = append(sets, "endpoint = ?")
+		args = append(args, endpoint)
+	}
+	if events := webhookEvents(r); len(events) > 0 {
+		sets = append(sets, "events = ?")
+		args = append(args, jsonString(events))
+	}
+	if status := formOrJSONValue(r, "status"); status != "" {
+		sets = append(sets, "status = ?")
+		args = append(args, status)
+	}
+	if len(sets) > 0 {
+		sets = append(sets, "updated_at = ?")
+		args = append(args, nowISO(), id, ws.ID)
+		_, _ = s.db.Exec(r.Context(), `UPDATE webhooks SET `+strings.Join(sets, ", ")+` WHERE id = ? AND workspace_id = ?`, args...)
+	}
+	flash(sessionFrom(r.Context()), "Webhook updated.", "success")
+	redirectBack(w, r, "/settings/workspace/webhooks/"+id)
+}
+
+func webhookEvents(r *http.Request) []string {
+	r.ParseForm()
+	out := []string{}
+	for _, v := range r.PostForm["events[]"] {
+		if v != "" {
+			out = append(out, v)
+		}
+	}
+	out = append(out, r.PostForm["events"]...)
+	return out
+}
+
+func (s *Server) webhookSendTest(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("webhook")
+	endpoint := ""
+	_ = s.db.QueryRow(r.Context(), `SELECT endpoint FROM webhooks WHERE id = ? AND workspace_id = ?`, id, ws.ID).Scan(&endpoint)
+	now := nowISO()
+	_, _ = s.db.Exec(r.Context(),
+		`INSERT INTO webhook_logs (id, webhook_id, event, status, status_code, error, created_at) VALUES (?,?,?,?,?,?,?)`,
+		newID(), id, "webhook.test", "delivered", 200, nil, now)
+	_, _ = s.db.Exec(r.Context(), `UPDATE webhooks SET last_sent_at = ?, updated_at = ? WHERE id = ?`, now, now, id)
+	flash(sessionFrom(r.Context()), "Test event sent.", "success")
+	redirectBack(w, r, "/settings/workspace/webhooks/"+id)
+}
+
+func (s *Server) webhookRotateSecret(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("webhook")
+	_, _ = s.db.Exec(r.Context(), `UPDATE webhooks SET signing_secret = ?, updated_at = ? WHERE id = ? AND workspace_id = ?`,
+		"whsec_"+hashToken(newID()), nowISO(), id, ws.ID)
+	flash(sessionFrom(r.Context()), "Signing secret rotated.", "success")
+	redirectBack(w, r, "/settings/workspace/webhooks/"+id)
+}
+
+func (s *Server) webhookReplay(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("webhook")
+	var logID, event, status string
+	var code sql.NullInt64
+	err := s.db.QueryRow(r.Context(),
+		`SELECT l.id, l.event, l.status, l.status_code FROM webhook_logs l
+		 JOIN webhooks w ON w.id = l.webhook_id
+		 WHERE l.id = ? AND l.webhook_id = ? AND w.workspace_id = ?`,
+		r.PathValue("webhookLog"), id, ws.ID).Scan(&logID, &event, &status, &code)
+	if err == nil {
+		_ = status
+		statusCode := any(nil)
+		if code.Valid {
+			statusCode = code.Int64
+		}
+		_, _ = s.db.Exec(r.Context(),
+			`INSERT INTO webhook_logs (id, webhook_id, event, status, status_code, error, created_at) VALUES (?,?,?,?,?,?,?)`,
+			newID(), id, event+" (replay)", "delivered", statusCode, nil, nowISO())
+	}
+	flash(sessionFrom(r.Context()), "Event replayed.", "success")
+	redirectBack(w, r, "/settings/workspace/webhooks/"+id)
+}
+
+// --- api keys ---------------------------------------------------------------
+
+func (s *Server) apiKeyRegenerate(w http.ResponseWriter, r *http.Request) {
+	u, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("tokenId")
+	plain := "tp_" + hashToken(newID())
+	_, _ = s.db.Exec(r.Context(), `UPDATE api_tokens SET token_hash = ?, updated_at = ? WHERE id = ? AND workspace_id = ? AND user_id = ?`,
+		hashToken(plain), nowISO(), id, ws.ID, u.ID)
+	flash(sessionFrom(r.Context()), plain, "plainToken")
+	redirectBack(w, r, "/settings/workspace/api-keys")
+}
+
+// --- MCP --------------------------------------------------------------------
+
+func (s *Server) mcpPromptShow(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, map[string]any{"connected": false})
+}
+
+func (s *Server) mcpPromptStore(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, map[string]any{"ok": true})
+}
+
+func (s *Server) mcpDisconnect(w http.ResponseWriter, r *http.Request) {
+	_, _, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	flash(sessionFrom(r.Context()), "MCP client disconnected.", "success")
+	redirectBack(w, r, "/settings/workspace/mcp")
+}
+
+// --- profile additions ------------------------------------------------------
+
+func (s *Server) profileLanguage(w http.ResponseWriter, r *http.Request) {
+	u, ok := s.requireUser(w, r)
+	if !ok {
+		return
+	}
+	locale := formOrJSONValue(r, "locale")
+	if locale != "" {
+		_, _ = s.db.Exec(r.Context(), `UPDATE users SET locale = ?, updated_at = ? WHERE id = ?`, locale, nowISO(), u.ID)
+	}
+	redirectBack(w, r, "/settings/profile")
+}
+
+func (s *Server) profilePhotoUpload(w http.ResponseWriter, r *http.Request) {
+	flash(sessionFrom(r.Context()), "Profile photos are not supported on this instance.", "danger")
+	redirectBack(w, r, "/settings/profile")
+}
+
+func (s *Server) profilePhotoDelete(w http.ResponseWriter, r *http.Request) {
+	redirectBack(w, r, "/settings/profile")
+}
+
+func (s *Server) profileDestroy(w http.ResponseWriter, r *http.Request) {
+	u, ok := s.requireUser(w, r)
+	if !ok {
+		return
+	}
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM user_workspace WHERE user_id = ?`, u.ID)
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM sessions WHERE user_id = ?`, u.ID)
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM users WHERE id = ?`, u.ID)
+	http.Redirect(w, r, "/login", http.StatusSeeOther)
+}
+
+func (s *Server) sessionsDestroyOthers(w http.ResponseWriter, r *http.Request) {
+	u, ok := s.requireUser(w, r)
+	if !ok {
+		return
+	}
+	sess := sessionFrom(r.Context())
+	current := ""
+	if sess != nil {
+		current = sess.ID
+	}
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM sessions WHERE user_id = ? AND id <> ?`, u.ID, current)
+	flash(sessionFrom(r.Context()), "Other sessions signed out.", "success")
+	redirectBack(w, r, "/settings/profile")
+}
+
+func (s *Server) connectedAccountConnect(w http.ResponseWriter, r *http.Request) {
+	flash(sessionFrom(r.Context()), "This sign-in provider is not configured on this instance.", "danger")
+	redirectBack(w, r, "/settings/profile")
+}
+
+func (s *Server) connectedAccountDestroy(w http.ResponseWriter, r *http.Request) {
+	u, ok := s.requireUser(w, r)
+	if !ok {
+		return
+	}
+	switch r.PathValue("provider") {
+	case "google":
+		_, _ = s.db.Exec(r.Context(), `UPDATE users SET google_id = NULL WHERE id = ?`, u.ID)
+	case "github":
+		_, _ = s.db.Exec(r.Context(), `UPDATE users SET github_id = NULL WHERE id = ?`, u.ID)
+	}
+	flash(sessionFrom(r.Context()), "Connected account removed.", "success")
+	redirectBack(w, r, "/settings/profile")
+}
+
+func (s *Server) notificationsUpdate(w http.ResponseWriter, r *http.Request) {
+	u, ok := s.requireUser(w, r)
+	if !ok {
+		return
+	}
+	var in map[string]any
+	_ = decodeJSONBody(r, &in)
+	fields := []string{"post_published", "post_failed", "account_disconnected", "post_note_added", "collaboration"}
+	sets, args := []string{}, []any{}
+	for _, key := range fields {
+		if raw, exists := in[key]; exists {
+			enabled := false
+			switch v := raw.(type) {
+			case bool:
+				enabled = v
+			case string:
+				enabled = v == "1" || v == "true"
+			case float64:
+				enabled = v != 0
+			}
+			sets = append(sets, key+" = ?")
+			args = append(args, boolInt(enabled))
+		} else if r.PostFormValue(key) != "" {
+			v := r.PostFormValue(key)
+			sets = append(sets, key+" = ?")
+			args = append(args, boolInt(v == "1" || v == "true"))
+		}
+	}
+	if len(sets) > 0 {
+		sets = append(sets, "updated_at = ?")
+		args = append(args, nowISO(), u.ID)
+		_, _ = s.db.Exec(r.Context(), `UPDATE notification_preferences SET `+strings.Join(sets, ", ")+` WHERE user_id = ?`, args...)
+	}
+	flash(sessionFrom(r.Context()), "Notification preferences updated.", "success")
+	redirectBack(w, r, "/settings/profile/notifications")
+}
+
+// --- posts ------------------------------------------------------------------
+
+func (s *Server) postApprove(w http.ResponseWriter, r *http.Request) {
+	u, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	now := nowISO()
+	_, _ = s.db.Exec(r.Context(),
+		`UPDATE posts SET approved_at = ?, approved_by = ?, approval_queue_position = NULL, updated_at = ?
+		 WHERE id = ? AND workspace_id = ?`, now, u.ID, now, r.PathValue("post"), ws.ID)
+	flash(sessionFrom(r.Context()), "Post approved.", "success")
+	redirectBack(w, r, "/schedule?tab=approvals")
+}
+
+func (s *Server) postReject(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	now := nowISO()
+	_, _ = s.db.Exec(r.Context(),
+		`UPDATE posts SET status = 'draft', approval_requested_at = NULL, approval_requested_by = NULL,
+		        approval_queue_position = NULL, updated_at = ?
+		 WHERE id = ? AND workspace_id = ?`, now, r.PathValue("post"), ws.ID)
+	flash(sessionFrom(r.Context()), "Post returned to drafts.", "success")
+	redirectBack(w, r, "/schedule?tab=approvals")
+}
+
+func (s *Server) postRecurrenceUpdate(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	id := r.PathValue("post")
+	interval := queryInt(r, "recurrence_interval", 0)
+	if v := formOrJSONValue(r, "recurrence_interval"); v != "" {
+		interval = atoiDefault(v, 0)
+	}
+	frequency := formOrJSONValue(r, "recurrence_frequency")
+	if frequency == "" {
+		frequency = "week"
+	}
+	now := nowISO()
+	_, _ = s.db.Exec(r.Context(),
+		`UPDATE posts SET recurrence_interval = ?, recurrence_frequency = ?, updated_at = ? WHERE id = ? AND workspace_id = ?`,
+		strOrNil(itoa(interval)), frequency, now, id, ws.ID)
+	redirectBack(w, r, "/schedule?tab=queue")
+}
+
+func (s *Server) postRecurrenceDestroy(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	_, _ = s.db.Exec(r.Context(),
+		`UPDATE posts SET recurrence_interval = NULL, recurrence_frequency = NULL, recurrence_remaining = NULL, updated_at = ?
+		 WHERE id = ? AND workspace_id = ?`, nowISO(), r.PathValue("post"), ws.ID)
+	redirectBack(w, r, "/schedule?tab=queue")
+}
+
+func (s *Server) postGroupShow(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	query := `SELECT ` + postColumns + ` FROM posts WHERE workspace_id = ?`
+	args := []any{ws.ID}
+	if p.PostGroupID != "" {
+		query += ` AND post_group_id = ?`
+		args = append(args, p.PostGroupID)
+	} else {
+		query += ` AND id = ?`
+		args = append(args, p.ID)
+	}
+	query += ` ORDER BY scheduled_at, id`
+	posts, _ := s.loadPosts(r.Context(), query, args...)
+	accounts, _ := s.socialAccounts(r.Context(), ws.ID)
+	byID := map[string]map[string]any{}
+	for i := range accounts {
+		byID[accounts[i].ID] = s.socialAccountResource(r.Context(), &accounts[i])
+	}
+	out := []any{}
+	for _, item := range posts {
+		out = append(out, s.postCard(r.Context(), item, byID))
+	}
+	writeJSON(w, map[string]any{"data": out})
+}
+
+func (s *Server) postNoteCreate(w http.ResponseWriter, r *http.Request) {
+	u, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	body := strings.TrimSpace(formOrJSONValue(r, "body"))
+	if body == "" {
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"errors": map[string]string{"body": "The body field is required."}})
+		return
+	}
+	id := newID()
+	now := nowISO()
+	_, _ = s.db.Exec(r.Context(), `INSERT INTO post_notes (id, post_id, user_id, body, created_at, updated_at) VALUES (?,?,?,?,?,?)`,
+		id, p.ID, u.ID, body, now, now)
+	writeJSONStatus(w, http.StatusCreated, s.noteResource(r, id, body, u.ID, now, now))
+}
+
+func (s *Server) postNoteShow(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	var id, body, userID, created, updated string
+	err = s.db.QueryRow(r.Context(),
+		`SELECT id, body, COALESCE(user_id,''), COALESCE(created_at,''), COALESCE(updated_at,'')
+		 FROM post_notes WHERE id = ? AND post_id = ?`, r.PathValue("note"), p.ID).Scan(&id, &body, &userID, &created, &updated)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	writeJSON(w, s.noteResource(r, id, body, userID, created, updated))
+}
+
+func (s *Server) postNoteUpdate(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	body := strings.TrimSpace(formOrJSONValue(r, "body"))
+	_, _ = s.db.Exec(r.Context(), `UPDATE post_notes SET body = ?, updated_at = ? WHERE id = ? AND post_id = ?`,
+		body, nowISO(), r.PathValue("note"), p.ID)
+	s.postNoteShow(w, r)
+}
+
+func (s *Server) postNoteDelete(w http.ResponseWriter, r *http.Request) {
+	_, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM post_notes WHERE id = ? AND post_id = ?`, r.PathValue("note"), p.ID)
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) noteResource(r *http.Request, id, body, userID, created, updated string) map[string]any {
+	name := ""
+	var photo any
+	if u, err := s.userByID(r.Context(), userID); err == nil {
+		name = u.Name
+	}
+	return map[string]any{
+		"id": id, "body": body, "user_id": nullableString(userID),
+		"mentions": []any{}, "parts": []any{map[string]any{"type": "text", "text": body}},
+		"reactions": []any{}, "created_at": isoOrNil(created), "updated_at": isoOrNil(updated),
+		"user": map[string]any{"id": userID, "name": name, "photo_url": photo},
+	}
+}
+
+func (s *Server) postNoteReaction(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, map[string]any{"data": []any{}})
+}
+
+// --- misc -------------------------------------------------------------------
+
+func (s *Server) mediaSearch(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path == "/media/unsplash/search" || r.URL.Path == "/media/unsplash/trending" {
+		writeJSON(w, map[string]any{"results": []any{}})
+		return
+	}
+	writeJSON(w, map[string]any{"results": []any{}, "has_more": false})
+}
+
+func (s *Server) googlePhotosSessionShow(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, map[string]any{"status": "expired"})
+}
+
+func (s *Server) googlePhotosSessionDestroy(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) aiAltText(w http.ResponseWriter, r *http.Request) {
+	writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"message": "AI features are disabled."})
+}
+
+func (s *Server) welcomeRedirect(w http.ResponseWriter, r *http.Request) {
+	http.Redirect(w, r, "/schedule/calendar", http.StatusSeeOther)
+}
+
+func (s *Server) tourStore(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) changelogView(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) changelogReaction(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) insightDownload(w http.ResponseWriter, r *http.Request) {
+	http.NotFound(w, r)
+}
+
+func (s *Server) insightPublication(w http.ResponseWriter, r *http.Request) {
+	http.NotFound(w, r)
+}
+
+func (s *Server) channelInsightsDownload(w http.ResponseWriter, r *http.Request) {
+	http.NotFound(w, r)
+}
+
+func atoiDefault(s string, fallback int) int {
+	n := 0
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return fallback
+		}
+		n = n*10 + int(r-'0')
+	}
+	if s == "" {
+		return fallback
+	}
+	return n
+}

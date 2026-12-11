@@ -1,0 +1,1 @@
+var e=(e,t=!1)=>t?`settings.members.roles.owner`:e.is_admin?`settings.members.roles.admin`:e.requires_approval?`settings.members.access.needs_approval`:`settings.members.roles.member`;export{e as t};
