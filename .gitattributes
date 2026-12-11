@@ -1,10 +1,5 @@
-# Upstream Laravel translation catalogs (PHP arrays) are build-time inputs for
-# laravel-vue-i18n, not part of the Go rewrite. Keeping GitHub's language bar
-# from counting 4 MB of translations as PHP.
-web/frontend/lang/** linguist-vendored -linguist-detectable
-
-# Compiled Vite output is committed so the Docker build can serve it.
-web/public/build/** linguist-generated -linguist-detectable
-
-# Wayfinder route helpers are generated from the Go route table.
-web/frontend/resources/js/routes/** linguist-generated -linguist-detectable
+# This repository is a Go rewrite of the upstream Laravel application. The
+# browser UI under web/ is the upstream Laravel/Vue frontend, kept alongside
+# compatibility edits, so it is treated as vendored code for GitHub's language
+# bar. The rewrite itself lives in cmd/ and internal/.
+web/** linguist-vendored -linguist-detectable
