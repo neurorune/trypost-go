@@ -147,7 +147,11 @@ func csrfValid(r *http.Request, sess *Session) bool {
 	case http.MethodGet, http.MethodHead, http.MethodOptions:
 		return true
 	}
-	// The Media API and MCP use bearer credentials and no browser session.
+	// The public API and MCP authenticate with bearer tokens, not a browser
+	// session, so they must not require the XSRF cookie/header pair.
+	if strings.HasPrefix(r.URL.Path, "/api/v1/") || strings.HasPrefix(r.URL.Path, "/mcp/") || r.URL.Path == "/oauth/token" || r.URL.Path == "/oauth/register" {
+		return true
+	}
 	if r.Header.Get("Authorization") != "" {
 		return true
 	}
@@ -265,12 +269,9 @@ func (s *Server) routes() http.Handler {
 	mux.HandleFunc("GET /create/ideas", s.ideasPage)
 	mux.HandleFunc("GET /create/ideas/new", s.ideasPage)
 	mux.HandleFunc("GET /create/ideas/{idea}", s.ideasPage)
-	mux.HandleFunc("POST /api/v1/ideas", s.ideaCreate)
 	mux.HandleFunc("POST /create/ideas", s.ideaCreate)
 	mux.HandleFunc("DELETE /create/ideas", s.ideaBulkDelete)
-	mux.HandleFunc("PUT /api/v1/ideas/{idea}", s.ideaUpdate)
 	mux.HandleFunc("PUT /create/ideas/{idea}", s.ideaUpdate)
-	mux.HandleFunc("DELETE /api/v1/ideas/{idea}", s.ideaDelete)
 	mux.HandleFunc("DELETE /create/ideas/{idea}", s.ideaDelete)
 	mux.HandleFunc("POST /create/ideas/{idea}/duplicate", s.ideaDuplicate)
 	mux.HandleFunc("PUT /create/ideas/{idea}/move", s.ideaMove)
@@ -370,11 +371,76 @@ func (s *Server) routes() http.Handler {
 	mux.HandleFunc("DELETE /posts/{post}/notes/{note}", s.postNoteDelete)
 	mux.HandleFunc("PUT /posts/{post}/notes/{note}/reactions", s.postNoteReaction)
 	mux.HandleFunc("DELETE /posts/{post}/notes/{note}/reactions", s.postNoteReaction)
-	mux.HandleFunc("GET /api/v1/posts/{post}", s.postShow)
+	mux.HandleFunc("GET /api/v1/posts/{post}", s.apiPostShow)
 	mux.HandleFunc("GET /posts/composer/live", s.composerLive)
 	mux.HandleFunc("GET /posts/composer/accounts/{account}", s.composerAccount)
 	mux.HandleFunc("POST /posts/link-preview", s.linkPreview)
 	mux.HandleFunc("POST /posts/ai/assist", s.aiDisabled)
+
+	// Public API (bearer token, no browser session)
+	mux.HandleFunc("GET /api/v1/workspace", s.apiWorkspaceShow)
+	mux.HandleFunc("GET /api/v1/social-accounts", s.apiSocialAccountsIndex)
+	mux.HandleFunc("GET /api/v1/posts", s.apiPostsIndex)
+	mux.HandleFunc("POST /api/v1/posts", s.apiPostCreate)
+	mux.HandleFunc("PUT /api/v1/posts/{post}", s.apiPostUpdate)
+	mux.HandleFunc("DELETE /api/v1/posts/{post}", s.apiPostDelete)
+	mux.HandleFunc("POST /api/v1/posts/{post}/publish", s.apiPostPublish)
+	mux.HandleFunc("POST /api/v1/posts/batch", s.apiPostBatch)
+	mux.HandleFunc("PATCH /api/v1/posts/{post}/recurrence", s.apiPostRecurrenceUpdate)
+	mux.HandleFunc("DELETE /api/v1/posts/{post}/recurrence", s.apiPostRecurrenceDelete)
+	mux.HandleFunc("GET /api/v1/posts/{post}/notes", s.apiNotesIndex)
+	mux.HandleFunc("POST /api/v1/posts/{post}/notes", s.apiNoteCreate)
+	mux.HandleFunc("GET /api/v1/posts/{post}/notes/{note}", s.apiNoteShow)
+	mux.HandleFunc("PUT /api/v1/posts/{post}/notes/{note}", s.apiNoteUpdate)
+	mux.HandleFunc("DELETE /api/v1/posts/{post}/notes/{note}", s.apiNoteDelete)
+	mux.HandleFunc("POST /api/v1/posts/{post}/approve", s.apiPostApprove)
+	mux.HandleFunc("POST /api/v1/posts/{post}/reject", s.apiPostReject)
+	mux.HandleFunc("GET /api/v1/ideas", s.apiIdeasIndex)
+	mux.HandleFunc("POST /api/v1/ideas", s.apiIdeaCreate)
+	mux.HandleFunc("GET /api/v1/ideas/{idea}", s.apiIdeaShow)
+	mux.HandleFunc("PUT /api/v1/ideas/{idea}", s.apiIdeaUpdate)
+	mux.HandleFunc("DELETE /api/v1/ideas/{idea}", s.apiIdeaDelete)
+	mux.HandleFunc("DELETE /api/v1/ideas", s.apiIdeasBulkDelete)
+	mux.HandleFunc("POST /api/v1/ideas/{idea}/duplicate", s.apiIdeaDuplicate)
+	mux.HandleFunc("PUT /api/v1/ideas/{idea}/move", s.apiIdeaMove)
+	mux.HandleFunc("GET /api/v1/idea-stages", s.apiIdeaStagesIndex)
+	mux.HandleFunc("POST /api/v1/idea-stages", s.apiIdeaStageCreate)
+	mux.HandleFunc("PUT /api/v1/idea-stages/order", s.apiIdeaStageReorder)
+	mux.HandleFunc("PUT /api/v1/idea-stages/{ideaStage}", s.apiIdeaStageUpdate)
+	mux.HandleFunc("DELETE /api/v1/idea-stages/{ideaStage}", s.apiIdeaStageDelete)
+	mux.HandleFunc("GET /api/v1/labels", s.apiLabelsIndex)
+	mux.HandleFunc("POST /api/v1/labels", s.apiLabelCreate)
+	mux.HandleFunc("PUT /api/v1/labels/{label}", s.apiLabelUpdate)
+	mux.HandleFunc("DELETE /api/v1/labels/{label}", s.apiLabelDelete)
+	mux.HandleFunc("GET /api/v1/signatures", s.apiSignaturesIndex)
+	mux.HandleFunc("POST /api/v1/signatures", s.apiSignatureCreate)
+	mux.HandleFunc("PUT /api/v1/signatures/{signature}", s.apiSignatureUpdate)
+	mux.HandleFunc("DELETE /api/v1/signatures/{signature}", s.apiSignatureDelete)
+	mux.HandleFunc("GET /api/v1/content-types", s.apiContentTypes)
+	mux.HandleFunc("GET /api/v1/analytics", s.apiAnalyticsReport)
+	mux.HandleFunc("GET /api/v1/webhooks", s.apiWebhooksIndex)
+	mux.HandleFunc("POST /api/v1/webhooks", s.apiWebhookCreate)
+	mux.HandleFunc("GET /api/v1/webhooks/{webhook}", s.apiWebhookShow)
+	mux.HandleFunc("PUT /api/v1/webhooks/{webhook}", s.apiWebhookUpdate)
+	mux.HandleFunc("DELETE /api/v1/webhooks/{webhook}", s.apiWebhookDelete)
+	mux.HandleFunc("POST /api/v1/webhooks/{webhook}/rotate-secret", s.apiWebhookRotateSecret)
+	mux.HandleFunc("GET /api/v1/webhooks/{webhook}/logs", s.apiWebhookLogs)
+	mux.HandleFunc("GET /api/v1/api-keys", s.apiKeysIndex)
+	mux.HandleFunc("POST /api/v1/api-keys", s.apiTokenCreate)
+	mux.HandleFunc("DELETE /api/v1/api-keys/{apiToken}", s.apiTokenDelete)
+	mux.HandleFunc("GET /api/v1/channels/{account}/posting-schedule", s.apiChannelPostingScheduleShow)
+	mux.HandleFunc("PUT /api/v1/channels/{account}/posting-schedule", s.apiChannelPostingScheduleUpdate)
+	mux.HandleFunc("GET /api/v1/channels/{account}/queue/slots", s.apiChannelQueueSlots)
+
+	// MCP (Streamable HTTP) and the OAuth discovery the connectors expect.
+	mux.HandleFunc("/mcp/trypost", s.mcpEndpoint)
+	mux.HandleFunc("GET /.well-known/oauth-protected-resource", s.oauthProtectedResource)
+	mux.HandleFunc("GET /.well-known/oauth-protected-resource/mcp/trypost", s.oauthProtectedResource)
+	mux.HandleFunc("GET /.well-known/oauth-authorization-server", s.oauthServerMetadata)
+	mux.HandleFunc("POST /oauth/register", s.oauthRegister)
+	mux.HandleFunc("GET /oauth/authorize", s.oauthAuthorize)
+	mux.HandleFunc("POST /oauth/authorize", s.oauthAuthorize)
+	mux.HandleFunc("POST /oauth/token", s.oauthToken)
 
 	// Media
 	mux.HandleFunc("POST /api/v1/uploads", s.mediaUpload)

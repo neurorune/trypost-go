@@ -108,6 +108,8 @@ func (s *Server) publishPost(ctx context.Context, postID string) {
 		result, err = s.publishToBluesky(ctx, p, account)
 	case "mastodon":
 		result, err = s.publishToMastodon(ctx, p, account)
+	case "facebook":
+		result, err = s.publishToFacebook(ctx, p, account)
 	default:
 		err = fmt.Errorf("publishing to %s is not configured on this instance", platformLabel(platform))
 	}

@@ -766,11 +766,84 @@ func (s *Server) mcpPage(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	ws, err := s.currentWorkspace(r.Context(), u)
+	if err != nil {
+		http.Redirect(w, r, "/workspaces", http.StatusFound)
+		return
+	}
 	props := map[string]any{
-		"mcpUrl":           s.cfg.PublicURL + "/mcp/trypost",
-		"connectedClients": []any{},
+		"mcpUrl":           s.oauthOrigin(r) + "/mcp/trypost",
+		"connectedClients": s.connectedMCPClients(r, u.ID, ws.ID),
 	}
 	s.render(w, r, sessionFrom(r.Context()), u, "settings/workspace/Mcp", props)
+}
+
+// connectedMCPClients groups the caller's MCP access tokens by OAuth client,
+// newest use first, matching the shape the settings page renders.
+func (s *Server) connectedMCPClients(r *http.Request, userID, workspaceID string) []any {
+	rows, err := s.db.Query(r.Context(),
+		`SELECT client_id, name, COALESCE(last_used_at,'') FROM api_tokens
+		 WHERE user_id = ? AND workspace_id = ? AND COALESCE(client_id,'') <> ''
+		 ORDER BY COALESCE(last_used_at, created_at) DESC`, userID, workspaceID)
+	if err != nil {
+		return []any{}
+	}
+	defer rows.Close()
+	seen := map[string]int{}
+	out := []any{}
+	for rows.Next() {
+		var clientID, name, lastUsed string
+		if rows.Scan(&clientID, &name, &lastUsed) != nil {
+			continue
+		}
+		if idx, ok := seen[clientID]; ok {
+			if lastUsed > out[idx].(map[string]any)["last_used_at"].(string) {
+				out[idx].(map[string]any)["last_used_at"] = lastUsed
+			}
+			continue
+		}
+		seen[clientID] = len(out)
+		out = append(out, map[string]any{
+			"client_id":      clientID,
+			"name":           name,
+			"can_disconnect": true,
+			"last_used_at":   lastUsed,
+		})
+	}
+	return out
+}
+
+func (s *Server) mcpDisconnect(w http.ResponseWriter, r *http.Request) {
+	u, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	clientID := r.PathValue("client")
+	_, _ = s.db.Exec(r.Context(),
+		`DELETE FROM api_tokens WHERE user_id = ? AND workspace_id = ? AND client_id = ?`,
+		u.ID, ws.ID, clientID)
+	flash(sessionFrom(r.Context()), "MCP client disconnected.", "success")
+	redirectBack(w, r, "/settings/workspace/mcp")
+}
+
+func (s *Server) mcpPromptShow(w http.ResponseWriter, r *http.Request) {
+	u, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	var count int
+	_ = s.db.QueryRow(r.Context(),
+		`SELECT COUNT(*) FROM api_tokens WHERE user_id = ? AND workspace_id = ?
+		 AND COALESCE(client_id,'') <> '' AND COALESCE(last_used_at,'') <> ''`,
+		u.ID, ws.ID).Scan(&count)
+	writeJSON(w, map[string]any{"connected": count > 0})
+}
+
+func (s *Server) mcpPromptStore(w http.ResponseWriter, r *http.Request) {
+	if _, _, ok := s.workspaceContext(w, r); !ok {
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func (s *Server) billingPage(w http.ResponseWriter, r *http.Request) {

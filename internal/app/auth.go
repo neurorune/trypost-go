@@ -17,6 +17,12 @@ func (s *Server) loginPage(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	if sess != nil {
+		if next := safeReturnTo(r.URL.Query().Get("redirect")); next != "" {
+			sess.LoginRedirect = next
+			sess.dirty = true
+		}
+	}
 	props := map[string]any{
 		"status": flashString(sess, "status"),
 		"email":  nullableString(r.URL.Query().Get("email")),
@@ -61,7 +67,11 @@ func (s *Server) loginSubmit(w http.ResponseWriter, r *http.Request) {
 	sess.dirty = true
 
 	target := "/schedule/calendar"
-	if next := formOrJSONValue(r, "redirect"); strings.HasPrefix(next, "/") && !strings.HasPrefix(next, "//") {
+	if sess.LoginRedirect != "" {
+		target = sess.LoginRedirect
+		sess.LoginRedirect = ""
+		sess.dirty = true
+	} else if next := safeReturnTo(formOrJSONValue(r, "redirect")); next != "" {
 		target = next
 	}
 	http.Redirect(w, r, target, http.StatusSeeOther)

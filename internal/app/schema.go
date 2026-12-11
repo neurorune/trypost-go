@@ -405,4 +405,31 @@ var schemaStatements = []string{
 		updated_at VARCHAR(35),
 		UNIQUE (post_note_id, user_id, emoji)
 	)`,
+
+	// The MCP settings page groups access tokens by the OAuth client that
+	// created them so a person can disconnect one AI without revoking others.
+	`ALTER TABLE api_tokens ADD COLUMN client_id VARCHAR(64)`,
+
+	// OAuth clients and authorization codes let MCP connectors sign in through
+	// the browser, the way Laravel Passport did upstream.
+	`CREATE TABLE IF NOT EXISTS oauth_clients (
+		id VARCHAR(64) NOT NULL PRIMARY KEY,
+		secret VARCHAR(64) NOT NULL,
+		name VARCHAR(255) NOT NULL,
+		redirect_uris TEXT NOT NULL,
+		created_at VARCHAR(35)
+	)`,
+
+	`CREATE TABLE IF NOT EXISTS oauth_codes (
+		code_hash VARCHAR(64) NOT NULL PRIMARY KEY,
+		client_id VARCHAR(64) NOT NULL,
+		user_id VARCHAR(36) NOT NULL,
+		workspace_id VARCHAR(36) NOT NULL,
+		redirect_uri TEXT NOT NULL,
+		code_challenge VARCHAR(255),
+		code_challenge_method VARCHAR(16),
+		expires_at VARCHAR(35) NOT NULL,
+		used SMALLINT NOT NULL DEFAULT 0,
+		created_at VARCHAR(35)
+	)`,
 }

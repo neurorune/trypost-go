@@ -16,13 +16,18 @@ Included, end to end:
 - Sessions, CSRF, invites/members, webhooks and API keys.
 - PostgreSQL, MariaDB and SQLite through `database/sql`; no ORM and no framework.
 - Bluesky connection with an app password. Media storage and the `/storage/...` URLs the frontend expects.
+- Facebook Pages connection and publishing (text, photo, video, album) through a Meta developer app you supply.
+- Mastodon connection with dynamic app registration, and publishing with media.
+- Public JSON API under `/api/v1`, an MCP server at `/mcp/trypost` with OAuth discovery, and API keys.
 
 Deliberately out of scope for this self-hosted finish line:
 
 - Billing, plans, subscriptions and referral/affiliate screens.
 - Multi-tenant team administration beyond the workspace member list.
 - Vendor admin analytics.
-- OAuth app flows that need per-instance client credentials (Google, Canva, LinkedIn, X, Meta, TikTok, Pinterest). Their routes exist and answer cleanly, but the buttons return a flash error on this instance instead of starting an unusable OAuth dance.
+- OAuth app flows that need per-instance client credentials you have not supplied (Google, Canva, LinkedIn, X, TikTok, Pinterest, Threads). Their routes exist and explain what is missing, but do not start an unusable OAuth dance.
+
+Self-hosted OAuth credentials are operator-supplied, exactly as in upstream's `.env.example`. Bluesky, Mastodon and Facebook work once their credentials are present; the rest need those apps created first.
 
 Billing and plan URLs redirect to `/schedule/calendar`, matching a self-hosted upstream instance.
 

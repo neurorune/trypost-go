@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/url"
 	"sort"
@@ -1037,6 +1038,13 @@ func (s *Server) editPost(ctx context.Context, id string) any {
 // --- workspace context helpers ---------------------------------------------
 
 func (s *Server) workspaceContext(w http.ResponseWriter, r *http.Request) (*User, *Workspace, bool) {
+	// Public API requests carry a workspace-scoped bearer token instead of a
+	// browser session. Resolve it first so shared handlers behave the same.
+	if strings.HasPrefix(r.URL.Path, "/api/v1/") {
+		if p, err := s.resolveAPIToken(r.Context(), r); err == nil {
+			return p.User, p.Workspace, true
+		}
+	}
 	u, ok := s.requireUser(w, r)
 	if !ok {
 		return nil, nil, false
@@ -1288,6 +1296,27 @@ func (s *Server) postCreate(w http.ResponseWriter, r *http.Request) {
 		redirectBack(w, r, "/schedule/calendar")
 		return
 	}
+	if _, err := s.createPosts(r.Context(), u, ws, in, "web"); err != nil {
+		s.serverError(w, r, err)
+		return
+	}
+	flash(sessionFrom(r.Context()), "Post saved.", "success")
+	target := "/schedule/calendar"
+	if in.Status == "scheduled" || in.Status == "publishing" {
+		target = "/schedule?tab=queue"
+	} else if in.Status == "draft" {
+		target = "/schedule?tab=drafts"
+	}
+	redirectBack(w, r, target)
+}
+
+// createPosts writes one row per destination. The web composer, the public API
+// and MCP all go through it, so scheduling, queueing and approval behave the
+// same whichever surface created the post.
+func (s *Server) createPosts(ctx context.Context, u *User, ws *Workspace, in postPayload, via string) ([]string, error) {
+	if len(in.Destinations) == 0 {
+		return nil, fmt.Errorf("select at least one channel")
+	}
 	if in.Status != "draft" && in.Status != "scheduled" && in.Status != "publishing" {
 		in.Status = "draft"
 	}
@@ -1296,12 +1325,13 @@ func (s *Server) postCreate(w http.ResponseWriter, r *http.Request) {
 	if len(in.Destinations) > 1 {
 		groupID = newID()
 	}
-	_, requiresApproval, _ := s.workspaceMembership(r.Context(), u.ID, ws.ID)
+	_, requiresApproval, _ := s.workspaceMembership(ctx, u.ID, ws.ID)
 	now := nowISO()
+	ids := make([]string, 0, len(in.Destinations))
 	for _, dest := range in.Destinations {
-		account, err := s.socialAccountByID(r.Context(), dest.SocialAccountID)
+		account, err := s.socialAccountByID(ctx, dest.SocialAccountID)
 		if err != nil || account.WorkspaceID != ws.ID {
-			continue
+			return nil, fmt.Errorf("channel %s was not found in this workspace", dest.SocialAccountID)
 		}
 		content := in.Content
 		if dest.Content != nil {
@@ -1334,7 +1364,7 @@ func (s *Server) postCreate(w http.ResponseWriter, r *http.Request) {
 					}
 				}
 			}
-		} else {
+		} else if status != "publishing" {
 			status = "draft"
 		}
 		// Members who need approval queue the post instead of scheduling it.
@@ -1351,32 +1381,25 @@ func (s *Server) postCreate(w http.ResponseWriter, r *http.Request) {
 		}
 		postID := newID()
 		if in.RecoverPostID != "" {
-			if legacy, err := s.postByID(r.Context(), in.RecoverPostID); err == nil && legacy.WorkspaceID == ws.ID {
+			if legacy, err := s.postByID(ctx, in.RecoverPostID); err == nil && legacy.WorkspaceID == ws.ID {
 				postID = legacy.ID
 			}
 		}
-		_, err = s.db.Exec(r.Context(),
+		_, err = s.db.Exec(ctx,
 			`INSERT INTO posts (id, workspace_id, user_id, content, media, status, scheduled_at, created_at,
 			 updated_at, created_via, schedule_mode, post_group_id, origin, social_account_id, publish_status,
 			 meta, content_type)
 			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
 			postID, ws.ID, u.ID, content, jsonString(media), status, strOrNil(scheduledAt), now, now,
-			"web", scheduleMode, strOrNil(groupID), "trypost", account.ID, "pending",
+			via, scheduleMode, strOrNil(groupID), "trypost", account.ID, "pending",
 			strOrNil(meta), strOrNil(dest.ContentType))
 		if err != nil {
-			s.serverError(w, r, err)
-			return
+			return nil, err
 		}
-		s.syncPostLabels(r.Context(), postID, in.LabelIDs, ws.ID)
+		s.syncPostLabels(ctx, postID, in.LabelIDs, ws.ID)
+		ids = append(ids, postID)
 	}
-	flash(sessionFrom(r.Context()), "Post saved.", "success")
-	target := "/schedule/calendar"
-	if in.Status == "scheduled" || in.Status == "publishing" {
-		target = "/schedule?tab=queue"
-	} else if in.Status == "draft" {
-		target = "/schedule?tab=drafts"
-	}
-	redirectBack(w, r, target)
+	return ids, nil
 }
 
 func (s *Server) postUpdate(w http.ResponseWriter, r *http.Request) {

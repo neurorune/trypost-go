@@ -196,23 +196,6 @@ func (s *Server) apiKeyRegenerate(w http.ResponseWriter, r *http.Request) {
 
 // --- MCP --------------------------------------------------------------------
 
-func (s *Server) mcpPromptShow(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, map[string]any{"connected": false})
-}
-
-func (s *Server) mcpPromptStore(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, map[string]any{"ok": true})
-}
-
-func (s *Server) mcpDisconnect(w http.ResponseWriter, r *http.Request) {
-	_, _, ok := s.workspaceContext(w, r)
-	if !ok {
-		return
-	}
-	flash(sessionFrom(r.Context()), "MCP client disconnected.", "success")
-	redirectBack(w, r, "/settings/workspace/mcp")
-}
-
 // --- profile additions ------------------------------------------------------
 
 func (s *Server) profileLanguage(w http.ResponseWriter, r *http.Request) {

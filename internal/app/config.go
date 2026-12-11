@@ -30,6 +30,12 @@ type Config struct {
 	SecureCookies bool
 
 	MaxUploadBytes int64
+
+	// Social OAuth apps. Upstream reads the same credentials from the
+	// operator's environment; a self-hosted instance cannot ship its own.
+	FacebookClientID     string
+	FacebookClientSecret string
+	FacebookRedirect     string
 }
 
 // Load reads configuration from the environment and fails fast on values that
@@ -46,6 +52,10 @@ func Load() (Config, error) {
 		// uses. The cookie and the stored activity slide on every request.
 		SessionTTL:     120 * time.Minute,
 		MaxUploadBytes: int64(envInt("TRYPOST_MAX_UPLOAD_MB", 64)) << 20,
+
+		FacebookClientID:     strings.TrimSpace(os.Getenv("FACEBOOK_CLIENT_ID")),
+		FacebookClientSecret: strings.TrimSpace(os.Getenv("FACEBOOK_CLIENT_SECRET")),
+		FacebookRedirect:     strings.TrimSpace(os.Getenv("FACEBOOK_CLIENT_REDIRECT")),
 	}
 
 	cfg.MediaDir = env("TRYPOST_MEDIA_DIR", filepath.Join(cfg.DataDir, "media"))
@@ -54,6 +64,9 @@ func Load() (Config, error) {
 	// checkout it compiles.
 	cfg.SourceFile = env("TRYPOST_SOURCE_ARCHIVE", "/usr/share/trypost/source.tar.gz")
 	cfg.SecureCookies = strings.HasPrefix(cfg.PublicURL, "https://")
+	if cfg.FacebookRedirect == "" {
+		cfg.FacebookRedirect = cfg.PublicURL + "/accounts/facebook/callback"
+	}
 
 	var err error
 	cfg.DBDriver, err = detectDriver(env("TRYPOST_DB", ""), os.Getenv("TRYPOST_DATABASE_URL"))

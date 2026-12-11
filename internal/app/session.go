@@ -33,6 +33,8 @@ type Session struct {
 	MastodonState        string
 	ConnectReturnTo      string
 	ConnectReconnect     string
+	LoginRedirect        string
+	FacebookState        string
 
 	dirty bool
 }
@@ -50,6 +52,8 @@ type sessionPayload struct {
 	MastodonState        string `json:"mastodon_state,omitempty"`
 	ConnectReturnTo      string `json:"connect_return_to,omitempty"`
 	ConnectReconnect     string `json:"connect_reconnect,omitempty"`
+	LoginRedirect        string `json:"login_redirect,omitempty"`
+	FacebookState        string `json:"facebook_state,omitempty"`
 }
 
 // rememberTTL approximates Laravel's remember-me cookie lifetime.
@@ -93,6 +97,8 @@ func (s *Server) loadSession(ctx context.Context, r *http.Request) *Session {
 						MastodonState:        p.MastodonState,
 						ConnectReturnTo:      p.ConnectReturnTo,
 						ConnectReconnect:     p.ConnectReconnect,
+						LoginRedirect:        p.LoginRedirect,
+						FacebookState:        p.FacebookState,
 					}
 					if userID.Valid {
 						sess.UserID = userID.String
@@ -132,6 +138,8 @@ func (s *Server) saveSession(ctx context.Context, r *http.Request, sess *Session
 		MastodonState:        sess.MastodonState,
 		ConnectReturnTo:      sess.ConnectReturnTo,
 		ConnectReconnect:     sess.ConnectReconnect,
+		LoginRedirect:        sess.LoginRedirect,
+		FacebookState:        sess.FacebookState,
 	})
 	if err != nil {
 		return err
