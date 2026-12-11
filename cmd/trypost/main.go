@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"errors"
 	"flag"
 	"fmt"
@@ -19,12 +20,15 @@ import (
 	"github.com/neurorune/trypost-go/internal/config"
 	"github.com/neurorune/trypost-go/internal/domain"
 	"github.com/neurorune/trypost-go/internal/mcp"
+	medialib "github.com/neurorune/trypost-go/internal/media"
+	"github.com/neurorune/trypost-go/internal/oauth"
 	"github.com/neurorune/trypost-go/internal/publish"
 	"github.com/neurorune/trypost-go/internal/scheduler"
 	"github.com/neurorune/trypost-go/internal/secret"
 	"github.com/neurorune/trypost-go/internal/service"
 	"github.com/neurorune/trypost-go/internal/store"
 	"github.com/neurorune/trypost-go/internal/store/sqlstore"
+	"github.com/neurorune/trypost-go/internal/web"
 )
 
 // version is set with -ldflags "-X main.version=...".
@@ -95,6 +99,8 @@ type app struct {
 	channels  *service.Channels
 	tokens    *service.Tokens
 	registry  *publish.Registry
+	media     *medialib.Service
+	oauth     *service.OAuth
 	workspace *domain.Workspace
 }
 
@@ -128,12 +134,27 @@ func setup() (*app, error) {
 		st.Close()
 		return nil, err
 	}
+	mediaSvc, err := medialib.New(st, cfg.MediaDir, cfg.PublicURL, cfg.MaxUploadBytes)
+	if err != nil {
+		st.Close()
+		return nil, err
+	}
+	// OAuth state must survive restarts, so derive a stable HMAC key from the
+	// encryption key instead of using an ephemeral random one.
+	stateKey := sha256.Sum256(append(append([]byte(nil), cfg.EncryptionKey...), []byte("trypost-oauth-state")...))
+	oauthManager := oauth.NewManager(
+		&http.Client{Timeout: cfg.HTTPTimeout},
+		cfg.PublicURL,
+		stateKey[:],
+	)
+	channels := service.NewChannels(st)
 	a := &app{
-		cfg: cfg, log: log, store: st, workspace: ws,
+		cfg: cfg, log: log, store: st, workspace: ws, media: mediaSvc,
 		posts:    service.NewPosts(st, cfg.MaxAttempts, time.Now),
-		channels: service.NewChannels(st),
+		channels: channels,
 		tokens:   service.NewTokens(st),
 		registry: publish.NewRegistry(publish.NewClient(cfg.HTTPTimeout)),
+		oauth:    service.NewOAuth(oauthManager, channels, st),
 	}
 	if cfg.BootstrapToken != "" {
 		if len(cfg.BootstrapToken) < 16 {
@@ -165,7 +186,7 @@ func cmdServe(args []string) error {
 		a.log.Warn("no TRYPOST_BOOTSTRAP_TOKEN configured; create one with `trypost token create`")
 	}
 
-	handler := api.New(a.store, a.posts, a.channels, a.tokens, a.registry, a.log, version).Handler()
+	handler := api.New(a.store, a.posts, a.channels, a.tokens, a.registry, a.log, version).WithMedia(a.media).WithOAuth(a.oauth).WithWeb(web.Handler()).Handler()
 	if *mcpHTTP {
 		handler = withMCP(handler, a)
 	}
@@ -183,6 +204,7 @@ func cmdServe(args []string) error {
 	defer stop()
 
 	sched := scheduler.New(a.store, a.registry, a.log, a.cfg.Workers, a.cfg.PollInterval)
+	sched.Tokens = a.oauth
 	go sched.Run(ctx)
 
 	errCh := make(chan error, 1)
@@ -221,7 +243,7 @@ func withMCP(next http.Handler, a *app) http.Handler {
 			http.Error(w, "invalid token", http.StatusUnauthorized)
 			return
 		}
-		srv := mcp.New(a.store, a.posts, a.channels, token.WorkspaceID, a.log, version)
+		srv := mcp.New(a.store, a.posts, a.channels, token.WorkspaceID, a.log, version).WithMedia(a.media).WithOAuth(a.oauth)
 		srv.ServeHTTP(w, r)
 	})
 }
@@ -249,7 +271,7 @@ func cmdMCP(args []string) error {
 		workspaceID = workspaces[0].ID
 	}
 	// MCP stdio owns stdout: every log line goes to stderr.
-	srv := mcp.New(a.store, a.posts, a.channels, workspaceID, a.log, version)
+	srv := mcp.New(a.store, a.posts, a.channels, workspaceID, a.log, version).WithMedia(a.media).WithOAuth(a.oauth)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	return srv.ServeStdio(ctx, os.Stdin, os.Stdout)

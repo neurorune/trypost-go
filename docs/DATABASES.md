@@ -23,6 +23,7 @@ Created on first `migrate` or `serve` (when `TRYPOST_AUTO_MIGRATE=true`):
 - `workspaces`
 - `api_tokens` — SHA-256 token hashes, JSON scopes
 - `social_accounts` — encrypted tokens, provider metadata
+- `media_assets` — uploaded file metadata, dimensions, alt text, storage key
 - `posts` — one row per target channel (the original's `posts` +
   `post_platforms` merged)
 - `schema_migrations` — applied migration versions

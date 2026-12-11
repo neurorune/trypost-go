@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/neurorune/trypost-go/internal/media"
 	"github.com/neurorune/trypost-go/internal/service"
 	"github.com/neurorune/trypost-go/internal/store"
 )
@@ -26,6 +27,8 @@ type Server struct {
 	store       store.Store
 	posts       *service.Posts
 	channels    *service.Channels
+	media       *media.Service
+	oauth       *service.OAuth
 	workspaceID string
 	log         *slog.Logger
 	version     string
@@ -38,6 +41,20 @@ func New(st store.Store, posts *service.Posts, channels *service.Channels, works
 		store: st, posts: posts, channels: channels, workspaceID: workspaceID,
 		log: log, version: version,
 	}
+	s.tools = s.defineTools()
+	return s
+}
+
+// WithMedia enables media library tools.
+func (s *Server) WithMedia(m *media.Service) *Server {
+	s.media = m
+	s.tools = s.defineTools()
+	return s
+}
+
+// WithOAuth enables connect-provider tools.
+func (s *Server) WithOAuth(o *service.OAuth) *Server {
+	s.oauth = o
 	s.tools = s.defineTools()
 	return s
 }

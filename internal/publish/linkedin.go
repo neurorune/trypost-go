@@ -9,9 +9,9 @@ import (
 	"github.com/neurorune/trypost-go/internal/domain"
 )
 
-// LinkedIn publishes through the versioned Posts API. This adapter covers the
-// text-only case; images, documents and articles need the multi-step media
-// flow and are reported as unsupported instead of silently dropping the media.
+// LinkedIn publishes through the versioned Posts API. Text and images are
+// supported; video and documents need flows that are reported as unsupported
+// instead of silently dropping the media.
 type LinkedIn struct {
 	client *Client
 }
@@ -20,10 +20,6 @@ type LinkedIn struct {
 func NewLinkedIn(c *Client) *LinkedIn { return &LinkedIn{client: c} }
 
 func (l *LinkedIn) Publish(ctx context.Context, post *domain.Post, account *domain.Channel) (domain.PublishResult, error) {
-	if len(post.Media) > 0 {
-		return domain.PublishResult{}, Fail(domain.CategoryUnsupported, false,
-			"linkedin: media publishing is not implemented in this build yet")
-	}
 	author := metaString(account.Meta, "author_urn")
 	if author == "" {
 		kind := "person"
@@ -47,6 +43,29 @@ func (l *LinkedIn) Publish(ctx context.Context, post *domain.Post, account *doma
 		},
 		"lifecycleState":            "PUBLISHED",
 		"isReshareDisabledByAuthor": false,
+	}
+	if len(post.Media) > 0 {
+		images := make([]any, 0, len(post.Media))
+		for _, item := range post.Media {
+			if !item.IsImage() {
+				return domain.PublishResult{}, Fail(domain.CategoryUnsupported, false,
+					"linkedin: only image attachments are supported")
+			}
+			urn, err := UploadLinkedInImage(ctx, l.client, account.AccessToken, author, item)
+			if err != nil {
+				return domain.PublishResult{}, err
+			}
+			image := map[string]any{"id": urn}
+			if item.Alt != "" {
+				image["altText"] = item.Alt
+			}
+			images = append(images, image)
+		}
+		if len(images) == 1 {
+			payload["content"] = map[string]any{"media": images[0]}
+		} else {
+			payload["content"] = map[string]any{"multiImage": map[string]any{"images": images}}
+		}
 	}
 	headers := map[string]string{
 		"Authorization":             "Bearer " + account.AccessToken,

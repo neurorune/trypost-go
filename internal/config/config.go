@@ -25,6 +25,11 @@ type Config struct {
 	LogLevel       string
 	AutoMigrate    bool
 	MCPWorkspaceID string
+
+	// Media library and browser-facing URLs.
+	PublicURL      string
+	MediaDir       string
+	MaxUploadBytes int64
 }
 
 // Load reads configuration from the environment. It fails fast on malformed
@@ -43,6 +48,9 @@ func Load() (Config, error) {
 		LogLevel:       env("TRYPOST_LOG_LEVEL", "info"),
 		AutoMigrate:    envBool("TRYPOST_AUTO_MIGRATE", true),
 		MCPWorkspaceID: os.Getenv("TRYPOST_WORKSPACE_ID"),
+		PublicURL:      strings.TrimRight(env("TRYPOST_PUBLIC_URL", "http://localhost:8080"), "/"),
+		MediaDir:       env("TRYPOST_MEDIA_DIR", "data/media"),
+		MaxUploadBytes: int64(envInt("TRYPOST_MAX_UPLOAD_MB", 64)) << 20,
 	}
 
 	var err error

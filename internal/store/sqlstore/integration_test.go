@@ -55,7 +55,7 @@ func runExternal(t *testing.T, dialect Dialect, dsn string) {
 			t.Fatal(err)
 		}
 	}
-	for _, table := range []string{"posts", "social_accounts", "api_tokens", "workspaces", "schema_migrations"} {
+	for _, table := range []string{"media_assets", "posts", "social_accounts", "api_tokens", "workspaces", "schema_migrations"} {
 		if _, err := st.db.Exec(`DROP TABLE IF EXISTS ` + table); err != nil {
 			t.Fatalf("drop %s: %v", table, err)
 		}

@@ -13,6 +13,8 @@ import (
 	"time"
 
 	"github.com/neurorune/trypost-go/internal/domain"
+	"github.com/neurorune/trypost-go/internal/media"
+	"github.com/neurorune/trypost-go/internal/oauth"
 	"github.com/neurorune/trypost-go/internal/publish"
 	"github.com/neurorune/trypost-go/internal/service"
 	"github.com/neurorune/trypost-go/internal/store/memory"
@@ -25,6 +27,7 @@ type harness struct {
 	chID    string
 	token   string
 	handler http.Handler
+	oauth   *oauth.Manager
 }
 
 func newHarness(t *testing.T) *harness {
@@ -47,8 +50,14 @@ func newHarness(t *testing.T) *harness {
 	channels := service.NewChannels(st)
 	tokens := service.NewTokens(st)
 	registry := publish.NewRegistry(publish.NewClient(5 * time.Second))
-	srv := New(st, posts, channels, tokens, registry, log, "test")
-	hs := &harness{store: st, wsID: ws.ID, chID: ch.ID, handler: srv.Handler()}
+	mediaSvc, err := media.New(st, t.TempDir(), "", 8<<20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	oauthManager := oauth.NewManager(&http.Client{Timeout: 5 * time.Second}, "http://localhost:8080", []byte("0123456789abcdef0123456789abcdef"))
+	oauthSvc := service.NewOAuth(oauthManager, channels, st)
+	srv := New(st, posts, channels, tokens, registry, log, "test").WithMedia(mediaSvc).WithOAuth(oauthSvc)
+	hs := &harness{store: st, wsID: ws.ID, chID: ch.ID, handler: srv.Handler(), oauth: oauthManager}
 
 	plaintext, _, err := tokens.Create(context.Background(), ws.ID, "wildcard", []string{"*"}, nil)
 	if err != nil {

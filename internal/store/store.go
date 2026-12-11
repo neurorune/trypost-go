@@ -33,6 +33,12 @@ type Store interface {
 	UpdateChannel(ctx context.Context, channel *domain.Channel) error
 	DeleteChannel(ctx context.Context, workspaceID, id string) error
 
+	// Media library.
+	CreateMedia(ctx context.Context, asset *domain.MediaAsset) error
+	GetMedia(ctx context.Context, workspaceID, id string) (*domain.MediaAsset, error)
+	ListMedia(ctx context.Context, workspaceID string, limit, offset int) (domain.MediaPage, error)
+	DeleteMedia(ctx context.Context, workspaceID, id string) error
+
 	// Posts.
 	CreatePosts(ctx context.Context, posts []domain.Post) error
 	GetPost(ctx context.Context, workspaceID, id string) (*domain.Post, error)

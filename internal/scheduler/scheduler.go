@@ -15,11 +15,22 @@ import (
 	"github.com/neurorune/trypost-go/internal/store"
 )
 
+// TokenRefresher refreshes an expiring channel token before publishing.
+// Implementations must persist the new credentials and return the updated
+// channel.
+type TokenRefresher interface {
+	EnsureFresh(ctx context.Context, channel *domain.Channel) (*domain.Channel, error)
+}
+
 // Scheduler claims due posts and publishes them with bounded concurrency.
 type Scheduler struct {
 	store    store.Store
 	registry *publish.Registry
 	log      *slog.Logger
+
+	// Tokens is optional. When set, expiring OAuth tokens are refreshed before
+	// each publish attempt.
+	Tokens TokenRefresher
 
 	Interval    time.Duration
 	Workers     int
@@ -133,6 +144,16 @@ func (s *Scheduler) process(ctx context.Context, post *domain.Post) {
 	if account.Disabled || account.Status == domain.ChannelDisconnected || account.Status == domain.ChannelTokenExpired {
 		s.fail(ctx, post, publish.Fail(domain.CategoryAuth, false, "channel is disconnected"))
 		return
+	}
+	if s.Tokens != nil {
+		refreshed, err := s.Tokens.EnsureFresh(ctx, account)
+		if err != nil {
+			s.fail(ctx, post, publish.Fail(domain.CategoryAuth, false, "could not refresh channel token: %v", err))
+			return
+		}
+		if refreshed != nil {
+			account = refreshed
+		}
 	}
 
 	publishCtx, cancel := context.WithTimeout(ctx, 5*time.Minute)

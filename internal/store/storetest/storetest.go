@@ -35,6 +35,7 @@ func Run(t *testing.T, st store.Store) {
 
 	t.Run("tokens", func(t *testing.T) { runTokens(t, ctx, st, ws.ID) })
 	t.Run("channels", func(t *testing.T) { runChannels(t, ctx, st, ws.ID) })
+	t.Run("media", func(t *testing.T) { runMedia(t, ctx, st, ws.ID) })
 	t.Run("posts", func(t *testing.T) { runPosts(t, ctx, st, ws.ID) })
 }
 
@@ -142,6 +143,54 @@ func runChannels(t *testing.T, ctx context.Context, st store.Store, wsID string)
 	}
 	if _, err := st.GetChannel(ctx, wsID, ch.ID); !errors.Is(err, domain.ErrNotFound) {
 		t.Fatalf("deleted channel still readable: %v", err)
+	}
+}
+
+func runMedia(t *testing.T, ctx context.Context, st store.Store, wsID string) {
+	t.Helper()
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	first := &domain.MediaAsset{
+		ID: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", WorkspaceID: wsID,
+		Filename: "one.png", MIME: "image/png", Size: 123, Width: 10, Height: 20,
+		Alt: "first", URL: "https://example.com/media/one", StorageKey: wsID + "/one.png",
+		CreatedAt: now.Add(-time.Minute),
+	}
+	second := &domain.MediaAsset{
+		ID: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee", WorkspaceID: wsID,
+		Filename: "two.jpg", MIME: "image/jpeg", Size: 456, Width: 30, Height: 40,
+		Alt: "second", URL: "https://example.com/media/two", StorageKey: wsID + "/two.jpg",
+		CreatedAt: now,
+	}
+	for _, asset := range []*domain.MediaAsset{first, second} {
+		if err := st.CreateMedia(ctx, asset); err != nil {
+			t.Fatalf("CreateMedia: %v", err)
+		}
+	}
+
+	page, err := st.ListMedia(ctx, wsID, 1, 0)
+	if err != nil {
+		t.Fatalf("ListMedia: %v", err)
+	}
+	if page.Total != 2 || len(page.Assets) != 1 || page.Assets[0].ID != second.ID {
+		t.Fatalf("media listing is wrong: %+v", page)
+	}
+
+	got, err := st.GetMedia(ctx, wsID, first.ID)
+	if err != nil {
+		t.Fatalf("GetMedia: %v", err)
+	}
+	if got.Alt != "first" || got.Width != 10 || got.StorageKey != first.StorageKey {
+		t.Fatalf("media did not round-trip: %+v", got)
+	}
+	if _, err := st.GetMedia(ctx, "other-workspace", first.ID); !errors.Is(err, domain.ErrNotFound) {
+		t.Fatalf("cross-workspace media read: want ErrNotFound, got %v", err)
+	}
+
+	if err := st.DeleteMedia(ctx, wsID, first.ID); err != nil {
+		t.Fatalf("DeleteMedia: %v", err)
+	}
+	if _, err := st.GetMedia(ctx, wsID, first.ID); !errors.Is(err, domain.ErrNotFound) {
+		t.Fatalf("deleted media still readable: %v", err)
 	}
 }
 

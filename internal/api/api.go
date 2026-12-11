@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/neurorune/trypost-go/internal/domain"
+	"github.com/neurorune/trypost-go/internal/media"
 	"github.com/neurorune/trypost-go/internal/publish"
 	"github.com/neurorune/trypost-go/internal/service"
 	"github.com/neurorune/trypost-go/internal/store"
@@ -22,6 +23,9 @@ type Server struct {
 	channels *service.Channels
 	tokens   *service.Tokens
 	registry *publish.Registry
+	media    *media.Service
+	oauth    *service.OAuth
+	web      http.Handler
 	log      *slog.Logger
 	version  string
 	now      func() time.Time
@@ -37,6 +41,25 @@ func New(st store.Store, posts *service.Posts, channels *service.Channels, token
 		log: log, version: version, now: time.Now,
 		lastTouch: map[string]time.Time{},
 	}
+}
+
+// WithMedia enables the media library endpoints and public file serving.
+func (s *Server) WithMedia(m *media.Service) *Server {
+	s.media = m
+	return s
+}
+
+// WithOAuth enables hosted connect flows and the provider list.
+func (s *Server) WithOAuth(o *service.OAuth) *Server {
+	s.oauth = o
+	return s
+}
+
+// WithWeb mounts the embedded browser client at the root. API, health and
+// public media routes take precedence over the catch-all.
+func (s *Server) WithWeb(h http.Handler) *Server {
+	s.web = h
+	return s
 }
 
 // Handler returns the complete HTTP handler.
@@ -62,11 +85,26 @@ func (s *Server) Handler() http.Handler {
 
 	api.HandleFunc("POST /tokens", s.auth("tokens:write", s.handleCreateToken))
 
+	api.HandleFunc("GET /media", s.auth("posts:read", s.handleListMedia))
+	api.HandleFunc("POST /media", s.auth("posts:write", s.handleUploadMedia))
+	api.HandleFunc("GET /media/{id}", s.auth("posts:read", s.handleGetMedia))
+	api.HandleFunc("DELETE /media/{id}", s.auth("posts:write", s.handleDeleteMedia))
+
+	api.HandleFunc("GET /oauth/providers", s.auth("channels:read", s.handleOAuthProviders))
+	api.HandleFunc("POST /oauth/{platform}/start", s.auth("channels:write", s.handleOAuthStart))
+
 	root := http.NewServeMux()
 	root.HandleFunc("GET /healthz", s.handleHealth)
 	root.HandleFunc("GET /readyz", s.handleReady)
+	root.HandleFunc("GET /media/{workspace}/{id}", s.handlePublicMedia)
+	// Browser OAuth routes are more specific than /api/v1/ and therefore win.
+	root.HandleFunc("GET /api/v1/oauth/{platform}/start", s.handleOAuthStartBrowser)
+	root.HandleFunc("GET /api/v1/oauth/{platform}/callback", s.handleOAuthCallback)
 	root.Handle("GET /api/v1/", http.StripPrefix("/api/v1", s.authenticate(api)))
 	root.Handle("/api/v1/", http.StripPrefix("/api/v1", s.authenticate(api)))
+	if s.web != nil {
+		root.Handle("/", s.web)
+	}
 
 	return s.recover(s.requestLog(root))
 }

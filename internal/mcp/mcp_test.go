@@ -9,6 +9,8 @@ import (
 	"time"
 
 	"github.com/neurorune/trypost-go/internal/domain"
+	"github.com/neurorune/trypost-go/internal/media"
+	"github.com/neurorune/trypost-go/internal/oauth"
 	"github.com/neurorune/trypost-go/internal/service"
 	"github.com/neurorune/trypost-go/internal/store/memory"
 )
@@ -29,7 +31,14 @@ func newServer(t *testing.T) (*Server, string) {
 		t.Fatal(err)
 	}
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
-	srv := New(st, service.NewPosts(st, 3, time.Now), service.NewChannels(st), ws.ID, log, "test")
+	mediaSvc, err := media.New(st, t.TempDir(), "https://example.test", 8<<20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	channels := service.NewChannels(st)
+	oauthManager := oauth.NewManager(nil, "https://example.test", []byte("0123456789abcdef0123456789abcdef"))
+	oauthSvc := service.NewOAuth(oauthManager, channels, st)
+	srv := New(st, service.NewPosts(st, 3, time.Now), channels, ws.ID, log, "test").WithMedia(mediaSvc).WithOAuth(oauthSvc)
 	return srv, ch.ID
 }
 

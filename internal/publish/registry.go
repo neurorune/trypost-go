@@ -24,13 +24,21 @@ type Registry struct {
 // build.
 func NewRegistry(client *Client) *Registry {
 	return &Registry{publishers: map[domain.Platform]Publisher{
-		domain.PlatformMastodon:     NewMastodon(client),
-		domain.PlatformBluesky:      NewBluesky(client),
-		domain.PlatformTelegram:     NewTelegram(client),
-		domain.PlatformDiscord:      NewDiscord(client),
-		domain.PlatformX:            NewX(client),
-		domain.PlatformLinkedIn:     NewLinkedIn(client),
-		domain.PlatformLinkedInPage: NewLinkedIn(client),
+		domain.PlatformMastodon:       NewMastodon(client),
+		domain.PlatformBluesky:        NewBluesky(client),
+		domain.PlatformTelegram:       NewTelegram(client),
+		domain.PlatformDiscord:        NewDiscord(client),
+		domain.PlatformX:              NewX(client),
+		domain.PlatformLinkedIn:       NewLinkedIn(client),
+		domain.PlatformLinkedInPage:   NewLinkedIn(client),
+		domain.PlatformFacebook:       NewFacebook(client),
+		domain.PlatformInstagram:      NewInstagram(client),
+		domain.PlatformInstagramFB:    NewInstagram(client),
+		domain.PlatformThreads:        NewThreads(client),
+		domain.PlatformPinterest:      NewPinterest(client),
+		domain.PlatformYouTube:        NewYouTube(client),
+		domain.PlatformTikTok:         NewTikTok(client),
+		domain.PlatformGoogleBusiness: NewGoogleBusiness(client),
 	}}
 }
 

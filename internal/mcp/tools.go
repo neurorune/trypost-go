@@ -62,7 +62,7 @@ func (s *Server) defineTools() []tool {
 			"alt":       str("Accessibility description"),
 		}, "url"),
 	}
-	return []tool{
+	return s.appendExtraTools([]tool{
 		{
 			name: "get_workspace", description: "Return the current workspace and basic counts.",
 			inputSchema: obj(map[string]any{}),
@@ -281,7 +281,19 @@ func (s *Server) defineTools() []tool {
 				return map[string]any{"deleted": true, "id": args.ID}, nil
 			},
 		},
+	})
+}
+
+// appendExtraTools adds channel management and, when configured, media tools.
+func (s *Server) appendExtraTools(base []tool) []tool {
+	base = append(base, channelTools()...)
+	if s.media != nil {
+		base = append(base, s.mediaTools()...)
 	}
+	if s.oauth != nil {
+		base = append(base, s.oauthTools()...)
+	}
+	return base
 }
 
 type mediaArg struct {

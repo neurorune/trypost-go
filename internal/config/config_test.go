@@ -21,6 +21,7 @@ func clearEnv(t *testing.T) {
 		"TRYPOST_BOOTSTRAP_TOKEN", "TRYPOST_BOOTSTRAP_WORKSPACE", "TRYPOST_WORKERS",
 		"TRYPOST_POLL_INTERVAL", "TRYPOST_HTTP_TIMEOUT", "TRYPOST_MAX_ATTEMPTS",
 		"TRYPOST_LOG_LEVEL", "TRYPOST_AUTO_MIGRATE", "TRYPOST_DB", "TRYPOST_WORKSPACE_ID",
+		"TRYPOST_PUBLIC_URL", "TRYPOST_MEDIA_DIR", "TRYPOST_MAX_UPLOAD_MB",
 	} {
 		t.Setenv(key, "")
 	}
@@ -41,6 +42,12 @@ func TestDefaultsToSQLite(t *testing.T) {
 	}
 	if cfg.Workers != 4 || cfg.MaxAttempts != 5 {
 		t.Fatalf("unexpected defaults: %+v", cfg)
+	}
+	if cfg.PublicURL != "http://localhost:8080" || cfg.MediaDir != "data/media" {
+		t.Fatalf("unexpected media defaults: %+v", cfg)
+	}
+	if cfg.MaxUploadBytes != 64<<20 {
+		t.Fatalf("unexpected upload limit: %d", cfg.MaxUploadBytes)
 	}
 }
 

@@ -28,7 +28,8 @@ WORKDIR /data
 
 ENV TRYPOST_ADDR=:8080 \
     TRYPOST_DB=sqlite \
-    TRYPOST_DATABASE_URL="file:/data/trypost.db?_pragma=busy_timeout(10000)&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)"
+    TRYPOST_DATABASE_URL="file:/data/trypost.db?_pragma=busy_timeout(10000)&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)" \
+    TRYPOST_MEDIA_DIR=/data/media
 
 EXPOSE 8080
 

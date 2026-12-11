@@ -229,14 +229,64 @@ func TestXPublish(t *testing.T) {
 	}
 }
 
-func TestXRejectsMedia(t *testing.T) {
+func TestXRejectsVideoMedia(t *testing.T) {
 	t.Parallel()
 	_, err := NewX(localClient()).Publish(context.Background(),
-		&domain.Post{Platform: domain.PlatformX, Content: "hi", Media: []domain.Media{{URL: "https://example.com/x.png"}}},
+		&domain.Post{Platform: domain.PlatformX, Content: "hi", Media: []domain.Media{{URL: "https://example.com/x.mp4", Type: "video", MIME: "video/mp4"}}},
 		&domain.Channel{ID: "c1"})
 	var pubErr *domain.PublishError
 	if err == nil || !asPublishError(err, &pubErr) || pubErr.Category != domain.CategoryUnsupported {
 		t.Fatalf("want an unsupported error, got %v", err)
+	}
+}
+
+func TestXPublishesImage(t *testing.T) {
+	t.Parallel()
+	var uploaded []byte
+	var mediaIDs []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/2/media/upload":
+			if err := r.ParseMultipartForm(1 << 20); err != nil {
+				t.Errorf("parse media: %v", err)
+			}
+			file, _, err := r.FormFile("media")
+			if err != nil {
+				t.Errorf("media field: %v", err)
+			} else {
+				uploaded, _ = io.ReadAll(file)
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"id": "media-9"}})
+		case "/2/tweets":
+			var body struct {
+				Media struct {
+					IDs []string `json:"media_ids"`
+				} `json:"media"`
+			}
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			mediaIDs = body.Media.IDs
+			_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{"id": "tweet-9"}})
+		case "/media.png":
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write([]byte("png-bytes"))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	result, err := NewX(redirectClient(t, srv)).Publish(context.Background(),
+		&domain.Post{Platform: domain.PlatformX, Content: "with a picture",
+			Media: []domain.Media{{URL: "https://api.x.com/media.png", Type: "image", MIME: "image/png", OriginalFilename: "a.png"}}},
+		&domain.Channel{ID: "c1", AccessToken: "tok"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(uploaded) != "png-bytes" || len(mediaIDs) != 1 || mediaIDs[0] != "media-9" {
+		t.Fatalf("media was not attached: bytes=%q ids=%+v", uploaded, mediaIDs)
+	}
+	if result.PlatformPostID != "tweet-9" {
+		t.Fatalf("unexpected result: %+v", result)
 	}
 }
 
@@ -270,6 +320,58 @@ func TestLinkedInPublish(t *testing.T) {
 		t.Fatalf("commentary was not escaped for little text: %q", gotCommentary)
 	}
 	if result.PlatformPostID != "urn:li:share:1" {
+		t.Fatalf("unexpected result: %+v", result)
+	}
+}
+
+func TestLinkedInPublishesImage(t *testing.T) {
+	t.Parallel()
+	var uploaded []byte
+	var content map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.URL.Path == "/rest/images" && r.URL.Query().Get("action") == "initializeUpload":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"value": map[string]any{
+					"uploadUrl": "https://api.linkedin.com/upload/1",
+					"image":     "urn:li:image:1",
+				},
+			})
+		case r.URL.Path == "/upload/1":
+			uploaded, _ = io.ReadAll(r.Body)
+			w.WriteHeader(http.StatusCreated)
+		case r.URL.Path == "/media.jpg":
+			w.Header().Set("Content-Type", "image/jpeg")
+			_, _ = w.Write([]byte("jpg-bytes"))
+		case r.URL.Path == "/rest/posts":
+			var body struct {
+				Content map[string]any `json:"content"`
+			}
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			content = body.Content
+			w.Header().Set("x-restli-id", "urn:li:share:2")
+			w.WriteHeader(http.StatusCreated)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	result, err := NewLinkedIn(redirectClient(t, srv)).Publish(context.Background(),
+		&domain.Post{Platform: domain.PlatformLinkedIn, Content: "with a picture",
+			Media: []domain.Media{{URL: "https://api.linkedin.com/media.jpg", Type: "image", MIME: "image/jpeg", Alt: "a picture"}}},
+		&domain.Channel{ID: "c1", PlatformUserID: "person-1", AccessToken: "li-token"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(uploaded) != "jpg-bytes" {
+		t.Fatalf("wrong upload bytes: %q", uploaded)
+	}
+	media, _ := content["media"].(map[string]any)
+	if media["id"] != "urn:li:image:1" || media["altText"] != "a picture" {
+		t.Fatalf("image was not attached: %+v", content)
+	}
+	if result.PlatformPostID != "urn:li:share:2" {
 		t.Fatalf("unexpected result: %+v", result)
 	}
 }

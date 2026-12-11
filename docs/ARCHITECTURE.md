@@ -1,13 +1,13 @@
 # Architecture
 
-The server is one binary with four jobs: HTTP API, MCP endpoint, publishing
-worker, and migrations. They share a process, a `database/sql` pool, and one
-service layer, so the rules cannot drift between clients.
+The server is one binary with five jobs: HTTP API, web client, MCP endpoint,
+publishing worker, and migrations. They share a process, a `database/sql`
+pool, and one service layer, so the rules cannot drift between clients.
 
 ```
-              ┌──────────────────────────────┐
-  REST  ─────▶│ internal/api                 │
-  MCP   ─────▶│ internal/mcp                 │
+ Browser ─────▶ internal/web (embedded HTML/CSS/JS)
+  REST  ─────▶ internal/api ──▶ internal/media (local disk)
+  MCP   ─────▶ internal/mcp
               └──────────────┬───────────────┘
                              │
                     internal/service
@@ -22,6 +22,8 @@ service layer, so the rules cannot drift between clients.
                           PostgreSQL / MariaDB / SQLite
 
   internal/scheduler ──claim──▶ sqlstore ──▶ internal/publish ──▶ providers
+             │                    ▲
+             └── internal/oauth ──┘  (connect flows and token refresh)
 ```
 
 ## Package boundaries
@@ -34,9 +36,12 @@ service layer, so the rules cannot drift between clients.
 | `internal/store/sqlstore` | One implementation, three SQL dialects, embedded migrations. | store, secret |
 | `internal/service` | Application rules used by both HTTP and MCP. | domain, store |
 | `internal/publish` | Provider adapters plus the SSRF-safe HTTP client. | domain |
-| `internal/scheduler` | Claim, publish, record, retry. | store, publish |
-| `internal/api` | `net/http` router, auth, JSON shapes. | service, store |
-| `internal/mcp` | JSON-RPC 2.0 server and tool schemas. | service, store |
+| `internal/scheduler` | Claim, publish, refresh, record, retry. | store, publish |
+| `internal/oauth` | Provider table, signed state, PKCE, exchange, refresh. No storage. | domain |
+| `internal/media` | Local upload storage, MIME sniffing, dimensions. | store, domain |
+| `internal/api` | `net/http` router, auth, JSON shapes, media serving. | service, store, media |
+| `internal/web` | Embedded browser client served from the binary. | nothing |
+| `internal/mcp` | JSON-RPC 2.0 server and tool schemas. | service, store, media |
 | `internal/secret` | AES-256-GCM envelope for social credentials. | nothing |
 | `cmd/trypost` | Wiring and CLI. | all of the above |
 
@@ -137,7 +142,42 @@ Publishers and media downloads use one shared client with:
 providers (for example a Mastodon instance on a LAN). It is off by default and
 is the main SSRF boundary.
 
-## MCP
+## Web client
+
+`internal/web` embeds plain HTML, CSS and JavaScript with `go:embed`. There is
+no Node toolchain, bundler or CDN at runtime. The client calls the same-origin
+`/api/v1` API with the user's bearer token, stored in `localStorage` after a
+first-login screen. A CSP restricts scripts to the embedded bundle and permits
+remote images for channel avatars.
+
+Unknown extensionless paths fall back to `index.html` so client-side routes
+survive a reload. Missing asset files return 404 instead of HTML.
+
+## Media
+
+Uploads are validated by MIME sniffing (not just the filename), measured for
+image dimensions, and written to a temporary file before an atomic rename into
+`TRYPOST_MEDIA_DIR`. Files are stored under `{workspace}/{id}`; metadata lives
+in the `media` table. Public URLs are unguessable and served with immutable
+caching, because social networks fetch them without credentials.
+
+Deletion removes the database row and the file. Files are never written to a
+path derived from the user-supplied filename, which rules out traversal.
+
+## OAuth
+
+`internal/oauth` is stateless. A connect flow signs a compact payload
+containing the workspace, platform, return path, PKCE verifier and issue time
+with HMAC-SHA256, and sends it as `state`. The callback verifies the signature
+and age before exchanging the code, so no server-side session table is needed
+and replicas can share callbacks.
+
+The service layer (`internal/service/oauth.go`) turns the exchanged identity
+into a channel: it updates the existing row for that platform/account or
+creates one. Tokens are encrypted by the store like manually entered ones. The
+scheduler calls `EnsureFresh` before publishing and refreshes tokens that
+expire within five minutes, persisting rotated refresh tokens.
+
 
 `internal/mcp` implements JSON-RPC 2.0 directly: `initialize`, `ping`,
 `tools/list`, and `tools/call`. Notifications get no response. Tool handlers

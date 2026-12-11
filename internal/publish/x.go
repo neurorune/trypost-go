@@ -8,9 +8,8 @@ import (
 	"github.com/neurorune/trypost-go/internal/domain"
 )
 
-// X publishes text through the v2 API with the OAuth2 user token stored on
-// the channel. Media needs the v1.1 upload flow and is intentionally a clear
-// error for now rather than a silently text-only post.
+// X publishes text and images through the v2 API with the OAuth2 user token
+// stored on the channel.
 type X struct {
 	client *Client
 }
@@ -19,12 +18,25 @@ type X struct {
 func NewX(c *Client) *X { return &X{client: c} }
 
 func (x *X) Publish(ctx context.Context, post *domain.Post, account *domain.Channel) (domain.PublishResult, error) {
+	payload := map[string]any{"text": post.Content}
 	if len(post.Media) > 0 {
-		return domain.PublishResult{}, Fail(domain.CategoryUnsupported, false,
-			"x: media publishing is not implemented in this build yet")
+		if len(post.Media) > 4 {
+			return domain.PublishResult{}, Fail(domain.CategoryContent, false,
+				"x: a post can attach at most 4 images")
+		}
+		for _, item := range post.Media {
+			if !item.IsImage() {
+				return domain.PublishResult{}, Fail(domain.CategoryUnsupported, false,
+					"x: only images are supported; video needs the chunked upload flow")
+			}
+		}
+		ids, err := UploadXMedia(ctx, x.client, account.AccessToken, post.Media)
+		if err != nil {
+			return domain.PublishResult{}, err
+		}
+		payload["media"] = map[string]any{"media_ids": ids}
 	}
 	headers := map[string]string{"Authorization": "Bearer " + account.AccessToken}
-	payload := map[string]any{"text": post.Content}
 	var out struct {
 		Data struct {
 			ID string `json:"id"`

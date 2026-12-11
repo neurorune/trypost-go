@@ -26,6 +26,7 @@ type Store struct {
 	workspaces map[string]domain.Workspace
 	channels   map[string]domain.Channel
 	posts      map[string]domain.Post
+	media      map[string]domain.MediaAsset
 	tokens     map[string]tokenRecord // keyed by hex SHA-256
 	byTokenID  map[string]string
 	now        func() time.Time
@@ -42,6 +43,7 @@ func New() *Store {
 		workspaces: make(map[string]domain.Workspace),
 		channels:   make(map[string]domain.Channel),
 		posts:      make(map[string]domain.Post),
+		media:      make(map[string]domain.MediaAsset),
 		tokens:     make(map[string]tokenRecord),
 		byTokenID:  make(map[string]string),
 		now:        time.Now,
