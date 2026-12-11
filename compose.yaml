@@ -1,0 +1,21 @@
+name: trypost
+
+services:
+  api:
+    build:
+      context: .
+      args:
+        VERSION: ${TRYPOST_VERSION:-dev}
+    image: trypost-go:${TRYPOST_VERSION:-dev}
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${TRYPOST_PORT:-8080}:8080"
+    volumes:
+      - trypost-data:/data
+    # The container runs as an unprivileged user and only needs its data dir.
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  trypost-data:

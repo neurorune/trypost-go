@@ -1,0 +1,52 @@
+# Optional database services for compose.
+#
+#   docker compose -f compose.yaml -f compose.db.yaml --profile postgres up -d
+#
+# Then set in .env:
+#   TRYPOST_DB=postgres
+#   TRYPOST_DATABASE_URL=postgres://trypost:trypost@postgres:5432/trypost?sslmode=disable
+#
+# or, for MariaDB:
+#   TRYPOST_DB=mariadb
+#   TRYPOST_DATABASE_URL=trypost:trypost@tcp(mariadb:3306)/trypost?parseTime=true&charset=utf8mb4
+#
+# The API container reaches these by service name on the compose network.
+# They are not exposed to the host. Change the passwords before real use.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trypost
+      POSTGRES_USER: trypost
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trypost}
+    volumes:
+      - trypost-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trypost -d trypost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mariadb:
+    image: mariadb:11
+    profiles: ["mariadb"]
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: trypost
+      MARIADB_USER: trypost
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-trypost}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-root}
+    volumes:
+      - trypost-mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  trypost-pg:
+  trypost-mariadb:

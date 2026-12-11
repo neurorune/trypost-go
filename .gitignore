@@ -1,0 +1,25 @@
+# Build output
+/bin/
+/dist/
+
+# Local database and WAL files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Test and coverage output
+coverage.out
+coverage.html
+*.test
+
+# Editor and OS noise
+.idea/
+.vscode/
+.DS_Store
