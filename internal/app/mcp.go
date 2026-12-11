@@ -198,6 +198,12 @@ func (s *Server) mcpHandle(r *http.Request, req *mcpRequest) *mcpResponse {
 const mcpInstructions = "TryPost is a social media scheduling platform. Use these tools to read and manage posts, ideas, channels, labels, signatures, webhooks and analytics in the current workspace. Times are UTC. Call list-content-types before choosing a content_type. Tools that write need an API key created under Settings / Workspace / API keys, sent as `Authorization: Bearer tp_...`."
 
 func schema(props map[string]any, required ...string) map[string]any {
+	if props == nil {
+		// JSON Schema requires properties to be an object. A nil map marshals
+		// as null, and clients such as Claude's connector drop the whole tool
+		// when the schema is invalid.
+		props = map[string]any{}
+	}
 	out := map[string]any{"type": "object", "properties": props}
 	if len(required) > 0 {
 		out["required"] = required
