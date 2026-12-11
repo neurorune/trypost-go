@@ -457,7 +457,7 @@ func mastodonVerifyCredentials(ctx context.Context, instance, accessToken string
 
 func (s *Server) connectRedirect(w http.ResponseWriter, r *http.Request) {
 	platform := r.PathValue("platform")
-	reason := fmt.Sprintf("%s sign-in needs an OAuth app that this self-hosted instance does not have. This build can connect Bluesky (with an app password) and Mastodon (any instance). Use one of those, or self-host the upstream TryPost image with %s OAuth credentials configured.", platformLabel(platform), platformLabel(platform))
+	reason := connectUnavailableReason(platform)
 
 	if r.Method == http.MethodPost && jsonWrite(r) {
 		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{
@@ -493,6 +493,19 @@ func (s *Server) connectFailure(w http.ResponseWriter, r *http.Request, platform
 	q := url.Values{}
 	q.Set("reason", reason)
 	http.Redirect(w, r, "/connect/"+platform+"/finish?"+q.Encode(), http.StatusSeeOther)
+}
+
+func connectUnavailableReason(platform string) string {
+	switch platform {
+	case "telegram":
+		return "Telegram is not available on this instance yet because no bot token is configured. Connect Bluesky or Mastodon to publish now."
+	case "discord":
+		return "Discord needs a developer OAuth app that this instance does not have. Connect Bluesky or Mastodon to publish now."
+	case "bluesky", "mastodon", "instagram", "instagram-facebook":
+		return fmt.Sprintf("%s is not available on this instance yet. Connect Bluesky or Mastodon to publish now.", platformLabel(platform))
+	default:
+		return fmt.Sprintf("%s needs a developer OAuth app that this instance does not have. Connect Bluesky or Mastodon to publish now.", platformLabel(platform))
+	}
 }
 
 // connectFormError answers an Inertia form post with field errors. A plain
