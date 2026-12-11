@@ -289,12 +289,17 @@ func (s *Server) labelsPage(w http.ResponseWriter, r *http.Request) {
 		where += " AND name LIKE ?"
 		args = append(args, "%"+search+"%")
 	}
+	page := queryInt(r, "page", 1)
+	if page < 1 {
+		page = 1
+	}
 	var total int
 	_ = s.db.QueryRow(r.Context(), `SELECT COUNT(*) FROM workspace_labels WHERE `+where, args...).Scan(&total)
+	rowArgs := append(append([]any{}, args...), (page-1)*25)
 	rows, err := s.db.Query(r.Context(),
 		`SELECT id, workspace_id, name, color, COALESCE(created_at,''), COALESCE(updated_at,''),
 		        (SELECT COUNT(*) FROM post_workspace_label pl WHERE pl.workspace_label_id = workspace_labels.id)
-		 FROM workspace_labels WHERE `+where+` ORDER BY name LIMIT 25`, args...)
+		 FROM workspace_labels WHERE `+where+` ORDER BY name LIMIT 25 OFFSET ?`, rowArgs...)
 	if err != nil {
 		s.serverError(w, r, err)
 		return
@@ -317,11 +322,14 @@ func (s *Server) labelsPage(w http.ResponseWriter, r *http.Request) {
 	_ = s.db.QueryRow(r.Context(), `SELECT COUNT(*) FROM workspace_labels WHERE workspace_id = ?`, ws.ID).Scan(&hasData)
 	props := map[string]any{
 		"workspace": s.workspaceDetail(r.Context(), ws),
-		"labels":    paginate(s.baseURL(r), 1, 25, total, data, "page"),
+		"labels":    scrollPage(s.baseURL(r), page, 25, total, data, "page"),
 		"hasData":   hasData > 0,
 		"filters":   map[string]any{"search": search},
 	}
-	s.render(w, r, sessionFrom(r.Context()), u, "labels/Index", props)
+	s.renderWith(w, r, sessionFrom(r.Context()), u, "labels/Index", props, renderOptions{
+		Merge:  []string{"labels.data"},
+		Scroll: map[string]any{"labels": scrollPagination("page", page, lastPage(total, 25))},
+	})
 }
 
 func (s *Server) labelCreate(w http.ResponseWriter, r *http.Request) {
@@ -394,11 +402,16 @@ func (s *Server) signaturesPage(w http.ResponseWriter, r *http.Request) {
 		where += " AND name LIKE ?"
 		args = append(args, "%"+search+"%")
 	}
+	page := queryInt(r, "page", 1)
+	if page < 1 {
+		page = 1
+	}
 	var total int
 	_ = s.db.QueryRow(r.Context(), `SELECT COUNT(*) FROM workspace_signatures WHERE `+where, args...).Scan(&total)
+	rowArgs := append(append([]any{}, args...), (page-1)*25)
 	rows, err := s.db.Query(r.Context(),
 		`SELECT id, workspace_id, name, content, COALESCE(created_at,''), COALESCE(updated_at,'')
-		 FROM workspace_signatures WHERE `+where+` ORDER BY created_at LIMIT 25`, args...)
+		 FROM workspace_signatures WHERE `+where+` ORDER BY created_at LIMIT 25 OFFSET ?`, rowArgs...)
 	if err != nil {
 		s.serverError(w, r, err)
 		return
@@ -419,11 +432,14 @@ func (s *Server) signaturesPage(w http.ResponseWriter, r *http.Request) {
 	_ = s.db.QueryRow(r.Context(), `SELECT COUNT(*) FROM workspace_signatures WHERE workspace_id = ?`, ws.ID).Scan(&hasData)
 	props := map[string]any{
 		"workspace":  s.workspaceDetail(r.Context(), ws),
-		"signatures": paginate(s.baseURL(r), 1, 25, total, data, "page"),
+		"signatures": scrollPage(s.baseURL(r), page, 25, total, data, "page"),
 		"hasData":    hasData > 0,
 		"filters":    map[string]any{"search": search},
 	}
-	s.render(w, r, sessionFrom(r.Context()), u, "signatures/Index", props)
+	s.renderWith(w, r, sessionFrom(r.Context()), u, "signatures/Index", props, renderOptions{
+		Merge:  []string{"signatures.data"},
+		Scroll: map[string]any{"signatures": scrollPagination("page", page, lastPage(total, 25))},
+	})
 }
 
 func (s *Server) signatureCreate(w http.ResponseWriter, r *http.Request) {
@@ -437,7 +453,7 @@ func (s *Server) signatureCreate(w http.ResponseWriter, r *http.Request) {
 	_, _ = s.db.Exec(r.Context(),
 		`INSERT INTO workspace_signatures (id, workspace_id, name, content, created_at, updated_at) VALUES (?,?,?,?,?,?)`,
 		id, ws.ID, name, content, now, now)
-	if wantsJSON(r) {
+	if wantsJSON(r) && !isInertia(r) {
 		writeJSONStatus(w, http.StatusCreated, map[string]any{"id": id, "name": name, "content": content})
 		return
 	}
@@ -466,7 +482,7 @@ func (s *Server) signatureUpdate(w http.ResponseWriter, r *http.Request) {
 		args = append(args, nowISO(), id, ws.ID)
 		_, _ = s.db.Exec(r.Context(), `UPDATE workspace_signatures SET `+strings.Join(sets, ", ")+` WHERE id = ? AND workspace_id = ?`, args...)
 	}
-	if wantsJSON(r) {
+	if wantsJSON(r) && !isInertia(r) {
 		writeJSON(w, map[string]any{"id": id, "name": name, "content": content})
 		return
 	}
@@ -592,7 +608,7 @@ func (s *Server) webhooksPage(w http.ResponseWriter, r *http.Request) {
 
 func webhookJSON(id, wid, endpoint, events, status string, failures int, paused, lastSent, created, updated, secret string) map[string]any {
 	out := map[string]any{
-		"id": id, "workspace_id": wid, "endpoint": endpoint, "events": jsonText(events),
+		"id": id, "workspace_id": wid, "endpoint": endpoint, "events": jsonStringArray(events),
 		"status": status, "consecutive_failures": failures,
 		"paused_at": isoOrNil(paused), "last_sent_at": isoOrNil(lastSent),
 		"created_at": isoOrNil(created), "updated_at": isoOrNil(updated),
@@ -621,9 +637,15 @@ func (s *Server) webhookShow(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	page := queryInt(r, "page", 1)
+	if page < 1 {
+		page = 1
+	}
+	var total int
+	_ = s.db.QueryRow(r.Context(), `SELECT COUNT(*) FROM webhook_logs WHERE webhook_id = ?`, id).Scan(&total)
 	rows, _ := s.db.Query(r.Context(),
 		`SELECT id, webhook_id, event, status, status_code, COALESCE(error,''), COALESCE(created_at,'')
-		 FROM webhook_logs WHERE webhook_id = ? ORDER BY created_at DESC`, id)
+		 FROM webhook_logs WHERE webhook_id = ? ORDER BY created_at DESC LIMIT 25 OFFSET ?`, id, (page-1)*25)
 	logs := []any{}
 	if rows != nil {
 		defer rows.Close()
@@ -633,18 +655,38 @@ func (s *Server) webhookShow(w http.ResponseWriter, r *http.Request) {
 			if rows.Scan(&lid, &wid2, &event, &lstatus, &code, &lerr, &lcreated) != nil {
 				continue
 			}
+			var responseStatus any
+			if code > 0 {
+				responseStatus = code
+			}
+			var deliveredAt, failedAt any
+			switch {
+			case lstatus == "delivered" || lstatus == "success" || (code >= 200 && code < 300):
+				deliveredAt = isoOrNil(lcreated)
+			case lerr != "" || code >= 400:
+				failedAt = isoOrNil(lcreated)
+			}
+			attempts := 0
+			if responseStatus != nil || lerr != "" {
+				attempts = 1
+			}
 			logs = append(logs, map[string]any{
-				"id": lid, "webhook_id": wid2, "event": event, "status": lstatus,
-				"status_code": code, "error": nullableString(lerr),
+				"id": lid, "webhook_id": wid2, "event_type": event,
+				"payload": nil, "response_status": responseStatus,
+				"response_body": nullableString(lerr), "delivered_at": deliveredAt,
+				"failed_at": failedAt, "attempts": attempts,
 				"created_at": isoOrNil(lcreated),
 			})
 		}
 	}
 	props := map[string]any{
 		"webhook": webhookJSON(id, wid, endpoint, events, status, failures, paused, lastSent, created, updated, secret),
-		"logs":    paginate(s.baseURL(r), 1, 25, 0, logs, "page"),
+		"logs":    scrollPage(s.baseURL(r), page, 25, total, logs, "page"),
 	}
-	s.render(w, r, sessionFrom(r.Context()), u, "webhooks/Show", props)
+	s.renderWith(w, r, sessionFrom(r.Context()), u, "webhooks/Show", props, renderOptions{
+		Merge:  []string{"logs.data"},
+		Scroll: map[string]any{"logs": scrollPagination("page", page, lastPage(total, 25))},
+	})
 }
 
 func (s *Server) webhookCreate(w http.ResponseWriter, r *http.Request) {
@@ -653,15 +695,16 @@ func (s *Server) webhookCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	endpoint := formValue(r, "endpoint")
-	events := formValue(r, "events")
+	eventList := webhookEvents(r)
 	if endpoint == "" {
 		flash(sessionFrom(r.Context()), "The endpoint field is required.", "danger")
 		redirectBack(w, r, "/settings/workspace/webhooks")
 		return
 	}
-	if events == "" {
-		events = `["post.published","post.failed"]`
+	if len(eventList) == 0 {
+		eventList = []string{"post.published", "post.failed"}
 	}
+	events := jsonString(eventList)
 	id := newID()
 	now := nowISO()
 	secret := "whsec_" + newToken()
@@ -682,7 +725,9 @@ func (s *Server) webhookDelete(w http.ResponseWriter, r *http.Request) {
 	_, _ = s.db.Exec(r.Context(), `DELETE FROM webhook_logs WHERE webhook_id = ?`, id)
 	_, _ = s.db.Exec(r.Context(), `DELETE FROM webhooks WHERE id = ? AND workspace_id = ?`, id, ws.ID)
 	flash(sessionFrom(r.Context()), "Webhook deleted.", "success")
-	redirectBack(w, r, "/settings/workspace/webhooks")
+	// Deleting from the show page would otherwise redirect back to a page that
+	// no longer exists; upstream always returns to the index.
+	http.Redirect(w, r, "/settings/workspace/webhooks", http.StatusSeeOther)
 }
 
 func (s *Server) apiKeysPage(w http.ResponseWriter, r *http.Request) {

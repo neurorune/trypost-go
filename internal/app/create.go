@@ -481,18 +481,19 @@ func (s *Server) feedsPage(w http.ResponseWriter, r *http.Request) {
 			})
 		}
 	}
+	page := queryInt(r, "page", 1)
 	props := map[string]any{
 		"scope":             scope,
 		"feeds":             feeds,
 		"collections":       collections,
-		"items":             scrollPage(s.baseURL(r), 1, 25, total, items, "page"),
+		"items":             scrollPage(s.baseURL(r), page, 25, total, pageSlice(items, page, 25), "page"),
 		"last_refreshed_at": nil,
 		"refreshing":        false,
 		"limits":            map[string]any{"max_feeds": 50, "feeds_count": len(feeds)},
 	}
 	s.renderWith(w, r, sessionFrom(r.Context()), u, "create/Feeds", props, renderOptions{
 		Merge:  []string{"items.data"},
-		Scroll: map[string]any{"items": scrollPagination("page", 1, lastPage(total, 25))},
+		Scroll: map[string]any{"items": scrollPagination("page", page, lastPage(total, 25))},
 		Match:  []string{"data.id"},
 	})
 }

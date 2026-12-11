@@ -49,12 +49,15 @@ func (s *Server) channelsPage(w http.ResponseWriter, r *http.Request) {
 	sort.Strings(netList)
 	page := queryInt(r, "page", 1)
 	props := map[string]any{
-		"connectedChannels": connectedChannelsPaginator(s.baseURL(r), page, total, rows),
+		"connectedChannels": connectedChannelsPaginator(s.baseURL(r), page, total, pageSlice(rows, page, 25)),
 		"total":             total,
 		"networks":          netList,
 		"filters":           map[string]any{"search": search, "networks": networkFilter},
 	}
-	s.render(w, r, sessionFrom(r.Context()), u, "settings/workspace/Channels", props)
+	s.renderWith(w, r, sessionFrom(r.Context()), u, "settings/workspace/Channels", props, renderOptions{
+		Merge:  []string{"connectedChannels.data"},
+		Scroll: map[string]any{"connectedChannels": scrollPagination("page", page, lastPage(total, 25))},
+	})
 }
 
 // connectedChannelsPaginator emits the minimal paginator shape the channels

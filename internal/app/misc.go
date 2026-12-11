@@ -99,14 +99,15 @@ func (s *Server) repurposesPage(w http.ResponseWriter, r *http.Request) {
 			data = append(data, repurposeJSON(id, sourceID, sourceFormat, mode, destinations, status, paused, activated, polled, nextPoll, lastErr, created, updated))
 		}
 	}
+	page := queryInt(r, "page", 1)
 	props := map[string]any{
-		"repurposes":          scrollPage(s.baseURL(r), 1, 25, len(data), data, "page"),
+		"repurposes":          scrollPage(s.baseURL(r), page, 25, len(data), pageSlice(data, page, 25), "page"),
 		"sourceAccounts":      source,
 		"destinationAccounts": destination,
 	}
 	s.renderWith(w, r, sessionFrom(r.Context()), u, "repurposes/Index", props, renderOptions{
 		Merge:  []string{"repurposes.data"},
-		Scroll: map[string]any{"repurposes": scrollPagination("page", 1, 1)},
+		Scroll: map[string]any{"repurposes": scrollPagination("page", page, lastPage(len(data), 25))},
 	})
 }
 
@@ -170,18 +171,19 @@ func (s *Server) repurposeShow(w http.ResponseWriter, r *http.Request) {
 	for i := range accounts {
 		accountList = append(accountList, s.socialAccountResource(r.Context(), &accounts[i]))
 	}
+	page := queryInt(r, "page", 1)
 	props := map[string]any{
 		"repurpose":           rep,
 		"sourceAccounts":      accountList,
 		"destinationAccounts": accountList,
-		"items":               scrollPage(s.baseURL(r), 1, 25, len(items), items, "page"),
+		"items":               scrollPage(s.baseURL(r), page, 25, len(items), pageSlice(items, page, 25), "page"),
 		"sourceFormats":       []any{},
 		"publishModes":        []any{},
 		"recommendedFormats":  []any{},
 	}
 	s.renderWith(w, r, sessionFrom(r.Context()), u, "repurposes/Show", props, renderOptions{
 		Merge:  []string{"items.data"},
-		Scroll: map[string]any{"items": scrollPagination("page", 1, lastPage(len(items), 25))},
+		Scroll: map[string]any{"items": scrollPagination("page", page, lastPage(len(items), 25))},
 	})
 }
 

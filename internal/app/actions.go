@@ -506,6 +506,7 @@ func (s *Server) templatePage(w http.ResponseWriter, r *http.Request) {
 		"filters": filters,
 		"facets":  facets,
 	}
+	opts := renderOptions{Match: []string{"data.id"}}
 	search := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("search")))
 	types := queryIDs(r, "types")
 	audiences := queryIDs(r, "audiences")
@@ -542,13 +543,13 @@ func (s *Server) templatePage(w http.ResponseWriter, r *http.Request) {
 				data = append(data, s.templateResource(id, emoji, title, description, body, visibility, userID, u.ID, created))
 			}
 		}
-		props["templates"] = scrollPage(s.baseURL(r), 1, 25, len(data), data, "page")
-	}
-	opts := renderOptions{Match: []string{"data.id"}}
-	if paginator, ok := props["templates"].(map[string]any); ok {
-		data, _ := paginator["data"].([]any)
-		opts.Merge = []string{"templates.data"}
-		opts.Scroll = map[string]any{"templates": scrollPagination("page", 1, lastPage(len(data), 25))}
+		page := queryInt(r, "page", 1)
+		props["templates"] = scrollPage(s.baseURL(r), page, 25, len(data), pageSlice(data, page, 25), "page")
+		opts = renderOptions{
+			Merge:  []string{"templates.data"},
+			Scroll: map[string]any{"templates": scrollPagination("page", page, lastPage(len(data), 25))},
+			Match:  []string{"data.id"},
+		}
 	}
 	s.renderWith(w, r, sessionFrom(r.Context()), u, "create/Templates", props, opts)
 }

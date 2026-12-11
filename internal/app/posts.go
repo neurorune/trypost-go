@@ -513,7 +513,23 @@ func (s *Server) calendarPage(w http.ResponseWriter, r *http.Request, channel *S
 		"filterAccounts":   s.filterAccounts(r.Context(), ws.ID, channel),
 		"slots":            s.calendarSlots(r.Context(), ws, channel, f, rangeStart, rangeEnd),
 	}
-	s.render(w, r, sessionFrom(r.Context()), u, "posts/Calendar", props)
+	opts := renderOptions{}
+	// Upstream only sends the undated drafts when the panel is open; the page
+	// uses the prop's presence to decide whether to show the panel.
+	if queryBool(r, "undated") {
+		undated, _, _ := s.scopedPosts(r.Context(), postScope{
+			WorkspaceID: ws.ID, ChannelIDs: f.ChannelIDs, LabelIDs: f.LabelIDs, Untagged: f.Untagged,
+		}, "(p.status = 'draft' AND (p.scheduled_at IS NULL OR p.scheduled_at = ''))", nil, "p.updated_at DESC", 0, 0)
+		undatedCards := []any{}
+		for _, p := range undated {
+			undatedCards = append(undatedCards, s.postCard(r.Context(), p, accounts))
+		}
+		undatedPage := queryInt(r, "page", 1)
+		props["undatedDrafts"] = scrollPage(s.baseURL(r), undatedPage, 25, len(undatedCards), pageSlice(undatedCards, undatedPage, 25), "page")
+		opts.Merge = []string{"undatedDrafts.data"}
+		opts.Scroll = map[string]any{"undatedDrafts": scrollPagination("page", undatedPage, lastPage(len(undatedCards), 25))}
+	}
+	s.renderWith(w, r, sessionFrom(r.Context()), u, "posts/Calendar", props, opts)
 }
 
 func (s *Server) calendarSlots(ctx context.Context, ws *Workspace, channel *SocialAccount, f publishFilters, from, to time.Time) map[string]any {

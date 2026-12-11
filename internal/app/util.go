@@ -157,6 +157,24 @@ func jsonText(raw string) any {
 	return out
 }
 
+// jsonStringArray decodes a JSON string column that holds a list of strings.
+// Webhook events are stored this way and the UI calls .length on them, so a
+// missing or invalid column must serialise as [] instead of null.
+func jsonStringArray(raw string) []string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" || raw == "null" {
+		return []string{}
+	}
+	var out []string
+	if err := json.Unmarshal([]byte(raw), &out); err != nil {
+		return []string{}
+	}
+	if out == nil {
+		return []string{}
+	}
+	return out
+}
+
 func jsonString(v any) string {
 	if v == nil {
 		return ""
@@ -341,6 +359,26 @@ func scrollPagination(pageName string, page, lastPage int) map[string]any {
 		"currentPage":  page,
 		"reset":        false,
 	}
+}
+
+// pageSlice returns the rows for one page of an in-memory list, so handlers
+// that build their list from a query can still paginate it for InfiniteScroll.
+func pageSlice(data []any, page, perPage int) []any {
+	if perPage < 1 {
+		perPage = 25
+	}
+	if page < 1 {
+		page = 1
+	}
+	start := (page - 1) * perPage
+	if start >= len(data) {
+		return []any{}
+	}
+	end := start + perPage
+	if end > len(data) {
+		end = len(data)
+	}
+	return data[start:end]
 }
 
 // scrollPage builds the paginator shape produced by Inertia::scroll(). It is

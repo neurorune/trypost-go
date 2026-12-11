@@ -104,6 +104,16 @@ func (s *Server) renderWith(w http.ResponseWriter, r *http.Request, sess *Sessio
 			props[k] = v
 		}
 	}
+	// The What's New dialog is a global infinite list: its empty paginator is
+	// shared so opening it never leaves the skeleton spinning.
+	if opts.Scroll == nil {
+		opts.Scroll = map[string]any{}
+	}
+	if _, ok := opts.Scroll["changelogEntries"]; !ok {
+		opts.Scroll["changelogEntries"] = scrollPagination("page", 1, 1)
+	}
+	props = partialProps(r, component, props)
+	opts = applyReset(r, opts)
 
 	p := page{
 		Component:    component,
@@ -112,7 +122,7 @@ func (s *Server) renderWith(w http.ResponseWriter, r *http.Request, sess *Sessio
 		Version:      s.version,
 		SharedProps:  sharedKeys,
 		MergeProps:   opts.Merge,
-		MatchPropsOn: opts.Match,
+		MatchPropsOn: expandMatch(opts.Merge, opts.Match),
 		ScrollProps:  opts.Scroll,
 	}
 
@@ -159,6 +169,142 @@ func (s *Server) renderWith(w http.ResponseWriter, r *http.Request, sess *Sessio
 	if err := shellTemplate.Execute(w, data); err != nil {
 		s.log.Error("render shell", "err", err)
 	}
+}
+
+// partialProps implements the Inertia partial-reload protocol. A partial visit
+// only returns the props the client asked for; without this the server sends
+// whole lists (posts.data, ideas, ...) on every reload, and the Vue client
+// merges them into the existing list, duplicating cards. Shared props are
+// already on the client and are not re-sent.
+//
+// Like Laravel's PropsResolver, matching is done on dot paths and works in both
+// directions: asking for "columns.unassigned" keeps its parent "columns", and
+// asking for "columns" keeps every child.
+func partialProps(r *http.Request, component string, props map[string]any) map[string]any {
+	if !isInertia(r) {
+		return props
+	}
+	if r.Header.Get("X-Inertia-Partial-Component") != component {
+		return props
+	}
+	only := headerList(r, "X-Inertia-Partial-Data")
+	except := headerList(r, "X-Inertia-Partial-Except")
+	if len(only) == 0 && len(except) == 0 {
+		return props
+	}
+
+	out := make(map[string]any, len(props))
+	for key, value := range props {
+		if len(only) > 0 && !onSameBranch(key, only) {
+			continue
+		}
+		if len(except) > 0 && onSameBranch(key, except) {
+			continue
+		}
+		out[key] = value
+	}
+	// Laravel always includes validation errors, even when they were not
+	// explicitly requested, so <Form> partial reloads keep them.
+	if errors, ok := props["errors"]; ok {
+		out["errors"] = errors
+	}
+	return out
+}
+
+// onSameBranch reports whether path is equal to, a descendant of, or an
+// ancestor of any of the dot paths in list ("columns" and "columns.unassigned"
+// are on the same branch, "columns" and "posts" are not).
+func onSameBranch(path string, list []string) bool {
+	for _, candidate := range list {
+		if path == candidate ||
+			strings.HasPrefix(path, candidate+".") ||
+			strings.HasPrefix(candidate, path+".") {
+			return true
+		}
+	}
+	return false
+}
+
+// applyReset honours the X-Inertia-Reset header the Vue client sends for
+// `router.reload({ reset: [...] })`. Laravel drops the listed props from the
+// merge metadata and flags their scroll state as reset, so the client replaces
+// the list instead of appending to it. Without this, refreshing a board after a
+// create or delete appends the response to the cards already on screen, which
+// is what duplicated idea and post cards.
+func applyReset(r *http.Request, opts renderOptions) renderOptions {
+	reset := headerList(r, "X-Inertia-Reset")
+	if len(reset) == 0 {
+		return opts
+	}
+	if len(opts.Merge) > 0 {
+		kept := make([]string, 0, len(opts.Merge))
+		for _, path := range opts.Merge {
+			if !onSameBranch(path, reset) {
+				kept = append(kept, path)
+			}
+		}
+		opts.Merge = kept
+	}
+	for path, meta := range opts.Scroll {
+		if !onSameBranch(path, reset) {
+			continue
+		}
+		if merged, ok := meta.(map[string]any); ok {
+			merged["reset"] = true
+		}
+	}
+	return opts
+}
+
+// expandMatch turns the relative match keys used by the handlers ("data.id")
+// into the absolute prop paths the Vue client compares against merge paths
+// ("columns.unassigned.data.id"). A key that is already absolute is kept.
+func expandMatch(merge, match []string) []string {
+	if len(merge) == 0 || len(match) == 0 {
+		return match
+	}
+	out := make([]string, 0, len(merge)*len(match))
+	seen := make(map[string]struct{}, len(merge)*len(match))
+	for _, path := range merge {
+		for _, key := range match {
+			if key == path || strings.HasPrefix(key, path+".") {
+				if _, ok := seen[key]; !ok {
+					seen[key] = struct{}{}
+					out = append(out, key)
+				}
+				continue
+			}
+			segment := key
+			if i := strings.LastIndex(segment, "."); i >= 0 {
+				segment = segment[i+1:]
+			}
+			if segment == "" {
+				continue
+			}
+			full := path + "." + segment
+			if _, ok := seen[full]; ok {
+				continue
+			}
+			seen[full] = struct{}{}
+			out = append(out, full)
+		}
+	}
+	return out
+}
+
+func headerList(r *http.Request, name string) []string {
+	raw := strings.TrimSpace(r.Header.Get(name))
+	if raw == "" {
+		return nil
+	}
+	parts := strings.Split(raw, ",")
+	out := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if key := strings.TrimSpace(part); key != "" {
+			out = append(out, key)
+		}
+	}
+	return out
 }
 
 type shellData struct {

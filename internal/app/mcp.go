@@ -746,7 +746,7 @@ func (s *Server) mcpTools() []mcpToolDef {
 				for rows.Next() {
 					var id, endpoint, events, status, last, created string
 					if rows.Scan(&id, &endpoint, &events, &status, &last, &created) == nil {
-						data = append(data, map[string]any{"id": id, "endpoint": endpoint, "events": jsonText(events),
+						data = append(data, map[string]any{"id": id, "endpoint": endpoint, "events": jsonStringArray(events),
 							"status": status, "last_sent_at": isoOrNil(last), "created_at": isoOrNil(created)})
 					}
 				}

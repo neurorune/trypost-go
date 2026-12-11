@@ -520,7 +520,7 @@ func (s *Server) apiWebhooksIndex(w http.ResponseWriter, r *http.Request) {
 		var failures int
 		if rows.Scan(&id, &endpoint, &events, &status, &failures, &last, &created) == nil {
 			data = append(data, map[string]any{
-				"id": id, "endpoint": endpoint, "events": jsonText(events), "status": status,
+				"id": id, "endpoint": endpoint, "events": jsonStringArray(events), "status": status,
 				"consecutive_failures": failures, "last_sent_at": isoOrNil(last), "created_at": isoOrNil(created),
 			})
 		}
@@ -581,7 +581,7 @@ func (s *Server) apiWebhookShow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	apiJSON(w, http.StatusOK, map[string]any{"data": map[string]any{
-		"id": r.PathValue("webhook"), "endpoint": endpoint, "events": jsonText(events),
+		"id": r.PathValue("webhook"), "endpoint": endpoint, "events": jsonStringArray(events),
 		"status": status, "consecutive_failures": failures, "last_sent_at": isoOrNil(last),
 		"created_at": isoOrNil(created), "updated_at": isoOrNil(updated),
 	}})

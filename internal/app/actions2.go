@@ -107,13 +107,43 @@ func (s *Server) webhookUpdate(w http.ResponseWriter, r *http.Request) {
 
 func webhookEvents(r *http.Request) []string {
 	r.ParseForm()
+	seen := map[string]bool{}
 	out := []string{}
-	for _, v := range r.PostForm["events[]"] {
-		if v != "" {
+	add := func(v string) {
+		v = strings.TrimSpace(v)
+		if v != "" && !seen[v] {
+			seen[v] = true
 			out = append(out, v)
 		}
 	}
-	out = append(out, r.PostForm["events"]...)
+	for key, values := range r.PostForm {
+		if key == "events" || key == "events[]" || strings.HasPrefix(key, "events[") {
+			for _, v := range values {
+				add(v)
+			}
+		}
+	}
+	if len(out) == 0 {
+		var in map[string]any
+		if decodeJSONBody(r, &in) == nil {
+			switch v := in["events"].(type) {
+			case []any:
+				for _, item := range v {
+					if s, ok := item.(string); ok {
+						add(s)
+					}
+				}
+			case string:
+				if strings.HasPrefix(strings.TrimSpace(v), "[") {
+					for _, s := range jsonStringArray(v) {
+						add(s)
+					}
+				} else {
+					add(v)
+				}
+			}
+		}
+	}
 	return out
 }
 

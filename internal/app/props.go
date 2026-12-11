@@ -11,7 +11,7 @@ import (
 // stable matters only for debugging; the client treats it as a set.
 var sharedKeys = []string{
 	"errors", "name", "auth", "channels", "referralSources", "mcpPrompt",
-	"usage", "features", "changelog", "flash", "applicationUrl", "env",
+	"usage", "features", "changelog", "changelogEntries", "flash", "applicationUrl", "env",
 	"locale", "selfHosted", "connectablePlatforms", "contentTypeMediaRules",
 	"defaultCropPresets", "plans", "legal", "languages", "aiEnabled",
 	"googleAuthEnabled", "githubAuthEnabled", "toursEnabled", "mediaSources",
@@ -71,6 +71,7 @@ func (s *Server) sharedProps(r *http.Request, sess *Session, u *User) map[string
 		"mcpPrompt":             map[string]any{"mcp_url": s.cfg.PublicURL + "/mcp/trypost"},
 		"usage":                 nil,
 		"features":              nil,
+		"changelogEntries":      scrollPage(s.baseURL(r), 1, 25, 0, []any{}, "page"),
 		"flash":                 flash,
 		"applicationUrl":        s.cfg.PublicURL,
 		"env":                   "production",
