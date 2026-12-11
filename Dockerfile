@@ -10,6 +10,11 @@ RUN go mod download
 
 COPY . .
 
+# The source offer served at /source is built from this same checkout, so it
+# always matches the binary (AGPL section 13). .env and data files are already
+# excluded by .dockerignore.
+RUN mkdir -p /out && tar -czf /out/source.tar.gz --exclude=./data --exclude=./.git .
+
 ARG VERSION=dev
 ENV CGO_ENABLED=0 GOOS=linux
 RUN go build -trimpath \
@@ -22,6 +27,7 @@ RUN addgroup -S trypost && adduser -S -G trypost -h /data trypost \
     && mkdir -p /data && chown trypost:trypost /data
 
 COPY --from=build /out/trypost /usr/local/bin/trypost
+COPY --from=build /out/source.tar.gz /usr/share/trypost/source.tar.gz
 
 USER trypost
 WORKDIR /data

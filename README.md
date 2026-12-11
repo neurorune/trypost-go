@@ -86,8 +86,10 @@ compose.yaml         self-hosted SQLite deployment
 
 This program is free software: you can redistribute it and/or modify it under the terms of the **GNU Affero General Public License v3.0** as published by the Free Software Foundation. It is distributed without any warranty.
 
-Because the deployed application is AGPL, users interacting with it over a network are entitled to the corresponding source. The source for this port is:
+Because the deployed application is AGPL, users interacting with it over a network are entitled to the corresponding source. Every instance offers it at:
 
-<https://github.com/neurorune/trypost-go>
+`/source`
+
+That endpoint serves `source.tar.gz`, which the Docker image builds from the same checkout it compiles, so it matches the running binary. The repository itself is private; the archive served by the instance is the source offer. Point `TRYPOST_SOURCE_ARCHIVE` at another tarball when running the binary without the image.
 
 The embedded UI assets and the API/database behaviour derive from TryPost (<https://github.com/trypostit/trypost>), also AGPL-3.0. This is an independent reimplementation and is not affiliated with or endorsed by the TryPost maintainers.

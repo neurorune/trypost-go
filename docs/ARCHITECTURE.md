@@ -38,6 +38,7 @@ server-side session and are shared into every response. CSRF uses the
 | `internal/app/settings.go` | profile, workspace, members, webhooks, API keys |
 | `internal/app/media.go` | chunked uploads, imports, `/storage/...` |
 | `internal/app/connect.go` | Bluesky connect flow |
+| `internal/app/source.go` | AGPL source archive at `/source` |
 | `internal/app/publisher.go` | due-post worker, platform publishing, recurrence |
 | `internal/app/actions*.go` | smaller action endpoints |
 | `internal/app/props.go`, `models.go` | shared Inertia resources |

@@ -19,6 +19,7 @@ type Config struct {
 	DatabaseURL string
 	DataDir     string
 	MediaDir    string
+	SourceFile  string
 
 	AdminName     string
 	AdminEmail    string
@@ -48,6 +49,10 @@ func Load() (Config, error) {
 	}
 
 	cfg.MediaDir = env("TRYPOST_MEDIA_DIR", filepath.Join(cfg.DataDir, "media"))
+	// AGPL section 13: the deployed instance offers its Corresponding Source
+	// from the same server. The Docker image builds this archive from the exact
+	// checkout it compiles.
+	cfg.SourceFile = env("TRYPOST_SOURCE_ARCHIVE", "/usr/share/trypost/source.tar.gz")
 	cfg.SecureCookies = strings.HasPrefix(cfg.PublicURL, "https://")
 
 	var err error

@@ -216,6 +216,7 @@ func (s *Server) routes() http.Handler {
 	mux.HandleFunc("GET /up", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
+	mux.HandleFunc("GET /source", s.sourceArchive)
 
 	// Auth
 	mux.HandleFunc("GET /login", s.loginPage)

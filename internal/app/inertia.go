@@ -195,6 +195,8 @@ var shellTemplate = template.Must(template.New("shell").Parse(`<!DOCTYPE html>
 <style>
 html { background-color: #ffffff; color-scheme: light; }
 html.dark { background-color: #111111; color-scheme: dark; }
+.trypost-source { position: fixed; right: 6px; bottom: 4px; z-index: 2147483647; padding: 2px 5px; border-radius: 4px; font: 10px/1.4 ui-sans-serif, system-ui, sans-serif; color: inherit; opacity: .4; text-decoration: none; background: rgba(127,127,127,.10); }
+.trypost-source:hover, .trypost-source:focus { opacity: .9; }
 </style>
 <title data-inertia>{{.Title}}</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -209,6 +211,7 @@ html.dark { background-color: #111111; color-scheme: dark; }
 <body class="font-sans antialiased">
 <script data-page="app" type="application/json">{{.PageJSON}}</script>
 <div id="app"></div>
+<a class="trypost-source" href="/source" title="Download the source code of this instance (AGPL-3.0)">Source &middot; AGPL-3.0</a>
 </body>
 </html>
 `))
