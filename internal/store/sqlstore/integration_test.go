@@ -16,7 +16,7 @@ import (
 // without making `go test ./...` require Docker.
 //
 //	TRYPOST_TEST_POSTGRES_URL=postgres://postgres:postgres@localhost:55432/trypost?sslmode=disable
-//	TRYPOST_TEST_MYSQL_URL=root:root@tcp(localhost:53306)/trypost?parseTime=true
+//	TRYPOST_TEST_MARIADB_URL=root:root@tcp(localhost:53306)/trypost?parseTime=true
 func TestPostgresContract(t *testing.T) {
 	dsn := os.Getenv("TRYPOST_TEST_POSTGRES_URL")
 	if dsn == "" {
@@ -25,12 +25,12 @@ func TestPostgresContract(t *testing.T) {
 	runExternal(t, Postgres, dsn)
 }
 
-func TestMySQLContract(t *testing.T) {
-	dsn := os.Getenv("TRYPOST_TEST_MYSQL_URL")
+func TestMariaDBContract(t *testing.T) {
+	dsn := os.Getenv("TRYPOST_TEST_MARIADB_URL")
 	if dsn == "" {
-		t.Skip("set TRYPOST_TEST_MYSQL_URL to run the MariaDB/MySQL contract")
+		t.Skip("set TRYPOST_TEST_MARIADB_URL to run the MariaDB contract")
 	}
-	runExternal(t, MySQL, dsn)
+	runExternal(t, MariaDB, dsn)
 }
 
 func runExternal(t *testing.T, dialect Dialect, dsn string) {
@@ -50,7 +50,7 @@ func runExternal(t *testing.T, dialect Dialect, dsn string) {
 	}
 	t.Cleanup(st.Close)
 
-	if dialect == MySQL {
+	if dialect == MariaDB {
 		if _, err := st.db.Exec(`SET FOREIGN_KEY_CHECKS = 0`); err != nil {
 			t.Fatal(err)
 		}
@@ -60,7 +60,7 @@ func runExternal(t *testing.T, dialect Dialect, dsn string) {
 			t.Fatalf("drop %s: %v", table, err)
 		}
 	}
-	if dialect == MySQL {
+	if dialect == MariaDB {
 		if _, err := st.db.Exec(`SET FOREIGN_KEY_CHECKS = 1`); err != nil {
 			t.Fatal(err)
 		}

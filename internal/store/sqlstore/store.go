@@ -1,5 +1,5 @@
 // Package sqlstore is the single SQL persistence layer. It runs on
-// PostgreSQL, MariaDB/MySQL and SQLite through database/sql, with only the
+// PostgreSQL, MariaDB and SQLite through database/sql, with only the
 // DDL and a couple of query shapes varying per dialect.
 package sqlstore
 
@@ -27,7 +27,7 @@ type Dialect string
 
 const (
 	Postgres Dialect = "postgres"
-	MySQL    Dialect = "mysql"
+	MariaDB  Dialect = "mariadb"
 	SQLite   Dialect = "sqlite"
 )
 
@@ -38,8 +38,8 @@ func ParseDialect(raw string) (Dialect, error) {
 		return SQLite, nil
 	case "postgres", "postgresql", "pg", "pgsql":
 		return Postgres, nil
-	case "mysql", "mariadb":
-		return MySQL, nil
+	case "mariadb":
+		return MariaDB, nil
 	default:
 		return "", fmt.Errorf("unsupported database %q: use postgres, mariadb or sqlite", raw)
 	}
@@ -56,7 +56,7 @@ type Store struct {
 var _ store.Store = (*Store)(nil)
 
 // Open connects and configures the pool. dsn uses the native format of the
-// driver; mysql:// URLs are accepted as a convenience.
+// driver; mariadb:// URLs are accepted as a convenience.
 func Open(ctx context.Context, dialect Dialect, dsn string, cipher *secret.Cipher, log *slog.Logger) (*Store, error) {
 	driver := "sqlite"
 	normalized := dsn
@@ -66,13 +66,15 @@ func Open(ctx context.Context, dialect Dialect, dsn string, cipher *secret.Ciphe
 		if normalized == "" {
 			return nil, errors.New("TRYPOST_DATABASE_URL is required for postgres")
 		}
-	case MySQL:
+	case MariaDB:
+		// MariaDB speaks the MySQL wire protocol; this is the
+		// protocol driver name registered by go-sql-driver/mysql.
 		driver = "mysql"
 		if normalized == "" {
 			return nil, errors.New("TRYPOST_DATABASE_URL is required for mariadb")
 		}
 		var err error
-		normalized, err = mysqlDSN(normalized)
+		normalized, err = mariaDSN(normalized)
 		if err != nil {
 			return nil, err
 		}
@@ -105,10 +107,10 @@ func Open(ctx context.Context, dialect Dialect, dsn string, cipher *secret.Ciphe
 	return &Store{db: db, dialect: dialect, cipher: cipher, log: log}, nil
 }
 
-// mysqlDSN converts a mysql:// URL to go-sql-driver's DSN format and forces
+// mariaDSN converts a mariadb:// URL to go-sql-driver's DSN format and forces
 // parseTime so DATETIME columns scan into time.Time.
-func mysqlDSN(dsn string) (string, error) {
-	if !strings.HasPrefix(dsn, "mysql://") && !strings.HasPrefix(dsn, "mariadb://") {
+func mariaDSN(dsn string) (string, error) {
+	if !strings.HasPrefix(dsn, "mariadb://") {
 		if !strings.Contains(dsn, "parseTime=") {
 			if strings.Contains(dsn, "?") {
 				dsn += "&parseTime=true"
@@ -120,7 +122,7 @@ func mysqlDSN(dsn string) (string, error) {
 	}
 	u, err := url.Parse(dsn)
 	if err != nil {
-		return "", fmt.Errorf("parse mysql url: %w", err)
+		return "", fmt.Errorf("parse mariadb url: %w", err)
 	}
 	host := u.Host
 	if !strings.Contains(host, ":") {

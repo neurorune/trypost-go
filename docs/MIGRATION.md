@@ -117,7 +117,7 @@ single worker and a long poll interval, or import into a staging database).
   constraint. Deduplicate connected accounts before importing.
 - `posts.social_account_id` is nullable with `ON DELETE SET NULL`; a post whose
   channel was deleted should be imported as failed rather than scheduled.
-- MySQL has no partial unique index, so the application checks duplicate
+- MariaDB has no partial unique index, so the application checks duplicate
   `platform_post_id` values. Do not rely on the database alone there.
 - Timestamps are UTC. Convert any local-time columns during import.
 

@@ -25,7 +25,7 @@ No benchmark is asserted against Laravel — the point is architectural: one pro
 - **Scheduling** — drafts, immediate posts, scheduled posts, retries with exponential backoff, and a crash-safe database queue.
 - **REST API** — workspace, channels, posts, batch creation, publish/retry, platforms, tokens, health/readiness.
 - **MCP server** — stdio and streamable HTTP, with tools for the same operations (`list_channels`, `create_post`, `create_posts`, `publish_post`, …).
-- **Three database modes** — PostgreSQL, MariaDB/MySQL, and SQLite (pure Go driver, no CGO).
+- **Three database modes** — PostgreSQL, MariaDB, and SQLite (pure Go driver, no CGO).
 - **Publishers** — Mastodon, Bluesky, Telegram, Discord, X (text), and LinkedIn (text). Other platforms return an explicit, permanent `unsupported` error.
 - **Security** — opaque workspace-scoped bearer tokens hashed at rest, AES-256-GCM encrypted social tokens bound to their channel, SSRF-safe media fetches, bounded request bodies, and no secret logging.
 
@@ -97,7 +97,7 @@ All configuration is environment based.
 | Variable | Default | Purpose |
 |---|---|---|
 | `TRYPOST_ADDR` | `:8080` | HTTP listen address |
-| `TRYPOST_DB` | inferred, else `sqlite` | `postgres`, `mariadb`/`mysql`, or `sqlite` |
+| `TRYPOST_DB` | inferred, else `sqlite` | `postgres`, `mariadb`, or `sqlite` |
 | `TRYPOST_DATABASE_URL` | `file:trypost.db?...` | driver DSN; required for PostgreSQL and MariaDB |
 | `TRYPOST_ENCRYPTION_KEY` | — (required) | base64 32-byte key from `trypost keygen` |
 | `TRYPOST_BOOTSTRAP_TOKEN` | — | fixed initial bearer token, idempotently stored |
@@ -223,7 +223,7 @@ docker run -d --name trypost-pg -e POSTGRES_PASSWORD=postgres -p 55432:5432 post
 docker run -d --name trypost-mariadb -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=trypost -p 53306:3306 mariadb:11
 
 TRYPOST_TEST_POSTGRES_URL='postgres://postgres:postgres@localhost:55432/trypost?sslmode=disable' \
-TRYPOST_TEST_MYSQL_URL='root:root@tcp(localhost:53306)/trypost' \
+TRYPOST_TEST_MARIADB_URL='root:root@tcp(localhost:53306)/trypost' \
 go test ./internal/store/sqlstore -run 'Contract' -v
 ```
 

@@ -58,7 +58,7 @@ There is no Redis, no Horizon, and no separate worker process.
    and moves on.
 
 This avoids `FOR UPDATE SKIP LOCKED` (not available on SQLite and only
-partially useful on MySQL) and avoids a second datastore. The cost is a short
+partially useful on MariaDB) and avoids a second datastore. The cost is a short
 race window between `SELECT` and `UPDATE`, which the conditional update makes
 harmless.
 

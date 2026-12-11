@@ -61,8 +61,8 @@ func TestInfersDriverFromURL(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.DBDriver != "mysql" {
-		t.Fatalf("want mysql, got %q", cfg.DBDriver)
+	if cfg.DBDriver != "mariadb" {
+		t.Fatalf("want mariadb, got %q", cfg.DBDriver)
 	}
 }
 
@@ -75,8 +75,8 @@ func TestExplicitDriverWins(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.DBDriver != "mysql" {
-		t.Fatalf("want mysql, got %q", cfg.DBDriver)
+	if cfg.DBDriver != "mariadb" {
+		t.Fatalf("want mariadb, got %q", cfg.DBDriver)
 	}
 }
 

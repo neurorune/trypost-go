@@ -21,7 +21,7 @@ test-race:
 # Requires disposable PostgreSQL and MariaDB servers; see docs/DATABASES.md.
 test-db:
 	TRYPOST_TEST_POSTGRES_URL='postgres://postgres:postgres@localhost:55432/trypost?sslmode=disable' \
-	TRYPOST_TEST_MYSQL_URL='root:root@tcp(localhost:53306)/trypost' \
+	TRYPOST_TEST_MARIADB_URL='root:root@tcp(localhost:53306)/trypost' \
 	go test ./internal/store/sqlstore -run 'Contract' -v
 
 vet:

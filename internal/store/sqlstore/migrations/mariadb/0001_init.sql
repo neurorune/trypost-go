@@ -1,5 +1,5 @@
--- MariaDB / MySQL schema. JSON columns are NOT NULL without defaults because
--- defaults on JSON/TEXT are not portable across MariaDB and MySQL versions;
+-- MariaDB schema. JSON columns are NOT NULL without defaults because
+-- MariaDB does not allow portable defaults on JSON/TEXT columns;
 -- every INSERT writes a value.
 
 CREATE TABLE IF NOT EXISTS workspaces (

@@ -13,7 +13,7 @@ import (
 // Config is the complete runtime configuration, read once at startup.
 type Config struct {
 	Addr           string
-	DBDriver       string // postgres, mysql or sqlite
+	DBDriver       string // postgres, mariadb or sqlite
 	DatabaseURL    string
 	EncryptionKey  []byte
 	BootstrapToken string
@@ -94,14 +94,14 @@ func detectDriver(raw, dsn string) (string, error) {
 		return "sqlite", nil
 	case "postgres", "postgresql", "pg", "pgsql":
 		return "postgres", nil
-	case "mysql", "mariadb":
-		return "mysql", nil
+	case "mariadb":
+		return "mariadb", nil
 	case "":
 		switch {
 		case strings.HasPrefix(dsn, "postgres://"), strings.HasPrefix(dsn, "postgresql://"):
 			return "postgres", nil
-		case strings.HasPrefix(dsn, "mysql://"), strings.HasPrefix(dsn, "mariadb://"):
-			return "mysql", nil
+		case strings.HasPrefix(dsn, "mariadb://"), strings.Contains(dsn, "@tcp("), strings.Contains(dsn, "@unix("):
+			return "mariadb", nil
 		default:
 			return "sqlite", nil
 		}

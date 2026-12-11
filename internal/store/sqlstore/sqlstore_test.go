@@ -101,8 +101,8 @@ func TestAPIKeyHashAtRest(t *testing.T) {
 	}
 }
 
-func TestMysqlDSN(t *testing.T) {
-	got, err := mysqlDSN("mysql://root:p%40ss@localhost/trypost?tls=true")
+func TestMariaDBDSN(t *testing.T) {
+	got, err := mariaDSN("mariadb://root:p%40ss@localhost/trypost?tls=true")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -119,9 +119,9 @@ func TestPlaceholderRebind(t *testing.T) {
 	if got != want {
 		t.Fatalf("got %q\nwant %q", got, want)
 	}
-	my := &Store{dialect: MySQL}
-	if my.q("a = ?") != "a = ?" {
-		t.Fatal("mysql placeholders must not be rewritten")
+	maria := &Store{dialect: MariaDB}
+	if maria.q("a = ?") != "a = ?" {
+		t.Fatal("mariadb placeholders must not be rewritten")
 	}
 }
 

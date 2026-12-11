@@ -7,10 +7,14 @@ is inferred from the DSN scheme, and SQLite is the default.
 |---|---|---|
 | SQLite | `sqlite` (default) | `file:/data/trypost.db?_pragma=busy_timeout(10000)&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)` |
 | PostgreSQL | `postgres` | `postgres://user:pass@db:5432/trypost?sslmode=disable` |
-| MariaDB / MySQL | `mariadb` or `mysql` | `user:pass@tcp(db:3306)/trypost?parseTime=true&charset=utf8mb4` |
+| MariaDB | `mariadb` | `user:pass@tcp(db:3306)/trypost?parseTime=true&charset=utf8mb4` |
 
-The `mariadb://` and `mysql://` URL forms are also accepted and converted to
-the Go driver's DSN format. PostgreSQL URLs are passed to `pgx` unchanged.
+The `mariadb://` URL form is also accepted and converted to the driver's
+DSN format. PostgreSQL URLs are passed to `pgx` unchanged.
+
+MariaDB uses the MySQL wire protocol, so the Go driver package is
+`github.com/go-sql-driver/mysql`. That is an implementation detail: the only
+supported MariaDB-protocol server is MariaDB.
 
 ## Schema
 
@@ -26,13 +30,13 @@ Created on first `migrate` or `serve` (when `TRYPOST_AUTO_MIGRATE=true`):
 IDs are `text` UUIDs in every dialect. This deliberately trades a few bytes for
 one schema and one set of queries; it also makes imports from the Laravel
 schema straightforward. JSON columns are `jsonb` on PostgreSQL, `json` on
-MariaDB/MySQL, and `text` on SQLite.
+MariaDB, and `text` on SQLite.
 
 Migrations are embedded in the binary and applied in lexicographic order under
 a lock:
 
 - PostgreSQL: `pg_advisory_lock`
-- MariaDB/MySQL: `GET_LOCK`
+- MariaDB: `GET_LOCK`
 - SQLite: an immediate transaction plus `busy_timeout`
 
 Running `trypost migrate` from two replicas at once is safe: one waits, then
@@ -51,10 +55,10 @@ Back up by copying the database after `PRAGMA wal_checkpoint(TRUNCATE)`, or use
 constraints (including the partial unique index that prevents two rows for the
 same provider post) and the best concurrent behavior.
 
-**MariaDB/MySQL** is supported for existing deployments. Two dialect
-differences matter:
+**MariaDB** is supported for existing deployments. Two dialect differences
+matter:
 
-- MySQL has no partial indexes, so the `(social_account_id, platform_post_id)`
+- MariaDB has no partial indexes, so the `(social_account_id, platform_post_id)`
   uniqueness is enforced by the application rather than the database.
 - `datetime(6)` has microsecond precision; timestamps are stored in UTC.
 
@@ -90,7 +94,7 @@ docker run -d --name trypost-pg -e POSTGRES_PASSWORD=postgres -p 55432:5432 post
 docker run -d --name trypost-mariadb -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=trypost -p 53306:3306 mariadb:11
 
 TRYPOST_TEST_POSTGRES_URL='postgres://postgres:postgres@localhost:55432/trypost?sslmode=disable' \
-TRYPOST_TEST_MYSQL_URL='root:root@tcp(localhost:53306)/trypost' \
+TRYPOST_TEST_MARIADB_URL='root:root@tcp(localhost:53306)/trypost' \
 go test ./internal/store/sqlstore -run 'Contract' -v
 ```
 

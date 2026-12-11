@@ -96,7 +96,7 @@ func (s *Store) lockMigrations(ctx context.Context, conn *sql.Conn) (func(), err
 		return func() {
 			_, _ = conn.ExecContext(context.Background(), `SELECT pg_advisory_unlock(hashtext('trypost_go_migrations'))`)
 		}, nil
-	case MySQL:
+	case MariaDB:
 		var got int
 		if err := conn.QueryRowContext(ctx, `SELECT GET_LOCK('trypost_go_migrations', 60)`).Scan(&got); err != nil {
 			return nil, err

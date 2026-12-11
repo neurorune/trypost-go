@@ -60,5 +60,5 @@ jobs:
       - name: SQL contracts
         env:
           TRYPOST_TEST_POSTGRES_URL: postgres://postgres:postgres@localhost:5432/trypost?sslmode=disable
-          TRYPOST_TEST_MYSQL_URL: root:root@tcp(localhost:3306)/trypost
+          TRYPOST_TEST_MARIADB_URL: root:root@tcp(localhost:3306)/trypost
         run: go test ./internal/store/sqlstore -run 'Contract' -v
