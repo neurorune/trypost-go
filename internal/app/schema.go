@@ -395,4 +395,14 @@ var schemaStatements = []string{
 		created_at VARCHAR(35),
 		updated_at VARCHAR(35)
 	)`,
+
+	`CREATE TABLE IF NOT EXISTS post_note_reactions (
+		id VARCHAR(36) NOT NULL PRIMARY KEY,
+		post_note_id VARCHAR(36) NOT NULL,
+		user_id VARCHAR(36) NOT NULL,
+		emoji VARCHAR(64) NOT NULL,
+		created_at VARCHAR(35),
+		updated_at VARCHAR(35),
+		UNIQUE (post_note_id, user_id, emoji)
+	)`,
 }

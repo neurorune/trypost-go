@@ -33,6 +33,7 @@ server-side session and are shared into every response. CSRF uses the
 | `cmd/trypost` | entrypoint and configuration |
 | `internal/app/server.go` | route table, bootstrap, seeding |
 | `internal/app/posts.go` | calendar, board, queue, post CRUD |
+| `internal/app/notes.go` | post notes, mentions, reactions |
 | `internal/app/channels.go` | channels, posting schedules, insights |
 | `internal/app/create.go` | ideas, templates, feeds |
 | `internal/app/settings.go` | profile, workspace, members, webhooks, API keys |

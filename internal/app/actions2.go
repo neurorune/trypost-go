@@ -4,9 +4,9 @@ import (
 	"database/sql"
 	"net/http"
 	"net/url"
-	"sort"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 // --- members ----------------------------------------------------------------
@@ -529,39 +529,12 @@ func (s *Server) postNoteMentionables(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	// A pending request is only visible to its requester and the approvers, so
-	// only they can be mentioned on its notes.
-	query := `SELECT u.id, u.name, COALESCE(u.timezone,'UTC')
-		 FROM users u JOIN user_workspace uw ON uw.user_id = u.id
-		 WHERE uw.workspace_id = ?`
-	args := []any{p.WorkspaceID}
-	if p.Status == "pending_approval" {
-		query += ` AND (u.id = ? OR uw.is_admin <> 0 OR uw.requires_approval = 0)`
-		args = append(args, p.ApprovalRequestedBy)
-	}
-	rows, err := s.db.Query(r.Context(), query, args...)
-	if err != nil {
-		writeJSON(w, []any{})
-		return
-	}
-	defer rows.Close()
 	out := []map[string]any{}
-	for rows.Next() {
-		var id, name, timezone string
-		if rows.Scan(&id, &name, &timezone) != nil {
-			continue
-		}
+	for _, person := range s.noteAudience(r.Context(), p) {
 		out = append(out, map[string]any{
-			"id": id, "name": name, "photo_url": nil, "timezone": timezone,
+			"id": person.ID, "name": person.Name, "photo_url": nil, "timezone": person.Timezone,
 		})
 	}
-	sort.SliceStable(out, func(i, j int) bool {
-		a, b := strings.ToLower(out[i]["name"].(string)), strings.ToLower(out[j]["name"].(string))
-		if a == b {
-			return out[i]["id"].(string) < out[j]["id"].(string)
-		}
-		return a < b
-	})
 	writeJSON(w, out)
 }
 
@@ -580,11 +553,16 @@ func (s *Server) postNoteCreate(w http.ResponseWriter, r *http.Request) {
 		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"errors": map[string]string{"body": "The body field is required."}})
 		return
 	}
+	if noteBodyTooLong(body) {
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"errors": map[string]string{"body": "The body field must not be greater than 2000 characters."}})
+		return
+	}
+	body = noteWithoutMentionsOutside(body, s.noteAudience(r.Context(), p))
 	id := newID()
 	now := nowISO()
 	_, _ = s.db.Exec(r.Context(), `INSERT INTO post_notes (id, post_id, user_id, body, created_at, updated_at) VALUES (?,?,?,?,?,?)`,
 		id, p.ID, u.ID, body, now, now)
-	writeJSONStatus(w, http.StatusCreated, s.noteResource(r, id, body, u.ID, now, now))
+	writeJSONStatus(w, http.StatusCreated, s.noteResource(r.Context(), p, id, body, u.ID, now, now))
 }
 
 func (s *Server) postNoteShow(w http.ResponseWriter, r *http.Request) {
@@ -605,11 +583,11 @@ func (s *Server) postNoteShow(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	writeJSON(w, s.noteResource(r, id, body, userID, created, updated))
+	writeJSON(w, s.noteResource(r.Context(), p, id, body, userID, created, updated))
 }
 
 func (s *Server) postNoteUpdate(w http.ResponseWriter, r *http.Request) {
-	_, ws, ok := s.workspaceContext(w, r)
+	u, ws, ok := s.workspaceContext(w, r)
 	if !ok {
 		return
 	}
@@ -618,14 +596,34 @@ func (s *Server) postNoteUpdate(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	var authorID string
+	if err := s.db.QueryRow(r.Context(),
+		`SELECT COALESCE(user_id,'') FROM post_notes WHERE id = ? AND post_id = ?`,
+		r.PathValue("note"), p.ID).Scan(&authorID); err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	if authorID != u.ID {
+		http.Error(w, "This action is unauthorized.", http.StatusForbidden)
+		return
+	}
 	body := strings.TrimSpace(formOrJSONValue(r, "body"))
+	if body == "" {
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"errors": map[string]string{"body": "The body field is required."}})
+		return
+	}
+	if noteBodyTooLong(body) {
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"errors": map[string]string{"body": "The body field must not be greater than 2000 characters."}})
+		return
+	}
+	body = noteWithoutMentionsOutside(body, s.noteAudience(r.Context(), p))
 	_, _ = s.db.Exec(r.Context(), `UPDATE post_notes SET body = ?, updated_at = ? WHERE id = ? AND post_id = ?`,
 		body, nowISO(), r.PathValue("note"), p.ID)
 	s.postNoteShow(w, r)
 }
 
 func (s *Server) postNoteDelete(w http.ResponseWriter, r *http.Request) {
-	_, ws, ok := s.workspaceContext(w, r)
+	u, ws, ok := s.workspaceContext(w, r)
 	if !ok {
 		return
 	}
@@ -634,26 +632,61 @@ func (s *Server) postNoteDelete(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	var authorID string
+	if err := s.db.QueryRow(r.Context(),
+		`SELECT COALESCE(user_id,'') FROM post_notes WHERE id = ? AND post_id = ?`,
+		r.PathValue("note"), p.ID).Scan(&authorID); err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	if authorID != u.ID {
+		http.Error(w, "This action is unauthorized.", http.StatusForbidden)
+		return
+	}
+	_, _ = s.db.Exec(r.Context(), `DELETE FROM post_note_reactions WHERE post_note_id = ?`, r.PathValue("note"))
 	_, _ = s.db.Exec(r.Context(), `DELETE FROM post_notes WHERE id = ? AND post_id = ?`, r.PathValue("note"), p.ID)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-func (s *Server) noteResource(r *http.Request, id, body, userID, created, updated string) map[string]any {
-	name := ""
-	var photo any
-	if u, err := s.userByID(r.Context(), userID); err == nil {
-		name = u.Name
-	}
-	return map[string]any{
-		"id": id, "body": body, "user_id": nullableString(userID),
-		"mentions": []any{}, "parts": []any{map[string]any{"type": "text", "text": body}},
-		"reactions": []any{}, "created_at": isoOrNil(created), "updated_at": isoOrNil(updated),
-		"user": map[string]any{"id": userID, "name": name, "photo_url": photo},
-	}
-}
-
 func (s *Server) postNoteReaction(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, map[string]any{"data": []any{}})
+	u, ws, ok := s.workspaceContext(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.postByID(r.Context(), r.PathValue("post"))
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	noteID := r.PathValue("note")
+	var id, body, userID, created, updated string
+	if err := s.db.QueryRow(r.Context(),
+		`SELECT id, body, COALESCE(user_id,''), COALESCE(created_at,''), COALESCE(updated_at,'')
+		 FROM post_notes WHERE id = ? AND post_id = ?`, noteID, p.ID).Scan(&id, &body, &userID, &created, &updated); err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	emoji := strings.TrimSpace(formOrJSONValue(r, "emoji"))
+	if emoji == "" || utf8.RuneCountInString(emoji) > 8 {
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"errors": map[string]string{"emoji": "The emoji field must be a single emoji."}})
+		return
+	}
+	if r.Method == http.MethodDelete {
+		_, _ = s.db.Exec(r.Context(),
+			`DELETE FROM post_note_reactions WHERE post_note_id = ? AND user_id = ? AND emoji = ?`, noteID, u.ID, emoji)
+	} else {
+		var existing string
+		err := s.db.QueryRow(r.Context(),
+			`SELECT id FROM post_note_reactions WHERE post_note_id = ? AND user_id = ? AND emoji = ?`,
+			noteID, u.ID, emoji).Scan(&existing)
+		if err != nil {
+			now := nowISO()
+			_, _ = s.db.Exec(r.Context(),
+				`INSERT INTO post_note_reactions (id, post_note_id, user_id, emoji, created_at, updated_at) VALUES (?,?,?,?,?,?)`,
+				newID(), noteID, u.ID, emoji, now, now)
+		}
+	}
+	writeJSON(w, s.noteResource(r.Context(), p, id, body, userID, created, updated))
 }
 
 // --- misc -------------------------------------------------------------------

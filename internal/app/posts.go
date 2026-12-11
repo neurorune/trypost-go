@@ -923,10 +923,11 @@ func (s *Server) publishFocusProps(r *http.Request, workspaceID, notesID, postID
 		 FROM post_notes WHERE post_id = ? ORDER BY created_at DESC, id DESC LIMIT 26`, p.ID)
 	notes := []any{}
 	if err == nil {
+		people := s.noteAudience(r.Context(), p)
 		for rows.Next() {
 			var id, body, userID, created, updated string
 			if rows.Scan(&id, &body, &userID, &created, &updated) == nil {
-				notes = append(notes, s.noteResource(r, id, body, userID, created, updated))
+				notes = append(notes, s.noteResourceFor(r.Context(), people, id, body, userID, created, updated))
 			}
 		}
 		rows.Close()
