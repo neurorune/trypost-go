@@ -15,6 +15,11 @@ its two values in `.env`. You do **not** need App Review or a business
 verification when the app is only used by you to manage Pages you already
 administer; the app can stay in Development mode.
 
+> The original self-hosted image behaves the same way. It redirects to
+> Facebook even when the two values are blank, and Facebook answers
+> **"Invalid App ID"**. That redirect is not a connection; it only becomes one
+> once a real app ID and secret are present.
+
 ## 1. Create the app
 
 1. Open <https://developers.facebook.com/apps/> and sign in with the Facebook

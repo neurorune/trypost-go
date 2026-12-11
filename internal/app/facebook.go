@@ -29,10 +29,12 @@ func (s *Server) facebookConnect(w http.ResponseWriter, r *http.Request) {
 	}
 	sess := sessionFrom(r.Context())
 	s.rememberConnectTarget(r, sess)
+	// Match upstream: even an unconfigured instance redirects to Facebook's
+	// dialog. With an empty client_id Facebook answers "Invalid App ID", which
+	// is exactly what the original does; with credentials it shows the consent
+	// screen. Do not replace the redirect with a local error page.
 	if !s.facebookConfigured() {
-		s.connectFailure(w, r, "facebook",
-			"Facebook needs a Meta developer app. Add FACEBOOK_CLIENT_ID, FACEBOOK_CLIENT_SECRET and FACEBOOK_CLIENT_REDIRECT to the instance environment, then try again.")
-		return
+		s.log.Warn("facebook connect without app credentials; Facebook will reject the dialog")
 	}
 	state := newToken()
 	if sess != nil {
@@ -44,7 +46,8 @@ func (s *Server) facebookConnect(w http.ResponseWriter, r *http.Request) {
 	q.Set("redirect_uri", s.cfg.FacebookRedirect)
 	q.Set("state", state)
 	q.Set("response_type", "code")
-	q.Set("scope", "pages_show_list,pages_read_engagement,pages_manage_posts,business_management")
+	q.Set("auth_type", "rerequest")
+	q.Set("scope", "public_profile,pages_show_list,pages_read_engagement,pages_manage_posts,read_insights,business_management")
 	target := "https://www.facebook.com/" + facebookGraphVersion + "/dialog/oauth?" + q.Encode()
 	s.redirectExternal(w, r, target)
 }
