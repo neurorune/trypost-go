@@ -35,13 +35,15 @@ type Config struct {
 // would silently produce a broken instance.
 func Load() (Config, error) {
 	cfg := Config{
-		Addr:           env("TRYPOST_ADDR", ":8080"),
-		PublicURL:      strings.TrimRight(env("TRYPOST_PUBLIC_URL", "http://localhost:8080"), "/"),
-		DataDir:        env("TRYPOST_DATA_DIR", "data"),
-		AdminName:      env("TRYPOST_ADMIN_NAME", "Admin"),
-		AdminEmail:     strings.ToLower(strings.TrimSpace(os.Getenv("TRYPOST_ADMIN_EMAIL"))),
-		AdminPassword:  os.Getenv("TRYPOST_ADMIN_PASSWORD"),
-		SessionTTL:     30 * 24 * time.Hour,
+		Addr:          env("TRYPOST_ADDR", ":8080"),
+		PublicURL:     strings.TrimRight(env("TRYPOST_PUBLIC_URL", "http://localhost:8080"), "/"),
+		DataDir:       env("TRYPOST_DATA_DIR", "data"),
+		AdminName:     env("TRYPOST_ADMIN_NAME", "Admin"),
+		AdminEmail:    strings.ToLower(strings.TrimSpace(os.Getenv("TRYPOST_ADMIN_EMAIL"))),
+		AdminPassword: os.Getenv("TRYPOST_ADMIN_PASSWORD"),
+		// Laravel's default session lifetime, which the upstream instance
+		// uses. The cookie and the stored activity slide on every request.
+		SessionTTL:     120 * time.Minute,
 		MaxUploadBytes: int64(envInt("TRYPOST_MAX_UPLOAD_MB", 64)) << 20,
 	}
 

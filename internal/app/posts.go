@@ -1295,6 +1295,7 @@ func (s *Server) postCreate(w http.ResponseWriter, r *http.Request) {
 	if len(in.Destinations) > 1 {
 		groupID = newID()
 	}
+	_, requiresApproval, _ := s.workspaceMembership(r.Context(), u.ID, ws.ID)
 	now := nowISO()
 	for _, dest := range in.Destinations {
 		account, err := s.socialAccountByID(r.Context(), dest.SocialAccountID)
@@ -1335,6 +1336,14 @@ func (s *Server) postCreate(w http.ResponseWriter, r *http.Request) {
 		} else {
 			status = "draft"
 		}
+		// Members who need approval queue the post instead of scheduling it.
+		// It keeps its requested time so approving can schedule it as asked.
+		if requiresApproval && (status == "scheduled" || status == "publishing") {
+			if status == "publishing" {
+				scheduledAt = ""
+			}
+			status = "pending_approval"
+		}
 		meta := jsonString(dest.Meta)
 		if dest.Meta == nil {
 			meta = ""
@@ -1374,7 +1383,7 @@ func (s *Server) postUpdate(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	_ = u
+	_, requiresApproval, _ := s.workspaceMembership(r.Context(), u.ID, ws.ID)
 	p, err := s.postByID(r.Context(), r.PathValue("post"))
 	if err != nil || p.WorkspaceID != ws.ID {
 		http.NotFound(w, r)
@@ -1418,6 +1427,12 @@ func (s *Server) postUpdate(w http.ResponseWriter, r *http.Request) {
 			scheduledAt = in.ScheduledAt
 			scheduleMode = "custom"
 		}
+	}
+	if requiresApproval && (status == "scheduled" || status == "publishing") {
+		if status == "publishing" {
+			scheduledAt = ""
+		}
+		status = "pending_approval"
 	}
 	meta := p.Meta
 	if in.Meta != nil {

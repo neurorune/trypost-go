@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
 
 // --- members ----------------------------------------------------------------
@@ -182,7 +183,13 @@ func (s *Server) apiKeyRegenerate(w http.ResponseWriter, r *http.Request) {
 	plain := "tp_" + hashToken(newID())
 	_, _ = s.db.Exec(r.Context(), `UPDATE api_tokens SET token_hash = ?, updated_at = ? WHERE id = ? AND workspace_id = ? AND user_id = ?`,
 		hashToken(plain), nowISO(), id, ws.ID, u.ID)
-	flash(sessionFrom(r.Context()), plain, "plainToken")
+	if sess := sessionFrom(r.Context()); sess != nil {
+		if sess.Flash == nil {
+			sess.Flash = map[string]any{}
+		}
+		sess.Flash["plainToken"] = plain
+		sess.dirty = true
+	}
 	redirectBack(w, r, "/settings/workspace/api-keys")
 }
 
@@ -318,22 +325,57 @@ func (s *Server) postApprove(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	isAdmin, _, _ := s.workspaceMembership(r.Context(), u.ID, ws.ID)
+	if !isAdmin && ws.UserID != u.ID {
+		flash(sessionFrom(r.Context()), "You are not allowed to approve this post.", "danger")
+		redirectBack(w, r, "/schedule?tab=approvals")
+		return
+	}
+	id := r.PathValue("post")
+	p, err := s.postByID(r.Context(), id)
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	if p.Status != "pending_approval" {
+		flash(sessionFrom(r.Context()), "This post is not waiting for approval.", "danger")
+		redirectBack(w, r, "/schedule?tab=approvals")
+		return
+	}
 	now := nowISO()
+	status := "scheduled"
+	scheduledAt := p.ScheduledAt
+	if v := formOrJSONValue(r, "scheduled_at"); v != "" {
+		scheduledAt = v
+	}
+	if truthy(formOrJSONValue(r, "publish_now")) {
+		status = "publishing"
+		scheduledAt = ""
+	}
 	_, _ = s.db.Exec(r.Context(),
-		`UPDATE posts SET approved_at = ?, approved_by = ?, approval_queue_position = NULL, updated_at = ?
-		 WHERE id = ? AND workspace_id = ?`, now, u.ID, now, r.PathValue("post"), ws.ID)
+		`UPDATE posts SET status = ?, scheduled_at = ?, approved_at = ?, approved_by = ?,
+		        approval_queue_position = NULL, updated_at = ?
+		 WHERE id = ? AND workspace_id = ?`,
+		status, strOrNil(scheduledAt), now, u.ID, now, id, ws.ID)
 	flash(sessionFrom(r.Context()), "Post approved.", "success")
 	redirectBack(w, r, "/schedule?tab=approvals")
 }
 
 func (s *Server) postReject(w http.ResponseWriter, r *http.Request) {
-	_, ws, ok := s.workspaceContext(w, r)
+	u, ws, ok := s.workspaceContext(w, r)
 	if !ok {
+		return
+	}
+	isAdmin, _, _ := s.workspaceMembership(r.Context(), u.ID, ws.ID)
+	if !isAdmin && ws.UserID != u.ID {
+		flash(sessionFrom(r.Context()), "You are not allowed to review this post.", "danger")
+		redirectBack(w, r, "/schedule?tab=approvals")
 		return
 	}
 	now := nowISO()
 	_, _ = s.db.Exec(r.Context(),
-		`UPDATE posts SET status = 'draft', approval_requested_at = NULL, approval_requested_by = NULL,
+		`UPDATE posts SET status = 'draft', schedule_mode = NULL, approval_requested_at = NULL,
+		        approval_requested_by = NULL, approved_by = NULL, approved_at = NULL,
 		        approval_queue_position = NULL, updated_at = ?
 		 WHERE id = ? AND workspace_id = ?`, now, r.PathValue("post"), ws.ID)
 	flash(sessionFrom(r.Context()), "Post returned to drafts.", "success")
@@ -341,23 +383,93 @@ func (s *Server) postReject(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) postRecurrenceUpdate(w http.ResponseWriter, r *http.Request) {
-	_, ws, ok := s.workspaceContext(w, r)
+	u, ws, ok := s.workspaceContext(w, r)
 	if !ok {
 		return
 	}
 	id := r.PathValue("post")
-	interval := queryInt(r, "recurrence_interval", 0)
-	if v := formOrJSONValue(r, "recurrence_interval"); v != "" {
+	p, err := s.postByID(r.Context(), id)
+	if err != nil || p.WorkspaceID != ws.ID {
+		http.NotFound(w, r)
+		return
+	}
+	isAdmin, _, _ := s.workspaceMembership(r.Context(), u.ID, ws.ID)
+	if !isAdmin && ws.UserID != u.ID {
+		s.recurrenceError(w, r, map[string]string{"post": "You are not allowed to change this post."})
+		return
+	}
+
+	interval := atoiDefault(formOrJSONValue(r, "interval"), 0)
+	if v := formOrJSONValue(r, "recurrence_interval"); interval == 0 && v != "" {
 		interval = atoiDefault(v, 0)
 	}
-	frequency := formOrJSONValue(r, "recurrence_frequency")
+	frequency := formOrJSONValue(r, "frequency")
 	if frequency == "" {
-		frequency = "week"
+		frequency = formOrJSONValue(r, "recurrence_frequency")
 	}
+	times := atoiDefault(formOrJSONValue(r, "times"), 0)
+	if v := formOrJSONValue(r, "recurrence_remaining"); times == 0 && v != "" {
+		times = atoiDefault(v, 0)
+	}
+
+	errors := map[string]string{}
+	if interval < 1 || interval > 365 {
+		errors["interval"] = "The interval must be between 1 and 365."
+	}
+	if !containsString([]string{"day", "week", "month", "year"}, frequency) {
+		errors["frequency"] = "The selected frequency is invalid."
+	}
+	if times < 1 || times > 100 {
+		errors["times"] = "The times must be between 1 and 100."
+	}
+	if p.Status != "scheduled" || p.ScheduledAt == "" {
+		errors["post"] = "Only scheduled posts can repeat."
+	}
+	if len(errors) == 0 {
+		loc := time.UTC
+		if p.SocialAccountID != "" {
+			if account, err := s.socialAccountByID(r.Context(), p.SocialAccountID); err == nil && account.Timezone != "" {
+				if l, err := time.LoadLocation(account.Timezone); err == nil {
+					loc = l
+				}
+			}
+		}
+		if at, ok := parsePostTime(p.ScheduledAt); ok {
+			last := advanceOccurrence(at.In(loc), frequency, interval*times)
+			if last.After(time.Date(2037, 12, 31, 23, 59, 59, 0, time.UTC)) {
+				errors["times"] = "The series ends too far in the future."
+			}
+		}
+	}
+	if len(errors) > 0 {
+		s.recurrenceError(w, r, errors)
+		return
+	}
+
 	now := nowISO()
 	_, _ = s.db.Exec(r.Context(),
-		`UPDATE posts SET recurrence_interval = ?, recurrence_frequency = ?, updated_at = ? WHERE id = ? AND workspace_id = ?`,
-		strOrNil(itoa(interval)), frequency, now, id, ws.ID)
+		`UPDATE posts SET recurrence_interval = ?, recurrence_frequency = ?, recurrence_remaining = ?,
+		        recurrence_anchor_at = NULL, recurrence_origin_at = NULL, updated_at = ?
+		 WHERE id = ? AND workspace_id = ?`,
+		interval, frequency, times, now, id, ws.ID)
+	redirectBack(w, r, "/schedule?tab=queue")
+}
+
+func (s *Server) recurrenceError(w http.ResponseWriter, r *http.Request, errors map[string]string) {
+	message := "The given data was invalid."
+	for _, v := range errors {
+		message = v
+		break
+	}
+	if wantsJSON(r) {
+		w.Header().Set("X-Inertia", "true")
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"message": message, "errors": errors})
+		return
+	}
+	if sess := sessionFrom(r.Context()); sess != nil {
+		sess.Errors = errors
+	}
+	flash(sessionFrom(r.Context()), message, "danger")
 	redirectBack(w, r, "/schedule?tab=queue")
 }
 
@@ -367,7 +479,8 @@ func (s *Server) postRecurrenceDestroy(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	_, _ = s.db.Exec(r.Context(),
-		`UPDATE posts SET recurrence_interval = NULL, recurrence_frequency = NULL, recurrence_remaining = NULL, updated_at = ?
+		`UPDATE posts SET recurrence_interval = NULL, recurrence_frequency = NULL, recurrence_remaining = NULL,
+		        recurrence_anchor_at = NULL, recurrence_origin_at = NULL, updated_at = ?
 		 WHERE id = ? AND workspace_id = ?`, nowISO(), r.PathValue("post"), ws.ID)
 	redirectBack(w, r, "/schedule?tab=queue")
 }

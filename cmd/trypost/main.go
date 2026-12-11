@@ -97,6 +97,8 @@ func cmdServe() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	srv.StartPublishing(ctx)
+
 	errCh := make(chan error, 1)
 	go func() {
 		log.Info("listening", "addr", cfg.Addr, "db", cfg.DBDriver, "version", version)

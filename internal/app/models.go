@@ -56,6 +56,8 @@ type SocialAccount struct {
 	DisplayName     string
 	AvatarURL       string
 	Status          string
+	AccessToken     string
+	RefreshToken    string
 	TokenExpiresAt  string
 	Scopes          string
 	Meta            string
@@ -218,6 +220,7 @@ func (s *Server) socialAccountByID(ctx context.Context, id string) (*SocialAccou
 	err := s.db.QueryRow(ctx,
 		`SELECT id, workspace_id, platform, platform_user_id, COALESCE(username,''),
 		        COALESCE(display_name,''), COALESCE(avatar_url,''), status,
+		        COALESCE(access_token,''), COALESCE(refresh_token,''),
 		        COALESCE(token_expires_at,''), COALESCE(scopes,''), COALESCE(meta,''),
 		        COALESCE(error_message,''), COALESCE(disconnected_at,''), COALESCE(last_used_at,''),
 		        COALESCE(last_verified_at,''), COALESCE(timezone,'UTC'), COALESCE(posting_goal,''),
@@ -225,7 +228,8 @@ func (s *Server) socialAccountByID(ctx context.Context, id string) (*SocialAccou
 		        COALESCE(created_at,''), COALESCE(updated_at,'')
 		 FROM social_accounts WHERE id = ?`, id).
 		Scan(&a.ID, &a.WorkspaceID, &a.Platform, &a.PlatformUserID, &a.Username,
-			&a.DisplayName, &a.AvatarURL, &a.Status, &a.TokenExpiresAt, &a.Scopes, &a.Meta,
+			&a.DisplayName, &a.AvatarURL, &a.Status, &a.AccessToken, &a.RefreshToken,
+			&a.TokenExpiresAt, &a.Scopes, &a.Meta,
 			&a.ErrorMessage, &a.DisconnectedAt, &a.LastUsedAt, &a.LastVerifiedAt, &a.Timezone,
 			&a.PostingGoal, &a.PostingSchedule, &a.Position, &a.CreatedAt, &a.UpdatedAt)
 	if err != nil {

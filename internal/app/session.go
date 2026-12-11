@@ -20,21 +20,26 @@ const (
 // pieces of Laravel's session the Inertia protocol relies on: the authenticated
 // user, the CSRF token, flashed input errors and one-shot flash messages.
 type Session struct {
-	ID     string
-	UserID string
-	CSRF   string
-	Flash  map[string]any
-	Errors map[string]string
+	ID       string
+	UserID   string
+	CSRF     string
+	Flash    map[string]any
+	Errors   map[string]string
+	Remember bool
 
 	dirty bool
 }
 
 type sessionPayload struct {
-	UserID string            `json:"user_id,omitempty"`
-	CSRF   string            `json:"csrf"`
-	Flash  map[string]any    `json:"flash,omitempty"`
-	Errors map[string]string `json:"errors,omitempty"`
+	UserID   string            `json:"user_id,omitempty"`
+	CSRF     string            `json:"csrf"`
+	Flash    map[string]any    `json:"flash,omitempty"`
+	Errors   map[string]string `json:"errors,omitempty"`
+	Remember bool              `json:"remember,omitempty"`
 }
+
+// rememberTTL approximates Laravel's remember-me cookie lifetime.
+const rememberTTL = 5 * 365 * 24 * time.Hour
 
 func newToken() string {
 	var b [24]byte
@@ -52,24 +57,31 @@ func (s *Server) loadSession(ctx context.Context, r *http.Request) *Session {
 		err := s.db.QueryRow(ctx,
 			`SELECT payload, user_id, last_activity FROM sessions WHERE id = ?`, c.Value).
 			Scan(&payload, &userID, &lastActivity)
-		if err == nil && time.Since(time.Unix(lastActivity, 0)) < s.cfg.SessionTTL {
+		if err == nil {
 			var p sessionPayload
 			if json.Unmarshal([]byte(payload), &p) == nil {
-				sess := &Session{
-					ID:     c.Value,
-					UserID: p.UserID,
-					CSRF:   p.CSRF,
-					Flash:  p.Flash,
-					Errors: p.Errors,
+				ttl := s.cfg.SessionTTL
+				if p.Remember {
+					ttl = rememberTTL
 				}
-				if userID.Valid {
-					sess.UserID = userID.String
+				if time.Since(time.Unix(lastActivity, 0)) < ttl {
+					sess := &Session{
+						ID:       c.Value,
+						UserID:   p.UserID,
+						CSRF:     p.CSRF,
+						Flash:    p.Flash,
+						Errors:   p.Errors,
+						Remember: p.Remember,
+					}
+					if userID.Valid {
+						sess.UserID = userID.String
+					}
+					if sess.CSRF == "" {
+						sess.CSRF = newToken()
+						sess.dirty = true
+					}
+					return sess
 				}
-				if sess.CSRF == "" {
-					sess.CSRF = newToken()
-					sess.dirty = true
-				}
-				return sess
 			}
 		}
 	}
@@ -87,10 +99,11 @@ func (s *Server) saveSession(ctx context.Context, r *http.Request, sess *Session
 		return nil
 	}
 	payload, err := json.Marshal(sessionPayload{
-		UserID: sess.UserID,
-		CSRF:   sess.CSRF,
-		Flash:  sess.Flash,
-		Errors: sess.Errors,
+		UserID:   sess.UserID,
+		CSRF:     sess.CSRF,
+		Flash:    sess.Flash,
+		Errors:   sess.Errors,
+		Remember: sess.Remember,
 	})
 	if err != nil {
 		return err
@@ -140,13 +153,22 @@ func (s *Server) destroySession(ctx context.Context, sess *Session) {
 // regenerate gives an authenticated session a new identifier and CSRF token,
 // preventing session fixation across the privilege change.
 func (s *Server) regenerateSession(ctx context.Context, sess *Session) {
+	old := sess.ID
+	sess.ID = newToken()
 	sess.CSRF = newToken()
 	sess.dirty = true
+	if old != "" {
+		_, _ = s.db.Exec(ctx, `DELETE FROM sessions WHERE id = ?`, old)
+	}
 }
 
 func (s *Server) setSessionCookies(w http.ResponseWriter, sess *Session) {
 	secure := s.cfg.SecureCookies
-	maxAge := int(s.cfg.SessionTTL / time.Second)
+	ttl := s.cfg.SessionTTL
+	if sess != nil && sess.Remember {
+		ttl = rememberTTL
+	}
+	maxAge := int(ttl / time.Second)
 
 	replaceCookie(w.Header(), sessionCookie)
 	replaceCookie(w.Header(), csrfCookie)

@@ -486,6 +486,14 @@ func firstNonEmpty(values ...string) string {
 	return ""
 }
 
+func truthy(v string) bool {
+	switch strings.ToLower(strings.TrimSpace(v)) {
+	case "1", "true", "on", "yes":
+		return true
+	}
+	return false
+}
+
 func containsString(list []string, v string) bool {
 	for _, item := range list {
 		if item == v {

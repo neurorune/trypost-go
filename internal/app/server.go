@@ -94,7 +94,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	s.setSessionCookies(w, sess)
 
 	if !csrfValid(r, sess) {
-		http.Error(w, "CSRF token mismatch.", http.StatusRequestEntityTooLarge)
+		// Laravel answers a bad CSRF token with 419, a status Go has no
+		// constant for. The frontend keys off the number, not the text.
+		http.Error(w, "CSRF token mismatch.", 419)
 		return
 	}
 

@@ -135,7 +135,10 @@ func (s *Server) languages() any {
 func (s *Server) requireUser(w http.ResponseWriter, r *http.Request) (*User, bool) {
 	sess := sessionFrom(r.Context())
 	if sess == nil || sess.UserID == "" {
-		if isInertia(r) {
+		// Inertia can follow a redirect for a GET visit, but not for an
+		// XHR-style write, so those get 409 plus the location, matching the
+		// Inertia middleware upstream uses.
+		if isInertia(r) && r.Method != http.MethodGet && r.Method != http.MethodHead {
 			w.Header().Set("X-Inertia-Location", "/login")
 			w.WriteHeader(http.StatusConflict)
 			return nil, false

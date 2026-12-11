@@ -65,6 +65,7 @@ func (s *Server) loginSubmit(w http.ResponseWriter, r *http.Request) {
 	s.regenerateSession(r.Context(), sess)
 	sess.UserID = u.ID
 	sess.Errors = nil
+	sess.Remember = truthy(r.PostFormValue("remember"))
 	sess.dirty = true
 
 	target := "/schedule/calendar"
@@ -79,6 +80,7 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
 	s.destroySession(r.Context(), sess)
 	if sess != nil {
 		sess.UserID = ""
+		sess.Remember = false
 		sess.CSRF = newToken()
 		sess.dirty = true
 	}

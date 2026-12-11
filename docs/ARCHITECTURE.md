@@ -38,6 +38,7 @@ server-side session and are shared into every response. CSRF uses the
 | `internal/app/settings.go` | profile, workspace, members, webhooks, API keys |
 | `internal/app/media.go` | chunked uploads, imports, `/storage/...` |
 | `internal/app/connect.go` | Bluesky connect flow |
+| `internal/app/publisher.go` | due-post worker, platform publishing, recurrence |
 | `internal/app/actions*.go` | smaller action endpoints |
 | `internal/app/props.go`, `models.go` | shared Inertia resources |
 | `internal/app/inertia.go`, `session.go` | shell, props, sessions, CSRF |
@@ -57,8 +58,9 @@ under `<media>/medias/<uuid>.<ext>` and served at `/storage/medias/...`.
 ## Background work
 
 A small in-process worker polls for due posts, publishes them through the
-platform adapters, records results and retries with backoff. There is no Redis
-or separate queue process.
+platform adapters, records the result and schedules the next occurrence of a
+recurring post. There is no Redis or separate queue process. A post that
+cannot be published is marked failed with the platform's message.
 
 ## Scope
 
