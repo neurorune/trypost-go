@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"testing"
 	"time"
@@ -88,6 +89,74 @@ func TestPublishDueSchedulesNextOccurrence(t *testing.T) {
 	original, _ := s.postByID(ctx, "post1")
 	if original.RecurrenceInterval.Valid || original.RecurrenceFrequency != "" {
 		t.Fatalf("original still recurring: %v %q", original.RecurrenceInterval, original.RecurrenceFrequency)
+	}
+}
+
+func TestPublishDueMastodon(t *testing.T) {
+	var uploaded, posted bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/api/v2/media":
+			uploaded = true
+			if got := r.Header.Get("Authorization"); got != "Bearer token" {
+				t.Errorf("media auth = %q", got)
+			}
+			if err := r.ParseMultipartForm(1 << 20); err != nil {
+				t.Errorf("parse multipart: %v", err)
+			}
+			if _, _, err := r.FormFile("file"); err != nil {
+				t.Errorf("file part: %v", err)
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"id": "media1"})
+		case "/api/v1/statuses":
+			posted = true
+			_ = r.ParseForm()
+			if r.Form.Get("status") != "hello mastodon" {
+				t.Errorf("status = %q", r.Form.Get("status"))
+			}
+			if got := r.Form["media_ids[]"]; len(got) != 1 || got[0] != "media1" {
+				t.Errorf("media_ids = %v", got)
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"id": "status1", "url": "https://social.example/@u/1"})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	s := testServer(t)
+	ctx := context.Background()
+	if err := os.MkdirAll(filepath.Join(s.cfg.MediaDir, "medias"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(s.cfg.MediaDir, "medias", "pic.png"), []byte("png-bytes"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = s.db.Exec(ctx,
+		`INSERT INTO social_accounts (id, workspace_id, platform, platform_user_id, username, access_token, status, meta, timezone)
+		 VALUES (?,?,?,?,?,?,?,?,?)`,
+		"acc1", "ws1", "mastodon", "42", "alice", "token", "connected",
+		jsonString(map[string]any{"instance": srv.URL}), "UTC")
+	media := jsonString([]map[string]any{{
+		"id": "media1", "path": "medias/pic.png", "type": "image", "mime_type": "image/png",
+	}})
+	_, err := s.db.Exec(ctx,
+		`INSERT INTO posts (id, workspace_id, content, media, status, scheduled_at, publish_status, social_account_id)
+		 VALUES (?,?,?,?,?,?,?,?)`,
+		"post1", "ws1", "hello mastodon", media, "scheduled",
+		time.Now().Add(-time.Minute).UTC().Format(time.RFC3339), "pending", "acc1")
+	if err != nil {
+		t.Fatalf("insert post: %v", err)
+	}
+
+	s.publishDue(ctx)
+
+	if !uploaded || !posted {
+		t.Fatalf("uploaded = %v, posted = %v", uploaded, posted)
+	}
+	p, _ := s.postByID(ctx, "post1")
+	if p.Status != "published" || p.PlatformURL != "https://social.example/@u/1" {
+		t.Fatalf("status = %s, url = %q", p.Status, p.PlatformURL)
 	}
 }
 

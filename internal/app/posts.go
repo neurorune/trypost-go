@@ -1451,11 +1451,27 @@ func (s *Server) postUpdate(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
+	if status == "publishing" {
+		s.anchorRecurrence(r.Context(), p)
+	}
 	if in.LabelIDs != nil {
 		s.syncPostLabels(r.Context(), p.ID, in.LabelIDs, ws.ID)
 	}
 	flash(sessionFrom(r.Context()), "Post updated.", "success")
 	redirectBack(w, r, "/schedule")
+}
+
+// anchorRecurrence remembers which occurrence a publish-now consumed, so the
+// next post of the series keeps the original rhythm. It is only meaningful for
+// a post that carries a recurrence rule and still has its old scheduled time.
+func (s *Server) anchorRecurrence(ctx context.Context, p *Post) {
+	if p.RecurrenceFrequency == "" || !p.RecurrenceInterval.Valid ||
+		p.RecurrenceAnchorAt != "" || p.ScheduledAt == "" {
+		return
+	}
+	_, _ = s.db.Exec(ctx,
+		`UPDATE posts SET recurrence_anchor_at = ? WHERE id = ? AND recurrence_anchor_at IS NULL`,
+		p.ScheduledAt, p.ID)
 }
 
 func (s *Server) postSchedule(w http.ResponseWriter, r *http.Request) {
@@ -1466,6 +1482,16 @@ func (s *Server) postSchedule(w http.ResponseWriter, r *http.Request) {
 	p, err := s.postByID(r.Context(), r.PathValue("post"))
 	if err != nil || p.WorkspaceID != ws.ID {
 		http.NotFound(w, r)
+		return
+	}
+	if p.Status == "pending_approval" {
+		flash(sessionFrom(r.Context()), "This post is waiting for approval.", "danger")
+		redirectBack(w, r, "/schedule")
+		return
+	}
+	if blocksDeletion(p.Status) {
+		flash(sessionFrom(r.Context()), "This post can no longer be rescheduled.", "danger")
+		redirectBack(w, r, "/schedule")
 		return
 	}
 	var in struct {
@@ -1508,6 +1534,9 @@ func (s *Server) postSchedule(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		s.serverError(w, r, err)
 		return
+	}
+	if status == "publishing" {
+		s.anchorRecurrence(r.Context(), p)
 	}
 	flash(sessionFrom(r.Context()), "Schedule updated.", "success")
 	redirectBack(w, r, "/schedule")
