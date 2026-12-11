@@ -142,9 +142,7 @@ func (s *Server) facebookCallback(w http.ResponseWriter, r *http.Request) {
 	if sess.Flash == nil {
 		sess.Flash = map[string]any{}
 	}
-	if createdCount > 0 {
-		sess.Flash["connectedChannel"] = map[string]any{"accountId": firstID, "created": true}
-	}
+	sess.Flash["connectedChannel"] = map[string]any{"accountId": firstID, "created": createdCount > 0}
 	flash(sess, "Facebook connected.", "success")
 	sess.ConnectReconnect = ""
 	sess.ConnectReturnTo = ""
@@ -165,6 +163,32 @@ func (s *Server) facebookUserToken(ctx context.Context, code string) (string, er
 	}
 	if out.AccessToken == "" {
 		return "", fmt.Errorf("empty access token")
+	}
+	// The code exchange returns a short-lived user token. Page tokens derived
+	// from it would stop working within an hour, so extend it first; the Page
+	// tokens obtained from a long-lived user token stay valid for weeks.
+	long, err := s.facebookExtendToken(ctx, out.AccessToken)
+	if err != nil {
+		s.log.Warn("facebook long-lived token exchange", "err", err)
+		return out.AccessToken, nil
+	}
+	return long, nil
+}
+
+func (s *Server) facebookExtendToken(ctx context.Context, short string) (string, error) {
+	q := url.Values{}
+	q.Set("grant_type", "fb_exchange_token")
+	q.Set("client_id", s.cfg.FacebookClientID)
+	q.Set("client_secret", s.cfg.FacebookClientSecret)
+	q.Set("fb_exchange_token", short)
+	var out struct {
+		AccessToken string `json:"access_token"`
+	}
+	if err := s.facebookJSON(ctx, http.MethodGet, "oauth/access_token", q, &out); err != nil {
+		return "", err
+	}
+	if out.AccessToken == "" {
+		return "", fmt.Errorf("empty long-lived token")
 	}
 	return out.AccessToken, nil
 }
