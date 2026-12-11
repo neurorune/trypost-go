@@ -27,6 +27,13 @@ type Session struct {
 	Errors   map[string]string
 	Remember bool
 
+	MastodonInstance     string
+	MastodonClientID     string
+	MastodonClientSecret string
+	MastodonState        string
+	ConnectReturnTo      string
+	ConnectReconnect     string
+
 	dirty bool
 }
 
@@ -36,6 +43,13 @@ type sessionPayload struct {
 	Flash    map[string]any    `json:"flash,omitempty"`
 	Errors   map[string]string `json:"errors,omitempty"`
 	Remember bool              `json:"remember,omitempty"`
+
+	MastodonInstance     string `json:"mastodon_instance,omitempty"`
+	MastodonClientID     string `json:"mastodon_client_id,omitempty"`
+	MastodonClientSecret string `json:"mastodon_client_secret,omitempty"`
+	MastodonState        string `json:"mastodon_state,omitempty"`
+	ConnectReturnTo      string `json:"connect_return_to,omitempty"`
+	ConnectReconnect     string `json:"connect_reconnect,omitempty"`
 }
 
 // rememberTTL approximates Laravel's remember-me cookie lifetime.
@@ -72,6 +86,13 @@ func (s *Server) loadSession(ctx context.Context, r *http.Request) *Session {
 						Flash:    p.Flash,
 						Errors:   p.Errors,
 						Remember: p.Remember,
+
+						MastodonInstance:     p.MastodonInstance,
+						MastodonClientID:     p.MastodonClientID,
+						MastodonClientSecret: p.MastodonClientSecret,
+						MastodonState:        p.MastodonState,
+						ConnectReturnTo:      p.ConnectReturnTo,
+						ConnectReconnect:     p.ConnectReconnect,
 					}
 					if userID.Valid {
 						sess.UserID = userID.String
@@ -104,6 +125,13 @@ func (s *Server) saveSession(ctx context.Context, r *http.Request, sess *Session
 		Flash:    sess.Flash,
 		Errors:   sess.Errors,
 		Remember: sess.Remember,
+
+		MastodonInstance:     sess.MastodonInstance,
+		MastodonClientID:     sess.MastodonClientID,
+		MastodonClientSecret: sess.MastodonClientSecret,
+		MastodonState:        sess.MastodonState,
+		ConnectReturnTo:      sess.ConnectReturnTo,
+		ConnectReconnect:     sess.ConnectReconnect,
 	})
 	if err != nil {
 		return err
