@@ -26,13 +26,9 @@ func (s *Server) loginPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) loginSubmit(w http.ResponseWriter, r *http.Request) {
-	if err := r.ParseForm(); err != nil {
-		http.Error(w, "Invalid form submission.", http.StatusBadRequest)
-		return
-	}
 	sess := sessionFrom(r.Context())
-	email := strings.ToLower(strings.TrimSpace(r.PostFormValue("email")))
-	password := r.PostFormValue("password")
+	email := strings.ToLower(strings.TrimSpace(formOrJSONValue(r, "email")))
+	password := formOrJSONValue(r, "password")
 
 	if email == "" || password == "" {
 		errors := map[string]string{}
@@ -42,21 +38,17 @@ func (s *Server) loginSubmit(w http.ResponseWriter, r *http.Request) {
 		if password == "" {
 			errors["password"] = "The password field is required."
 		}
-		sess.Errors = errors
-		sess.dirty = true
-		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		s.loginError(w, r, errors)
 		return
 	}
 
 	u, err := s.userByEmail(r.Context(), email)
 	if err != nil || bcrypt.CompareHashAndPassword([]byte(u.Password), []byte(password)) != nil {
-		sess.Errors = map[string]string{"email": "These credentials do not match our records."}
-		sess.dirty = true
-		http.Redirect(w, r, "/login", http.StatusSeeOther)
+		s.loginError(w, r, map[string]string{"email": "These credentials do not match our records."})
 		return
 	}
 
-	if locale := r.PostFormValue("locale"); locale != "" {
+	if locale := formOrJSONValue(r, "locale"); locale != "" {
 		if _, err := s.db.Exec(r.Context(), `UPDATE users SET locale = ?, updated_at = ? WHERE id = ?`, locale, nowISO(), u.ID); err == nil {
 			u.Locale = locale
 		}
@@ -65,14 +57,35 @@ func (s *Server) loginSubmit(w http.ResponseWriter, r *http.Request) {
 	s.regenerateSession(r.Context(), sess)
 	sess.UserID = u.ID
 	sess.Errors = nil
-	sess.Remember = truthy(r.PostFormValue("remember"))
+	sess.Remember = truthy(formOrJSONValue(r, "remember"))
 	sess.dirty = true
 
 	target := "/schedule/calendar"
-	if next := r.PostFormValue("redirect"); strings.HasPrefix(next, "/") && !strings.HasPrefix(next, "//") {
+	if next := formOrJSONValue(r, "redirect"); strings.HasPrefix(next, "/") && !strings.HasPrefix(next, "//") {
 		target = next
 	}
 	http.Redirect(w, r, target, http.StatusSeeOther)
+}
+
+// loginError answers the Inertia <Form> the way Laravel does, with a 422 and
+// field errors, so the login page shows them without a round trip to /login.
+func (s *Server) loginError(w http.ResponseWriter, r *http.Request, errors map[string]string) {
+	if wantsJSON(r) {
+		message := "The given data was invalid."
+		for _, value := range errors {
+			message = value
+			break
+		}
+		w.Header().Set("X-Inertia", "true")
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{"message": message, "errors": errors})
+		return
+	}
+	sess := sessionFrom(r.Context())
+	if sess != nil {
+		sess.Errors = errors
+		sess.dirty = true
+	}
+	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }
 
 func (s *Server) logout(w http.ResponseWriter, r *http.Request) {

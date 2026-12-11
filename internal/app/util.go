@@ -1,6 +1,7 @@
 package app
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"html"
@@ -119,6 +120,10 @@ func decodeJSONBody(r *http.Request, dst any) error {
 		if existing, ok := r.Context().Value(jsonBodyCtxKey{}).(*jsonBodyCache); ok {
 			existing.body = body
 			existing.loaded = true
+		} else {
+			// Handlers often read several fields one at a time. Without the
+			// middleware's cache, put the body back so the next read works.
+			r.Body = io.NopCloser(bytes.NewReader(body))
 		}
 		if len(body) == 0 {
 			return io.ErrUnexpectedEOF

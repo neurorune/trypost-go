@@ -43,8 +43,8 @@ func (s *Server) blueskyConnectStore(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	identifier := strings.TrimSpace(r.PostFormValue("identifier"))
-	password := r.PostFormValue("password")
+	identifier := strings.TrimSpace(formOrJSONValue(r, "identifier"))
+	password := formOrJSONValue(r, "password")
 	if identifier == "" || password == "" {
 		sess := sessionFrom(r.Context())
 		if sess != nil {

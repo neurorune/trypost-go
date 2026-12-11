@@ -681,6 +681,9 @@ func (s *Server) feedUpdate(w http.ResponseWriter, r *http.Request) {
 	if _, exists := r.PostForm["rss_feed_collection_id"]; exists {
 		sets = append(sets, "rss_feed_collection_id = ?")
 		args = append(args, strOrNil(r.PostFormValue("rss_feed_collection_id")))
+	} else if v := formOrJSONValue(r, "rss_feed_collection_id"); v != "" {
+		sets = append(sets, "rss_feed_collection_id = ?")
+		args = append(args, v)
 	}
 	if len(sets) > 0 {
 		sets = append(sets, "updated_at = ?")
