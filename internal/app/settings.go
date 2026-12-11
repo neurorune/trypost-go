@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -814,6 +815,17 @@ func stringField(in map[string]any, key string) string {
 	switch v := in[key].(type) {
 	case string:
 		return strings.TrimSpace(v)
+	case float64:
+		return strconv.FormatFloat(v, 'f', -1, 64)
+	case int:
+		return strconv.Itoa(v)
+	case int64:
+		return strconv.FormatInt(v, 10)
+	case bool:
+		if v {
+			return "1"
+		}
+		return "0"
 	case []any:
 		if len(v) > 0 {
 			if s, ok := v[0].(string); ok {
