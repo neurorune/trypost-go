@@ -110,6 +110,10 @@ func (s *Server) publishPost(ctx context.Context, postID string) {
 		result, err = s.publishToMastodon(ctx, p, account)
 	case "facebook":
 		result, err = s.publishToFacebook(ctx, p, account)
+	case "instagram":
+		result, err = s.publishToInstagram(ctx, p, account)
+	case "instagram-facebook":
+		result, err = s.publishToInstagramFacebook(ctx, p, account)
 	default:
 		err = fmt.Errorf("publishing to %s is not configured on this instance", platformLabel(platform))
 	}
@@ -424,7 +428,7 @@ func (s *Server) blueskyImageEmbed(ctx context.Context, service, token string, m
 		if !item.IsImage() {
 			continue
 		}
-		data, contentType, err := s.readPostMedia(item)
+		data, contentType, err := s.readPostMedia(ctx, item)
 		if err != nil {
 			return nil, fmt.Errorf("Bluesky media: %v", err)
 		}
@@ -485,7 +489,7 @@ func (s *Server) publishToMastodon(ctx context.Context, p *Post, account *Social
 		if len(mediaIDs) >= 4 {
 			break
 		}
-		data, contentType, err := s.readPostMedia(item)
+		data, contentType, err := s.readPostMedia(ctx, item)
 		if err != nil {
 			return publishResult{}, fmt.Errorf("Mastodon media: %v", err)
 		}
@@ -646,24 +650,98 @@ func (m postMedia) AltText() string {
 	return stringField(m.Meta, "alt_text")
 }
 
-func (s *Server) readPostMedia(item postMedia) ([]byte, string, error) {
-	path := strings.TrimPrefix(filepath.Clean("/"+item.Path), "/")
-	if path == "" || strings.Contains(path, "..") {
+// readPostMedia loads the bytes a publisher must upload. Composer uploads live
+// under MediaDir, but posts created through the API or MCP may reference media
+// by URL only, so those are fetched on demand. A /storage URL that points back
+// at this instance is resolved to MediaDir instead of round-tripping over HTTP.
+func (s *Server) readPostMedia(ctx context.Context, item postMedia) ([]byte, string, error) {
+	path := s.postMediaPath(item)
+	if path != "" {
+		data, err := os.ReadFile(filepath.Join(s.cfg.MediaDir, path))
+		if err == nil {
+			contentType := item.MIMEType
+			if contentType == "" {
+				contentType = http.DetectContentType(data)
+			}
+			if ext := filepath.Ext(path); ext != "" && item.MIMEType == "" {
+				if mt := mime.TypeByExtension(ext); mt != "" {
+					contentType = mt
+				}
+			}
+			return data, contentType, nil
+		}
+		if !os.IsNotExist(err) {
+			return nil, "", fmt.Errorf("read %s: %v", item.Path, err)
+		}
+	}
+	raw := strings.TrimSpace(item.URL)
+	if strings.HasPrefix(raw, "http://") || strings.HasPrefix(raw, "https://") {
+		return s.fetchPostMediaURL(ctx, item, raw)
+	}
+	if path == "" {
 		return nil, "", fmt.Errorf("invalid media path")
 	}
-	full := filepath.Join(s.cfg.MediaDir, path)
-	data, err := os.ReadFile(full)
+	return nil, "", fmt.Errorf("read %s: file not found", item.Path)
+}
+
+// postMediaPath resolves the MediaDir-relative path, including media payloads
+// that only carry a /storage URL.
+func (s *Server) postMediaPath(item postMedia) string {
+	raw := strings.TrimSpace(item.Path)
+	if raw == "" {
+		u := strings.TrimSpace(item.URL)
+		switch {
+		case strings.HasPrefix(u, "/storage/"):
+			raw = strings.TrimPrefix(u, "/storage/")
+		case s.cfg.PublicURL != "":
+			base := strings.TrimRight(s.cfg.PublicURL, "/") + "/storage/"
+			if strings.HasPrefix(u, base) {
+				raw = strings.TrimPrefix(u, base)
+			}
+		}
+	}
+	if raw == "" {
+		return ""
+	}
+	path := strings.TrimPrefix(filepath.Clean("/"+raw), "/")
+	if path == "" || path == "." || strings.Contains(path, "..") {
+		return ""
+	}
+	return path
+}
+
+func (s *Server) fetchPostMediaURL(ctx context.Context, item postMedia, rawURL string) ([]byte, string, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
-		return nil, "", fmt.Errorf("read %s: %v", item.Path, err)
+		return nil, "", fmt.Errorf("media URL: %v", err)
+	}
+	req.Header.Set("User-Agent", "TryPost/1.0")
+	resp, err := (&http.Client{Timeout: 90 * time.Second}).Do(req)
+	if err != nil {
+		return nil, "", fmt.Errorf("media URL: %v", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return nil, "", fmt.Errorf("media URL: HTTP %d", resp.StatusCode)
+	}
+	kind := "image"
+	if item.IsVideo() {
+		kind = "video"
+	}
+	limit := mediaMaxBytes(kind)
+	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+	if err != nil {
+		return nil, "", fmt.Errorf("media URL: %v", err)
+	}
+	if int64(len(data)) > limit {
+		return nil, "", fmt.Errorf("media URL: file is larger than %d MB", limit/(1024*1024))
 	}
 	contentType := item.MIMEType
 	if contentType == "" {
-		contentType = http.DetectContentType(data)
+		contentType = strings.TrimSpace(strings.Split(resp.Header.Get("Content-Type"), ";")[0])
 	}
-	if ext := filepath.Ext(path); ext != "" {
-		if mt := mime.TypeByExtension(ext); mt != "" && item.MIMEType == "" {
-			contentType = mt
-		}
+	if contentType == "" || contentType == "application/octet-stream" {
+		contentType = http.DetectContentType(data)
 	}
 	return data, contentType, nil
 }

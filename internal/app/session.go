@@ -35,6 +35,8 @@ type Session struct {
 	ConnectReconnect     string
 	LoginRedirect        string
 	FacebookState        string
+	InstagramFBState     string
+	InstagramState       string
 
 	dirty bool
 }
@@ -54,6 +56,8 @@ type sessionPayload struct {
 	ConnectReconnect     string `json:"connect_reconnect,omitempty"`
 	LoginRedirect        string `json:"login_redirect,omitempty"`
 	FacebookState        string `json:"facebook_state,omitempty"`
+	InstagramFBState     string `json:"instagram_facebook_state,omitempty"`
+	InstagramState       string `json:"instagram_state,omitempty"`
 }
 
 // rememberTTL approximates Laravel's remember-me cookie lifetime.
@@ -99,6 +103,8 @@ func (s *Server) loadSession(ctx context.Context, r *http.Request) *Session {
 						ConnectReconnect:     p.ConnectReconnect,
 						LoginRedirect:        p.LoginRedirect,
 						FacebookState:        p.FacebookState,
+						InstagramFBState:     p.InstagramFBState,
+						InstagramState:       p.InstagramState,
 					}
 					if userID.Valid {
 						sess.UserID = userID.String
@@ -140,6 +146,8 @@ func (s *Server) saveSession(ctx context.Context, r *http.Request, sess *Session
 		ConnectReconnect:     sess.ConnectReconnect,
 		LoginRedirect:        sess.LoginRedirect,
 		FacebookState:        sess.FacebookState,
+		InstagramFBState:     sess.InstagramFBState,
+		InstagramState:       sess.InstagramState,
 	})
 	if err != nil {
 		return err

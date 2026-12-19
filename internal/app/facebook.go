@@ -19,6 +19,10 @@ import (
 // the app cannot ship credentials of its own.
 const facebookGraphVersion = "v25.0"
 
+// facebookGraphBase is a variable so tests can point the Graph client at an
+// httptest server. Production always uses Meta's endpoint.
+var facebookGraphBase = "https://graph.facebook.com/" + facebookGraphVersion + "/"
+
 func (s *Server) facebookConfigured() bool {
 	return s.cfg.FacebookClientID != "" && s.cfg.FacebookClientSecret != "" && s.cfg.FacebookRedirect != ""
 }
@@ -59,6 +63,16 @@ type facebookPage struct {
 	Tasks        []string
 	AvatarURL    string
 	InstagramBID string
+	Instagram    *instagramBusiness
+}
+
+// instagramBusiness is the professional account linked to a Facebook Page.
+// Pages without a linked Instagram account leave it nil.
+type instagramBusiness struct {
+	ID       string `json:"id"`
+	Username string `json:"username"`
+	Name     string `json:"name"`
+	Avatar   string `json:"profile_picture_url"`
 }
 
 func (s *Server) facebookCallback(w http.ResponseWriter, r *http.Request) {
@@ -84,13 +98,13 @@ func (s *Server) facebookCallback(w http.ResponseWriter, r *http.Request) {
 	}
 
 	ctx := r.Context()
-	token, err := s.facebookUserToken(ctx, code)
+	token, err := s.facebookUserToken(ctx, code, s.cfg.FacebookRedirect)
 	if err != nil {
 		s.log.Error("facebook token exchange", "err", err)
 		s.connectFailure(w, r, "facebook", "Facebook rejected the sign-in. Check the app redirect URI and try again.")
 		return
 	}
-	pages, err := s.facebookPages(ctx, token)
+	pages, err := s.facebookPages(ctx, token, false)
 	if err != nil {
 		s.log.Error("facebook pages", "err", err)
 		s.connectFailure(w, r, "facebook", "Facebook did not return any Pages this app can manage.")
@@ -152,28 +166,40 @@ func (s *Server) facebookCallback(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/channels/"+firstID+"/publish", http.StatusSeeOther)
 }
 
-func (s *Server) facebookUserToken(ctx context.Context, code string) (string, error) {
+// facebookCodeExchange trades an OAuth code for an access token and reports
+// the token's lifetime. Facebook Login for Business system-user tokens never
+// expire and come back with expires_in 0.
+func (s *Server) facebookCodeExchange(ctx context.Context, code, redirectURI string) (string, int64, error) {
 	q := url.Values{}
 	q.Set("client_id", s.cfg.FacebookClientID)
 	q.Set("client_secret", s.cfg.FacebookClientSecret)
-	q.Set("redirect_uri", s.cfg.FacebookRedirect)
+	q.Set("redirect_uri", redirectURI)
 	q.Set("code", code)
 	var out struct {
 		AccessToken string `json:"access_token"`
+		ExpiresIn   int64  `json:"expires_in"`
 	}
 	if err := s.facebookJSON(ctx, http.MethodGet, "oauth/access_token", q, &out); err != nil {
-		return "", err
+		return "", 0, err
 	}
 	if out.AccessToken == "" {
-		return "", fmt.Errorf("empty access token")
+		return "", 0, fmt.Errorf("empty access token")
+	}
+	return out.AccessToken, out.ExpiresIn, nil
+}
+
+func (s *Server) facebookUserToken(ctx context.Context, code, redirectURI string) (string, error) {
+	token, _, err := s.facebookCodeExchange(ctx, code, redirectURI)
+	if err != nil {
+		return "", err
 	}
 	// The code exchange returns a short-lived user token. Page tokens derived
 	// from it would stop working within an hour, so extend it first; the Page
 	// tokens obtained from a long-lived user token stay valid for weeks.
-	long, err := s.facebookExtendToken(ctx, out.AccessToken)
+	long, err := s.facebookExtendToken(ctx, token)
 	if err != nil {
 		s.log.Warn("facebook long-lived token exchange", "err", err)
-		return out.AccessToken, nil
+		return token, nil
 	}
 	return long, nil
 }
@@ -196,10 +222,14 @@ func (s *Server) facebookExtendToken(ctx context.Context, short string) (string,
 	return out.AccessToken, nil
 }
 
-func (s *Server) facebookPages(ctx context.Context, token string) ([]facebookPage, error) {
+func (s *Server) facebookPages(ctx context.Context, token string, instagramProfiles bool) ([]facebookPage, error) {
 	q := url.Values{}
 	q.Set("access_token", token)
-	q.Set("fields", "id,name,access_token,tasks,picture{url},instagram_business_account{id}")
+	fields := "id,name,access_token,tasks,picture{url},instagram_business_account{id}"
+	if instagramProfiles {
+		fields = "id,name,access_token,tasks,picture{url},instagram_business_account{id,username,name,profile_picture_url}"
+	}
+	q.Set("fields", fields)
 	q.Set("limit", "100")
 	var out struct {
 		Data []struct {
@@ -212,9 +242,7 @@ func (s *Server) facebookPages(ctx context.Context, token string) ([]facebookPag
 					URL string `json:"url"`
 				} `json:"data"`
 			} `json:"picture"`
-			InstagramBusinessAccount struct {
-				ID string `json:"id"`
-			} `json:"instagram_business_account"`
+			InstagramBusinessAccount *instagramBusiness `json:"instagram_business_account"`
 		} `json:"data"`
 	}
 	if err := s.facebookJSON(ctx, http.MethodGet, "me/accounts", q, &out); err != nil {
@@ -222,16 +250,27 @@ func (s *Server) facebookPages(ctx context.Context, token string) ([]facebookPag
 	}
 	pages := make([]facebookPage, 0, len(out.Data))
 	for _, p := range out.Data {
+		bid := ""
+		if p.InstagramBusinessAccount != nil {
+			bid = p.InstagramBusinessAccount.ID
+		}
 		pages = append(pages, facebookPage{
 			ID: p.ID, Name: p.Name, AccessToken: p.AccessToken, Tasks: p.Tasks,
-			AvatarURL: p.Picture.Data.URL, InstagramBID: p.InstagramBusinessAccount.ID,
+			AvatarURL: p.Picture.Data.URL, InstagramBID: bid,
+			Instagram: p.InstagramBusinessAccount,
 		})
 	}
 	return pages, nil
 }
 
 func (s *Server) facebookJSON(ctx context.Context, method, path string, form url.Values, dst any) error {
-	base := "https://graph.facebook.com/" + facebookGraphVersion + "/" + strings.TrimPrefix(path, "/")
+	return graphJSON(ctx, facebookGraphBase, "facebook", method, path, form, dst)
+}
+
+// graphJSON speaks to one Graph host. Facebook and Instagram Login share the
+// response shapes but not the host (graph.facebook.com vs graph.instagram.com).
+func graphJSON(ctx context.Context, graphBase, network, method, path string, form url.Values, dst any) error {
+	base := graphBase + strings.TrimPrefix(path, "/")
 	var req *http.Request
 	var err error
 	if method == http.MethodGet {
@@ -252,13 +291,13 @@ func (s *Server) facebookJSON(ctx context.Context, method, path string, form url
 	defer resp.Body.Close()
 	body, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return fmt.Errorf("facebook %s: %s %s", path, resp.Status, graphErrorText(body))
+		return fmt.Errorf("%s %s: %s %s", network, path, resp.Status, graphErrorText(body))
 	}
 	if dst == nil {
 		return nil
 	}
 	if err := json.Unmarshal(body, dst); err != nil {
-		return fmt.Errorf("facebook %s decode: %w", path, err)
+		return fmt.Errorf("%s %s decode: %w", network, path, err)
 	}
 	return nil
 }
@@ -268,9 +307,15 @@ func graphErrorText(body []byte) string {
 		Error struct {
 			Message string `json:"message"`
 		} `json:"error"`
+		ErrorMessage string `json:"error_message"`
 	}
-	if json.Unmarshal(body, &out) == nil && out.Error.Message != "" {
-		return out.Error.Message
+	if json.Unmarshal(body, &out) == nil {
+		if out.Error.Message != "" {
+			return out.Error.Message
+		}
+		if out.ErrorMessage != "" {
+			return out.ErrorMessage
+		}
 	}
 	text := strings.TrimSpace(string(body))
 	if len(text) > 200 {
@@ -297,7 +342,7 @@ func (s *Server) facebookGraphMultipart(ctx context.Context, path string, fields
 	if err := writer.Close(); err != nil {
 		return nil, err
 	}
-	base := "https://graph.facebook.com/" + facebookGraphVersion + "/" + strings.TrimPrefix(path, "/")
+	base := facebookGraphBase + strings.TrimPrefix(path, "/")
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base, &buf)
 	if err != nil {
 		return nil, err
@@ -358,7 +403,7 @@ func (s *Server) publishToFacebook(ctx context.Context, p *Post, account *Social
 }
 
 func (s *Server) facebookPublishPhoto(ctx context.Context, pageID, token, message string, item postMedia) (publishResult, error) {
-	data, mimeType, err := s.readPostMedia(item)
+	data, mimeType, err := s.readPostMedia(ctx, item)
 	if err != nil {
 		return publishResult{}, err
 	}
@@ -381,7 +426,7 @@ func (s *Server) facebookPublishPhoto(ctx context.Context, pageID, token, messag
 }
 
 func (s *Server) facebookPublishVideo(ctx context.Context, pageID, token, message string, item postMedia) (publishResult, error) {
-	data, mimeType, err := s.readPostMedia(item)
+	data, mimeType, err := s.readPostMedia(ctx, item)
 	if err != nil {
 		return publishResult{}, err
 	}
@@ -400,7 +445,7 @@ func (s *Server) facebookPublishVideo(ctx context.Context, pageID, token, messag
 func (s *Server) facebookPublishAlbum(ctx context.Context, pageID, token, message string, images []postMedia) (publishResult, error) {
 	attachments := make([]map[string]string, 0, len(images))
 	for _, item := range images {
-		data, mimeType, err := s.readPostMedia(item)
+		data, mimeType, err := s.readPostMedia(ctx, item)
 		if err != nil {
 			continue
 		}

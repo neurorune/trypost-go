@@ -36,6 +36,21 @@ type Config struct {
 	FacebookClientID     string
 	FacebookClientSecret string
 	FacebookRedirect     string
+
+	// InstagramFacebookConfigID selects a Facebook Login for Business
+	// configuration. Apps on Unified Login reject an explicit scope list, so
+	// the OAuth dialog must carry config_id instead. It is optional: without
+	// it the Instagram flow falls back to the classic scope parameter.
+	InstagramFacebookConfigID string
+
+	// InstagramClientID / InstagramClientSecret are the "Instagram app ID" and
+	// "Instagram app secret" from Instagram API with Instagram Login. They are
+	// not the Facebook app credentials: Meta rejects a Facebook-only app ID
+	// with "Invalid platform app".
+	InstagramClientID     string
+	InstagramClientSecret string
+	InstagramRedirect     string
+	InstagramScopes       string
 }
 
 // Load reads configuration from the environment and fails fast on values that
@@ -56,6 +71,13 @@ func Load() (Config, error) {
 		FacebookClientID:     strings.TrimSpace(os.Getenv("FACEBOOK_CLIENT_ID")),
 		FacebookClientSecret: strings.TrimSpace(os.Getenv("FACEBOOK_CLIENT_SECRET")),
 		FacebookRedirect:     strings.TrimSpace(os.Getenv("FACEBOOK_CLIENT_REDIRECT")),
+
+		InstagramFacebookConfigID: strings.TrimSpace(os.Getenv("INSTAGRAM_FACEBOOK_CONFIG_ID")),
+
+		InstagramClientID:     strings.TrimSpace(os.Getenv("INSTAGRAM_CLIENT_ID")),
+		InstagramClientSecret: strings.TrimSpace(os.Getenv("INSTAGRAM_CLIENT_SECRET")),
+		InstagramRedirect:     strings.TrimSpace(os.Getenv("INSTAGRAM_CLIENT_REDIRECT")),
+		InstagramScopes:       strings.TrimSpace(os.Getenv("INSTAGRAM_SCOPES")),
 	}
 
 	cfg.MediaDir = env("TRYPOST_MEDIA_DIR", filepath.Join(cfg.DataDir, "media"))
@@ -66,6 +88,12 @@ func Load() (Config, error) {
 	cfg.SecureCookies = strings.HasPrefix(cfg.PublicURL, "https://")
 	if cfg.FacebookRedirect == "" {
 		cfg.FacebookRedirect = cfg.PublicURL + "/accounts/facebook/callback"
+	}
+	if cfg.InstagramRedirect == "" {
+		cfg.InstagramRedirect = cfg.PublicURL + "/accounts/instagram/callback"
+	}
+	if cfg.InstagramScopes == "" {
+		cfg.InstagramScopes = instagramLoginScopes
 	}
 
 	var err error

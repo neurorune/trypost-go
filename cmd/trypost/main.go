@@ -5,12 +5,14 @@ package main
 import (
 	"context"
 	"errors"
+	"flag"
 	"fmt"
 	"io/fs"
 	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -36,6 +38,8 @@ func run(args []string) error {
 	switch command {
 	case "serve":
 		return cmdServe()
+	case "reset-posts":
+		return cmdResetPosts(args[1:])
 	case "version", "-v", "--version":
 		fmt.Println(version)
 		return nil
@@ -53,6 +57,7 @@ func usage() {
 
 Usage:
   trypost serve            run the web application
+  trypost reset-posts      empty posts, post labels, notes and uploaded media
   trypost version
 
 Environment:
@@ -66,6 +71,57 @@ Environment:
   TRYPOST_ADMIN_EMAIL      first admin email
   TRYPOST_ADMIN_PASSWORD   first admin password
 `)
+}
+
+func cmdResetPosts(args []string) error {
+	fs := flag.NewFlagSet("reset-posts", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	yes := fs.Bool("yes", false, "skip the confirmation prompt")
+	keepMedia := fs.Bool("keep-media", false, "keep uploaded media rows and files")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	cfg, err := app.Load()
+	if err != nil {
+		return err
+	}
+	if !*yes {
+		fmt.Fprint(os.Stderr, "This deletes every post (draft, scheduled, published, failed),\n"+
+			"their labels, notes and reactions, and uploaded media that no idea uses.\n"+
+			"Channels, workspaces, labels and ideas are kept.\n"+
+			"Type \"reset\" to continue: ")
+		var answer string
+		if _, err := fmt.Fscanln(os.Stdin, &answer); err != nil || strings.ToLower(strings.TrimSpace(answer)) != "reset" {
+			return errors.New("aborted")
+		}
+	}
+
+	db, err := app.Open(cfg.DBDriver, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	summary, err := app.ResetPosts(ctx, db, cfg, app.ResetPostsOptions{KeepMedia: *keepMedia})
+	if err != nil {
+		return err
+	}
+
+	fmt.Printf("Deleted %d posts, %d labels, %d notes and %d reactions.\n",
+		summary.Posts, summary.PostLabels, summary.PostNotes, summary.PostNoteReactions)
+	if !*keepMedia {
+		fmt.Printf("Removed %d uploaded media files (%.1f MB).\n",
+			summary.MediaFiles, float64(summary.MediaBytes)/(1024*1024))
+	}
+	if summary.Vacuumed {
+		fmt.Println("Database compacted.")
+	} else if summary.VacuumError != "" {
+		fmt.Fprintf(os.Stderr, "warning: posts were reset but the database could not be compacted: %s\n", summary.VacuumError)
+	}
+	return nil
 }
 
 func cmdServe() error {

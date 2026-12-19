@@ -100,11 +100,37 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	applyMethodOverride(r)
+
 	rec := &statusWriter{ResponseWriter: w, status: http.StatusOK, srv: s, sess: sess}
 	s.handler.ServeHTTP(rec, r)
 
 	if err := s.saveSession(r.Context(), r, sess); err != nil {
 		s.log.Error("save session", "err", err)
+	}
+}
+
+// applyMethodOverride mirrors Laravel's method spoofing. The generated
+// Inertia <Form> helpers submit a POST whose real verb is in `_method` in the
+// query string; classic HTML forms put it in the body. Without this, forms
+// such as the workspace settings form hit a route registered only for PUT and
+// Go's ServeMux answers 405.
+func applyMethodOverride(r *http.Request) {
+	if r.Method != http.MethodPost {
+		return
+	}
+	method := strings.ToUpper(strings.TrimSpace(r.URL.Query().Get("_method")))
+	if method == "" {
+		method = strings.ToUpper(strings.TrimSpace(r.Header.Get("X-HTTP-Method-Override")))
+	}
+	if method == "" && strings.HasPrefix(r.Header.Get("Content-Type"), "application/x-www-form-urlencoded") {
+		if r.ParseForm() == nil {
+			method = strings.ToUpper(strings.TrimSpace(r.PostForm.Get("_method")))
+		}
+	}
+	switch method {
+	case http.MethodPut, http.MethodPatch, http.MethodDelete:
+		r.Method = method
 	}
 }
 
@@ -447,6 +473,7 @@ func (s *Server) routes() http.Handler {
 	mux.HandleFunc("POST /media/chunked", s.mediaUpload)
 	mux.HandleFunc("POST /media/imports", s.mediaImport)
 	mux.HandleFunc("GET /media/imports/{import}", s.mediaImportShow)
+	mux.HandleFunc("GET /media", s.mediaLibraryPage)
 	mux.HandleFunc("POST /api/v1/posts/link-preview/media", s.mediaImport)
 	mux.HandleFunc("POST /posts/link-preview/media", s.mediaImport)
 	mux.HandleFunc("GET /storage/{path...}", s.mediaServe)

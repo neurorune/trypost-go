@@ -75,6 +75,14 @@ TRYPOST_PUBLIC_URL=http://localhost:8080 \
 
 MariaDB is the canonical SQL dialect, and the schema uses its naming. SQLite and PostgreSQL receive the same statements through a thin placeholder rewriter.
 
+### Agents and post maintenance
+
+Agents that generate images must upload them with the MCP `upload-media` tool
+and attach the returned `path`/`url` to the post; base64 must not go into
+`posts.media`. To empty the post tables (for example after a test batch), run
+`./scripts/reset-posts.sh`. Both workflows are documented in
+[docs/AGENT_POSTS.md](docs/AGENT_POSTS.md).
+
 ## Layout
 
 ```

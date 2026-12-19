@@ -233,3 +233,53 @@ func TestPublishDueBluesky(t *testing.T) {
 		t.Fatalf("platform_url = %q", p.PlatformURL)
 	}
 }
+
+func TestReadPostMediaFetchesRemoteURL(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/jpeg")
+		_, _ = w.Write([]byte("remote-bytes"))
+	}))
+	defer srv.Close()
+
+	s := testServer(t)
+	data, contentType, err := s.readPostMedia(context.Background(), postMedia{
+		Type: "image",
+		URL:  srv.URL + "/photo.jpg",
+	})
+	if err != nil {
+		t.Fatalf("read: %v", err)
+	}
+	if string(data) != "remote-bytes" || contentType != "image/jpeg" {
+		t.Fatalf("data/type = %q/%q", data, contentType)
+	}
+}
+
+func TestReadPostMediaResolvesLocalStorageURL(t *testing.T) {
+	s := testServer(t)
+	path := filepath.Join(s.cfg.MediaDir, "medias", "local.jpg")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("local-bytes"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	data, contentType, err := s.readPostMedia(context.Background(), postMedia{
+		Type:     "image",
+		URL:      "/storage/medias/local.jpg",
+		MIMEType: "image/jpeg",
+	})
+	if err != nil {
+		t.Fatalf("read: %v", err)
+	}
+	if string(data) != "local-bytes" || contentType != "image/jpeg" {
+		t.Fatalf("data/type = %q/%q", data, contentType)
+	}
+}
+
+func TestReadPostMediaRejectsEmptyMedia(t *testing.T) {
+	s := testServer(t)
+	if _, _, err := s.readPostMedia(context.Background(), postMedia{Type: "image"}); err == nil {
+		t.Fatal("expected an error for media without a path or URL")
+	}
+}

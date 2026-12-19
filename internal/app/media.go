@@ -57,6 +57,84 @@ func mediaKindOf(mimeType, name string) string {
 	return "document"
 }
 
+// corruptMediaError is the one message an agent sees when an upload is
+// mangled, so it names the usual cause: base64 that was cut short or pasted
+// through something that re-encoded it.
+func corruptMediaError(reason error) error {
+	if reason != nil {
+		return fmt.Errorf("the file is corrupt (%v); upload the original bytes, and do not send truncated or re-encoded base64", reason)
+	}
+	return fmt.Errorf("the file is corrupt; upload the original bytes, and do not send truncated or re-encoded base64")
+}
+
+// validateMediaBytes rejects data that only looks like media. A truncated
+// base64 payload keeps a valid PNG header, so a header check passes while the
+// pixels are cut off and the platform shows a broken image.
+func validateMediaBytes(mimeType string, data []byte) error {
+	if len(data) == 0 {
+		return fmt.Errorf("the file is empty")
+	}
+	mimeType = strings.ToLower(strings.TrimSpace(strings.Split(mimeType, ";")[0]))
+	switch {
+	case strings.HasPrefix(mimeType, "image/"):
+		switch mimeType {
+		case "image/png", "image/jpeg", "image/gif":
+			if _, _, err := image.Decode(bytes.NewReader(data)); err != nil {
+				return corruptMediaError(err)
+			}
+		case "image/webp":
+			if !bytes.HasPrefix(data, []byte("RIFF")) || len(data) < 12 || string(data[8:12]) != "WEBP" {
+				return corruptMediaError(nil)
+			}
+		case "image/heic", "image/heif", "image/avif":
+			if !isISOBMFF(data) {
+				return corruptMediaError(nil)
+			}
+		}
+	case mimeType == "video/mp4" || mimeType == "video/quicktime":
+		if !isISOBMFF(data) {
+			return corruptMediaError(nil)
+		}
+	case mimeType == "video/webm":
+		if len(data) < 4 || !bytes.Equal(data[:4], []byte{0x1a, 0x45, 0xdf, 0xa3}) {
+			return corruptMediaError(nil)
+		}
+	}
+	return nil
+}
+
+// validateMediaFile is validateMediaBytes for an upload still on disk. Videos
+// only need their header, so a large file is not read twice.
+func validateMediaFile(mimeType, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	head := make([]byte, 32)
+	n, _ := io.ReadFull(f, head)
+	head = head[:n]
+	if strings.HasPrefix(strings.ToLower(mimeType), "image/") {
+		if _, err := f.Seek(0, io.SeekStart); err != nil {
+			return err
+		}
+		switch mimeType {
+		case "image/png", "image/jpeg", "image/gif":
+			if _, _, err := image.Decode(f); err != nil {
+				return corruptMediaError(err)
+			}
+			return nil
+		}
+	}
+	return validateMediaBytes(mimeType, head)
+}
+
+// isISOBMFF reports whether data starts with an ISO base media file box, which
+// MP4, MOV, HEIC and AVIF files all do.
+func isISOBMFF(data []byte) bool {
+	return len(data) >= 12 && string(data[4:8]) == "ftyp"
+}
+
 func mediaMaxBytes(kind string) int64 {
 	switch kind {
 	case "image":
@@ -209,6 +287,26 @@ func (s *Server) mediaUpload(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	mimeType = strings.TrimSpace(strings.Split(mimeType, ";")[0])
+	kind = mediaKindOf(mimeType, fileName)
+	if kind != "image" && kind != "video" {
+		_ = os.Remove(chunkPath)
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{
+			"message": "Only images and videos can be uploaded.",
+			"errors":  map[string]any{"file": []string{"Only images and videos can be uploaded."}},
+		})
+		return
+	}
+	if err := validateMediaFile(mimeType, chunkPath); err != nil {
+		// Do not keep the bad bytes: an incomplete upload would be adopted by
+		// the composer and published as a broken image.
+		_ = os.Remove(chunkPath)
+		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]any{
+			"message": err.Error(),
+			"errors":  map[string]any{"file": []string{err.Error()}},
+		})
+		return
+	}
 	meta := map[string]any{}
 	if d, err := strconv.ParseFloat(strings.TrimSpace(r.Header.Get("X-Media-Duration")), 64); err == nil && d >= 0 && d <= 86400 {
 		meta["duration"] = d
@@ -224,7 +322,11 @@ func (s *Server) mediaUpload(w http.ResponseWriter, r *http.Request) {
 	}
 
 	id := newID()
-	path := "medias/" + id + strings.ToLower(filepath.Ext(fileName))
+	ext := strings.ToLower(filepath.Ext(fileName))
+	if ext == "" || len(ext) > 6 {
+		ext = extensionForMime(mimeType)
+	}
+	path := "medias/" + id + ext
 	dst := filepath.Join(s.cfg.MediaDir, filepath.FromSlash(path))
 	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 		s.serverError(w, r, err)
@@ -377,6 +479,9 @@ func (s *Server) downloadRemoteMedia(r *http.Request, workspaceID, remoteURL str
 	if kind != "image" && kind != "video" {
 		return nil, "type_not_allowed"
 	}
+	if err := validateMediaBytes(mimeType, data); err != nil {
+		return nil, "corrupt"
+	}
 	ext := strings.ToLower(filepath.Ext(remoteURL))
 	if ext == "" || len(ext) > 6 {
 		ext = extensionForMime(mimeType)
@@ -416,6 +521,139 @@ func (s *Server) downloadRemoteMedia(r *http.Request, workspaceID, remoteURL str
 		OriginalFilename: strings.ToLower(name), MimeType: mimeType, Size: int64(len(data)),
 		Meta: metaJSON, UploadToken: uploadToken, CreatedAt: now,
 	}, ""
+}
+
+// storeMediaBytes writes already-decoded bytes as an uploads row. The MCP
+// upload-media tool uses it for images an agent generated or downloaded, so
+// they live under /storage like composer uploads instead of relying on a
+// third-party URL that may expire before the post is published.
+func (s *Server) storeMediaBytes(ctx context.Context, workspaceID string, data []byte, fileName, mimeType string) (*mediaRow, error) {
+	if len(data) == 0 {
+		return nil, fmt.Errorf("the file is empty")
+	}
+	dir := filepath.Join(s.cfg.MediaDir, "chunks")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	tmp := filepath.Join(dir, "upload-"+newID())
+	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+		return nil, err
+	}
+	defer os.Remove(tmp)
+	return s.storeMediaFile(ctx, workspaceID, tmp, fileName, mimeType)
+}
+
+// storeMediaFile adopts a file that already exists on disk as an uploads row
+// and moves it under MediaDir. A chat client cannot attach a file to an MCP
+// tool call, so upload-media may stream base64 chunks into a temporary file
+// and hand the finished file to this function.
+func (s *Server) storeMediaFile(ctx context.Context, workspaceID, srcPath, fileName, mimeType string) (*mediaRow, error) {
+	fileName = strings.ToLower(filepath.Base(strings.TrimSpace(fileName)))
+	if fileName == "" || fileName == "." || fileName == "/" || fileName == ".." {
+		fileName = "upload"
+	}
+	info, err := os.Stat(srcPath)
+	if err != nil {
+		return nil, err
+	}
+	if info.IsDir() {
+		return nil, fmt.Errorf("the upload is not a file")
+	}
+	head := make([]byte, 512)
+	f, err := os.Open(srcPath)
+	if err != nil {
+		return nil, err
+	}
+	n, _ := f.Read(head)
+	_ = f.Close()
+	sniffed := strings.TrimSpace(strings.Split(http.DetectContentType(head[:n]), ";")[0])
+	declared := strings.TrimSpace(strings.Split(mimeType, ";")[0])
+	switch {
+	case strings.HasPrefix(sniffed, "image/"), strings.HasPrefix(sniffed, "video/"):
+		// The bytes win: agents often label a re-encoded file with the wrong
+		// extension or MIME type, and a mislabeled file publishes badly.
+		mimeType = sniffed
+	case declared != "" && declared != "application/octet-stream":
+		mimeType = declared
+	default:
+		mimeType = sniffed
+	}
+	kind := mediaKindOf(mimeType, fileName)
+	if kind != "image" && kind != "video" {
+		return nil, fmt.Errorf("only images and videos can be published")
+	}
+	if info.Size() > mediaMaxBytes(kind) {
+		return nil, fmt.Errorf("the file may not be greater than %d MB", mediaMaxBytes(kind)/(1024*1024))
+	}
+	if err := validateMediaFile(mimeType, srcPath); err != nil {
+		return nil, err
+	}
+	ext := extensionForMime(mimeType)
+	if ext == "" || ext == ".bin" {
+		ext = strings.ToLower(filepath.Ext(fileName))
+	}
+	if ext == "" || len(ext) > 6 {
+		ext = ".bin"
+	}
+	id := newID()
+	path := "medias/" + id + ext
+	dst := filepath.Join(s.cfg.MediaDir, filepath.FromSlash(path))
+	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		return nil, err
+	}
+	if err := moveFile(srcPath, dst); err != nil {
+		return nil, err
+	}
+	meta := map[string]any{}
+	if kind == "image" {
+		if f, err := os.Open(dst); err == nil {
+			if cfg, _, err := image.DecodeConfig(f); err == nil {
+				meta["width"] = cfg.Width
+				meta["height"] = cfg.Height
+			}
+			_ = f.Close()
+		}
+	}
+	now := nowISO()
+	metaJSON := jsonString(meta)
+	uploadToken := newID()
+	_, err = s.db.Exec(ctx,
+		`INSERT INTO medias (id, workspace_id, collection, type, path, original_filename, mime_type, size, order_index, meta, upload_token, created_at, updated_at)
+		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+		id, workspaceID, "uploads", kind, path, fileName, mimeType, info.Size(), 0, metaJSON, uploadToken, now, now)
+	if err != nil {
+		_ = os.Remove(dst)
+		return nil, err
+	}
+	return &mediaRow{
+		ID: id, WorkspaceID: workspaceID, Collection: "uploads", Type: kind, Path: path,
+		OriginalFilename: fileName, MimeType: mimeType, Size: info.Size(),
+		Meta: metaJSON, UploadToken: uploadToken, CreatedAt: now,
+	}, nil
+}
+
+// moveFile renames src to dst and falls back to a copy across devices.
+func moveFile(src, dst string) error {
+	if err := os.Rename(src, dst); err == nil {
+		return nil
+	}
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.Create(dst)
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(out, in); err != nil {
+		_ = out.Close()
+		return err
+	}
+	if err := out.Close(); err != nil {
+		return err
+	}
+	return os.Remove(src)
 }
 
 func (s *Server) mediaImportShow(w http.ResponseWriter, r *http.Request) {

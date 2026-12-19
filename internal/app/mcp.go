@@ -2,10 +2,15 @@ package app
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"os"
+	"path"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -195,7 +200,7 @@ func (s *Server) mcpHandle(r *http.Request, req *mcpRequest) *mcpResponse {
 	}
 }
 
-const mcpInstructions = "TryPost is a social media scheduling platform. Use these tools to read and manage posts, ideas, channels, labels, signatures, webhooks and analytics in the current workspace. Times are UTC. Call list-content-types before choosing a content_type. Tools that write need an API key created under Settings / Workspace / API keys, sent as `Authorization: Bearer tp_...`."
+const mcpInstructions = "TryPost is a social media scheduling platform. Use these tools to read and manage posts, ideas, channels, labels, signatures, webhooks and analytics in the current workspace. Times are UTC. Call list-content-types before choosing a content_type. If the user uploaded an image through the web app, call list-media and attach the returned path/url to the post, so no file bytes pass through the model. Otherwise call upload-media with the whole base64 payload in one call, or pass a public url; if a call is cut off, resend the remainder with upload_id and offset until done is true. Tools that write need an API key created under Settings / Workspace / API keys, sent as `Authorization: Bearer tp_...`."
 
 func schema(props map[string]any, required ...string) map[string]any {
 	if props == nil {
@@ -328,6 +333,116 @@ func (s *Server) mcpTools() []mcpToolDef {
 					return nil, err
 				}
 				return s.postCard(ctx, post, nil), nil
+			},
+		},
+		{
+			mcpTool: mcpTool{Name: "upload-media", Description: "Upload an image or video and return the media object to put in a post's media array. If the user uploaded the file through the web app, find it with list-media instead. Otherwise send the base64 in one call with data, total_size and file_name; if that call gets cut off, send the rest in chunks by repeating with upload_id, offset and the next data until done is true. If the file already has a public URL, pass url and send no bytes. data is base64, optionally a data: URL, and must not be abbreviated.", InputSchema: schema(map[string]any{
+				"url":        strProp("Public http(s) URL to download. Use this instead of data when a link exists."),
+				"data":       strProp("Base64 bytes, optionally a data: URL. Send the whole file at once unless the call is cut off."),
+				"file_name":  strProp("File name with extension, for example photo.png. Ignored after the first chunk."),
+				"total_size": numProp("Whole file size in bytes. Optional for a single call; required with upload_id and offset."),
+				"upload_id":  strProp("Only for a chunked retry; returned by the interrupted call."),
+				"offset":     numProp("Only for a chunked retry; the number of bytes already received."),
+			})},
+			handler: func(ctx context.Context, p *apiPrincipal, args map[string]any) (any, error) {
+				rawURL := strings.TrimSpace(argString(args, "url"))
+				rawData := strings.TrimSpace(argString(args, "data"))
+				fileName := strings.TrimSpace(argString(args, "file_name"))
+				totalSize := argInt(args, "total_size")
+				offset := argInt(args, "offset")
+				uploadID := strings.TrimSpace(argString(args, "upload_id"))
+				if (rawURL == "") == (rawData == "") {
+					return nil, fmt.Errorf("send either url or data, not both")
+				}
+				if totalSize > 0 {
+					return s.mcpUploadChunk(ctx, p, uploadID, fileName, rawData, offset, totalSize)
+				}
+				var data []byte
+				var mimeType string
+				if rawURL != "" {
+					if !strings.HasPrefix(rawURL, "http://") && !strings.HasPrefix(rawURL, "https://") {
+						return nil, fmt.Errorf("url must start with http:// or https://")
+					}
+					req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+					if err != nil {
+						return nil, fmt.Errorf("download media: %v", err)
+					}
+					req.Header.Set("User-Agent", "TryPost/1.0")
+					resp, err := (&http.Client{Timeout: 90 * time.Second}).Do(req)
+					if err != nil {
+						return nil, fmt.Errorf("download media: %v", err)
+					}
+					defer resp.Body.Close()
+					if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+						return nil, fmt.Errorf("download media: HTTP %d", resp.StatusCode)
+					}
+					limit := s.cfg.MaxUploadBytes
+					if limit <= 0 {
+						limit = 64 << 20
+					}
+					data, err = io.ReadAll(io.LimitReader(resp.Body, limit+1))
+					if err != nil {
+						return nil, fmt.Errorf("download media: %v", err)
+					}
+					if int64(len(data)) > limit {
+						return nil, fmt.Errorf("download media: file is larger than %d MB", limit/(1024*1024))
+					}
+					mimeType = strings.TrimSpace(strings.Split(resp.Header.Get("Content-Type"), ";")[0])
+					if fileName == "" {
+						if u, err := url.Parse(rawURL); err == nil {
+							fileName = path.Base(u.Path)
+						}
+					}
+				} else {
+					decoded, declared, err := decodeBase64Payload(rawData)
+					if err != nil {
+						return nil, err
+					}
+					data, mimeType = decoded, declared
+				}
+				m, err := s.storeMediaBytes(ctx, p.Workspace.ID, data, fileName, mimeType)
+				if err != nil {
+					return nil, err
+				}
+				out := s.mediaJSON(m)
+				out["done"] = true
+				return out, nil
+			},
+		},
+		{
+			mcpTool: mcpTool{Name: "list-media", Description: "List recently uploaded images and videos with their path, url, type and size. Use it to attach a file the user already uploaded through the web app, so its bytes never have to pass through the model.", InputSchema: schema(map[string]any{
+				"limit": numProp("How many recent items to return. Default 20, maximum 100."),
+			})},
+			handler: func(ctx context.Context, p *apiPrincipal, args map[string]any) (any, error) {
+				limit := argInt(args, "limit")
+				if limit <= 0 {
+					limit = 20
+				}
+				if limit > 100 {
+					limit = 100
+				}
+				rows, err := s.db.Query(ctx,
+					`SELECT id, path, type, mime_type, original_filename, size, COALESCE(meta,''), COALESCE(created_at,'')
+					 FROM medias WHERE workspace_id = ? AND collection = 'uploads'
+					 ORDER BY created_at DESC LIMIT ?`, p.Workspace.ID, limit)
+				if err != nil {
+					return nil, err
+				}
+				defer rows.Close()
+				out := []any{}
+				for rows.Next() {
+					var id, path, kind, mimeType, name, meta, created string
+					var size int64
+					if rows.Scan(&id, &path, &kind, &mimeType, &name, &size, &meta, &created) != nil {
+						continue
+					}
+					out = append(out, map[string]any{
+						"id": id, "path": path, "url": mediaURL(path), "type": kind,
+						"mime_type": mimeType, "original_filename": name, "size": size,
+						"meta": jsonText(meta), "created_at": isoOrNil(created),
+					})
+				}
+				return map[string]any{"data": out}, rows.Err()
 			},
 		},
 		{
@@ -1319,6 +1434,130 @@ func (s *Server) mcpSignatures(ctx context.Context, workspaceID string) (any, er
 }
 
 // --- JSON helpers for tool arguments ----------------------------------------
+
+// decodeBase64Payload accepts raw base64 or a data: URL and drops the line
+// breaks models add when they wrap long strings.
+func decodeBase64Payload(raw string) ([]byte, string, error) {
+	raw = strings.TrimSpace(raw)
+	mimeType := ""
+	if strings.HasPrefix(raw, "data:") {
+		comma := strings.Index(raw, ",")
+		if comma < 0 {
+			return nil, "", fmt.Errorf("data URL is missing its comma")
+		}
+		header := raw[5:comma]
+		if semi := strings.Index(header, ";"); semi >= 0 {
+			header = header[:semi]
+		}
+		mimeType = header
+		raw = raw[comma+1:]
+	}
+	raw = strings.Map(func(r rune) rune {
+		switch r {
+		case ' ', '\t', '\r', '\n':
+			return -1
+		}
+		return r
+	}, raw)
+	decoded, err := base64.StdEncoding.DecodeString(raw)
+	if err != nil {
+		decoded, err = base64.RawStdEncoding.DecodeString(strings.TrimRight(raw, "="))
+	}
+	if err != nil {
+		return nil, "", fmt.Errorf("data is not valid base64 (it may have been truncated): %v", err)
+	}
+	return decoded, mimeType, nil
+}
+
+// mcpUploadChunk appends one base64 piece to a temporary file and stores it as
+// media on the last piece. A chat client cannot attach a file to a tool call,
+// and one very large call is easy to cut off, so several small calls are the
+// reliable way to send bytes through MCP.
+func (s *Server) mcpUploadChunk(ctx context.Context, p *apiPrincipal, uploadID, fileName, rawData string, offset, totalSize int) (any, error) {
+	if rawData == "" {
+		return nil, fmt.Errorf("send data for every chunk")
+	}
+	data, mimeType, err := decodeBase64Payload(rawData)
+	if err != nil {
+		return nil, err
+	}
+	if uploadID == "" {
+		if offset != 0 {
+			return nil, fmt.Errorf("the first chunk must start at offset 0")
+		}
+		uploadID = newID()
+	}
+	if !validUploadID(uploadID) {
+		return nil, fmt.Errorf("upload_id is invalid")
+	}
+	dir := filepath.Join(s.cfg.MediaDir, "chunks")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	chunkPath := filepath.Join(dir, "mcp-"+uploadID)
+	var current int64
+	if info, err := os.Stat(chunkPath); err == nil {
+		current = info.Size()
+	} else if !os.IsNotExist(err) {
+		return nil, err
+	}
+	if offset == 0 && current > 0 {
+		// Repeating the first chunk restarts the transfer, which is what a
+		// client does after an interrupted upload.
+		if err := os.Remove(chunkPath); err != nil {
+			return nil, err
+		}
+		current = 0
+	}
+	if int64(offset) != current {
+		return nil, fmt.Errorf("expected offset %d for this upload, got %d", current, offset)
+	}
+	if current+int64(len(data)) > int64(totalSize) {
+		_ = os.Remove(chunkPath)
+		return nil, fmt.Errorf("this chunk makes the upload larger than total_size %d", totalSize)
+	}
+	f, err := os.OpenFile(chunkPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return nil, err
+	}
+	_, writeErr := f.Write(data)
+	closeErr := f.Close()
+	if writeErr == nil {
+		writeErr = closeErr
+	}
+	if writeErr != nil {
+		return nil, writeErr
+	}
+	size := current + int64(len(data))
+	if size < int64(totalSize) {
+		return map[string]any{
+			"upload_id": uploadID, "file_name": fileName,
+			"received": size, "total_size": totalSize, "next_offset": size, "done": false,
+		}, nil
+	}
+	m, err := s.storeMediaFile(ctx, p.Workspace.ID, chunkPath, fileName, mimeType)
+	if err != nil {
+		_ = os.Remove(chunkPath)
+		return nil, err
+	}
+	out := s.mediaJSON(m)
+	out["done"] = true
+	return out, nil
+}
+
+func validUploadID(id string) bool {
+	if id == "" || len(id) > 64 {
+		return false
+	}
+	for _, r := range id {
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '-', r == '_':
+		default:
+			return false
+		}
+	}
+	return true
+}
 
 func argString(args map[string]any, key string) string {
 	if args == nil {

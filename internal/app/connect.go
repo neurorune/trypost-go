@@ -44,6 +44,10 @@ func (s *Server) registerConnectRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /accounts/mastodon/callback", s.mastodonCallback)
 	mux.HandleFunc("GET /connect/facebook", s.facebookConnect)
 	mux.HandleFunc("GET /accounts/facebook/callback", s.facebookCallback)
+	mux.HandleFunc("GET /connect/instagram", s.instagramConnect)
+	mux.HandleFunc("GET /accounts/instagram/callback", s.instagramCallback)
+	mux.HandleFunc("GET /connect/instagram-facebook", s.instagramFacebookConnect)
+	mux.HandleFunc("GET /accounts/instagram-facebook/callback", s.instagramFacebookCallback)
 	mux.HandleFunc("GET /connect/{platform}", s.connectRedirect)
 	mux.HandleFunc("POST /connect/{platform}", s.connectRedirect)
 	mux.HandleFunc("GET /connect/{platform}/finish", s.connectFinish)
@@ -503,7 +507,9 @@ func connectUnavailableReason(platform string) string {
 		return "Telegram is not available on this instance yet because no bot token is configured. Connect Bluesky or Mastodon to publish now."
 	case "discord":
 		return "Discord needs a developer OAuth app that this instance does not have. Connect Bluesky or Mastodon to publish now."
-	case "bluesky", "mastodon", "instagram", "instagram-facebook":
+	case "instagram":
+		return "Instagram login is not configured on this instance. Set INSTAGRAM_CLIENT_ID and INSTAGRAM_CLIENT_SECRET, or connect Instagram through Facebook instead."
+	case "bluesky", "mastodon":
 		return fmt.Sprintf("%s is not available on this instance yet. Connect Bluesky or Mastodon to publish now.", platformLabel(platform))
 	default:
 		return fmt.Sprintf("%s needs a developer OAuth app that this instance does not have. Connect Bluesky or Mastodon to publish now.", platformLabel(platform))
